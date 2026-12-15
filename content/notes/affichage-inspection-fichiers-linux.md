@@ -2,6 +2,11 @@
 title: "Affichage et inspection de fichiers"
 description: "Référence d'exploitation des outils d'affichage et d'inspection de fichiers sous Linux : lecture et concaténation de flux (cat, bat), formatage tabulaire (column), identification de type (file), métadonnées (stat), listing enrichi (eza)."
 tags: ["linux", "cli", "cat", "bat", "column", "file", "stat", "eza", "runbook", "fichiers"]
+# Partie du livre des notes et rang dans cette partie : la table des
+# chapitres les lit, le classement par année ne voulait rien dire pour
+# des fiches de référence.
+partie: "Fichiers"
+weight: 20
 updated: 2026-06-18
 validated: 2026-08-18
 owner: "opérateur du système"
@@ -32,7 +37,7 @@ Lister un répertoire, script portable    ls                  POSIX, présent
                                                              partout
 ```
 
-> En une phrase : cat pour les pipes  et la concaténation, bat pour lire du code
+> En une phrase : cat pour les pipes  et la concaténation, bat pour lire du code
 > à  l'écran,  column  pour  aligner,   file  pour  identifier,  stat  pour  les
 > métadonnées, eza pour un listing riche en interactif, ls pour les scripts.
 
@@ -43,16 +48,16 @@ Lister un répertoire, script portable    ls                  POSIX, présent
 > .txt  peut  être  un  binaire,  un  .jpg  un  script.  Avant  toute  opération
 > risquée, file tranche.
 
-> bat  est cat  enrichi,  mais  pas  un substitut  dans  les pipes.  bat  ajoute
+> bat  est  cat  enrichi,  mais  pas  un  substitut  dans  les pipes. bat ajoute
 > coloration syntaxique, numéros de ligne, pagination automatique et indicateurs
-> Git. Ces décorations cassent les scripts  qui attendent du texte brut. Dans un
-> pipe,  utiliser  `bat -p` (plain)  ou `bat --paging=never`  ,  ou garder  cat.
+> Git.  Ces décorations cassent les scripts qui attendent du texte brut. Dans un
+> pipe,  utiliser  `bat -p`  (plain)  ou  `bat --paging=never`,  ou  garder cat.
 > Aliaser cat=bat sans précaution casse des scripts.
 
 > eza enrichit ls sans  le remplacer partout. eza colore par  défaut, affiche le
 > statut Git, les  icônes (avec une Nerd Font) et une  vue arbre intégrée. C'est
 > un  fork  maintenu  d'exa,  devenu  dormant.  Comme  bat,  il  est  fait  pour
-> l'interactif :   sur  un   serveur  distant   ou  dans  un   script  portable,
+> l'interactif :   sur  un   serveur  distant   ou  dans  un   script  portable,
 > ls reste la référence.
 
 > Les  métadonnées sont  plus  riches que  la taille  et  la date.  stat  expose
@@ -63,7 +68,7 @@ Lister un répertoire, script portable    ls                  POSIX, présent
 > Migration en  cours de  coreutils vers Rust.  Ubuntu teste  uutils (réécriture
 > Rust de coreutils) à partir de 25.10, avec un déploiement visé pour 26.04 LTS.
 > Les commandes restent  compatibles, mais quelques  différences de comportement
-> aux   marges    peuvent   apparaître :     vérifier    l'implémentation   avec
+> aux   marges    peuvent   apparaître :     vérifier    l'implémentation   avec
 > `cat --version` en cas de doute.
 
 ## Opérations standard
@@ -87,9 +92,9 @@ bat -A fichier
 bat fichier.py | grep def
 ```
 
-État attendu : le  contenu s'affiche. `cat -A` (ou `bat -A` )  est précieux pour
-diagnostiquer des fins de ligne Windows  ( `^M$` ) ou des tabulations parasites.
-Dans un script, préférer cat ou `bat -p` .
+État  attendu :  le  contenu s'affiche. `cat -A` (ou `bat -A`) est précieux pour
+diagnostiquer  des  fins  de ligne Windows (`^M$`) ou des tabulations parasites.
+Dans un script, préférer cat ou `bat -p`.
 
 ### Aligner en colonnes (column)
 
@@ -100,7 +105,7 @@ column -t -s ':' /etc/passwd       # séparateur deux-points
 mount | column -t                  # rend lisible une sortie tabulaire
 ```
 
-État attendu : les  colonnes sont alignées et lisibles. `-s`  fixe le séparateur
+État attendu : les  colonnes sont alignées et lisibles. `-s`  fixe le séparateur
 d'entrée,  `-t`  active le  mode tableau.  Utile  en  bout de  pipe pour  rendre
 présentable une sortie brute.
 
@@ -115,8 +120,8 @@ file *                             # type de tous les fichiers du répertoire
 file -z archive.gz
 ```
 
-État attendu : file annonce le type  réel. Réflexe avant d'ouvrir, d'extraire ou
-de  traiter  un  fichier   d'origine  incertaine,   et  pour  diagnostiquer  une
+État  attendu : file annonce le type réel. Réflexe avant d'ouvrir, d'extraire ou
+de  traiter  un  fichier  d'origine  incertaine,  comme  pour  diagnostiquer une
 extension trompeuse.
 
 ### Lire les métadonnées (stat)
@@ -129,9 +134,9 @@ stat -c '%y' fichier               # date de modification lisible
 stat -f fichier                    # infos du système de fichiers (espace, type)
 ```
 
-État attendu : stat affiche inode,  taille, permissions (octal et symbolique) et
+État attendu : stat affiche inode,  taille, permissions (octal et symbolique) et
 les 3 horodatages. Le format `-c`  extrait un champ précis, utile en script.
-À  distinguer :   mtime   (contenu  modifié),   ctime   (métadonnées  changées),
+À  distinguer :   mtime   (contenu  modifié),   ctime   (métadonnées  changées),
 atime (dernier accès).
 
 ### Lister un répertoire (eza)
@@ -145,17 +150,17 @@ eza -l --sort=size --reverse       # trié par taille décroissante
 eza -l --icons                     # avec icônes (nécessite une Nerd Font)
 ```
 
-État attendu : le listing s'affiche, coloré et enrichi. La colonne Git ( `--git`
-) montre d'un coup d'œil les fichiers modifiés  ou non suivis. Pour un script ou
-un serveur distant, revenir à `ls` .
+État attendu : le listing s'affiche, coloré et enrichi. La colonne Git (`--git`)
+montre d'un coup d'œil les fichiers modifiés ou non suivis. Pour un script ou un
+serveur distant, revenir à `ls`.
 
 ## Dépannage par symptôme
 
 ### bat affiche des numéros de ligne et casse un script en aval
 
-Symptôme : un script qui consomme la sortie échoue depuis qu'on a aliasé cat sur
-bat. Cause probable :  bat ajoute décorations et pagination  en mode interactif.
-Correction : forcer le mode brut, ou garder cat dans les scripts.
+Symptôme : un script qui consomme la sortie échoue depuis qu'on a aliasé cat sur
+bat. Cause probable :  bat ajoute décorations et pagination  en mode interactif.
+Correction : forcer le mode brut, ou garder cat dans les scripts.
 
 ```bash
 bat -p fichier                     # plain, pas de décoration
@@ -166,9 +171,9 @@ alias cat='bat --paging=never -p'
 
 ### « batcat: command not found » sur Debian/Ubuntu
 
-Symptôme : la commande  bat est introuvable après installation  du paquet. Cause
-probable :  Debian et Ubuntu  nomment le binaire  batcat (conflit avec  un autre
-paquet). Correction : utiliser batcat, ou créer un alias.
+Symptôme : la commande  bat est introuvable après installation  du paquet. Cause
+probable :  Debian et Ubuntu  nomment le binaire  batcat (conflit avec  un autre
+paquet). Correction : utiliser batcat, ou créer un alias.
 
 ```bash
 batcat fichier
@@ -177,8 +182,8 @@ alias bat='batcat'                 # dans ~/.bashrc
 
 ### column désaligne une sortie avec des champs vides
 
-Symptôme : les  colonnes se décalent quand  un champ est vide.  Cause probable :
-column fusionne les séparateurs consécutifs par défaut. Correction : préciser le
+Symptôme : les  colonnes se décalent quand  un champ est vide.  Cause probable :
+column fusionne les séparateurs consécutifs par défaut. Correction : préciser le
 séparateur et ne pas fusionner.
 
 ```bash
@@ -189,8 +194,8 @@ column -t -s ',' -n fichier.csv
 
 ### file annonce « data » sur un fichier attendu comme texte
 
-Symptôme : file renvoie  « data » au lieu d'un type précis.  Cause probable : le
-fichier  contient  des  octets  non  textuels,  ou  est  corrompu.  Correction :
+Symptôme : file renvoie  « data » au lieu d'un type précis.  Cause probable : le
+fichier  contient  des  octets  non  textuels,  ou  est  corrompu.  Correction :
 inspecter les premiers octets.
 
 ```bash
@@ -200,7 +205,7 @@ file -i fichier                # type MIME pour confirmer
 
 ## Traitement par lots
 
-La même forme de boucle que partout, appliquée à l'inspection : produire un
+La même forme de boucle que partout, appliquée à l'inspection : produire un
 fichier de sortie par fichier d'entrée, ou un rapport unique.
 
 ```bash
@@ -220,7 +225,7 @@ for f in *; do file -b "$f" | grep -q text || printf 'BINAIRE: %s\n' "$f"; done
 ```
 
 Les guillemets autour de `"$f"` et la garde sur le motif vide valent ici comme
-ailleurs : voir le runbook conversion par lots pour la forme complète.
+ailleurs : voir le runbook conversion par lots pour la forme complète.
 
 ---
 
@@ -275,20 +280,20 @@ eza            https://github.com/eza-community/eza/releases
 
 ## Points clés à retenir
 
-> L'extension ment,  file tranche :  analyser le  contenu avant  toute opération
+> L'extension ment,  file tranche :  analyser le  contenu avant  toute opération
 > risquée sur un fichier d'origine incertaine.
 
 > bat et eza sont  faits pour l'interactif. Dans un pipe  ou un script, utiliser
-> cat / bat -p et ls : leurs décorations cassent les sorties brutes.
+> cat / bat -p et ls : leurs décorations cassent les sorties brutes.
 
-> cat -A (ou  bat -A) révèle les  caractères invisibles : fins  de ligne Windows
+> cat -A (ou  bat -A) révèle les  caractères invisibles : fins  de ligne Windows
 > (^M$), tabulations, espaces de fin.
 
-> stat distingue 3 horodatages : mtime (contenu), ctime (métadonnées), atime
+> stat distingue 3 horodatages : mtime (contenu), ctime (métadonnées), atime
 > (accès). Clé pour diagnostiquer un comportement inattendu.
 
 > Sur  Debian/Ubuntu,   le  binaire  bat  s'appelle  batcat.  eza  est  le  fork
 > maintenu d'exa (dormant).
 
-> column -t aligne  une sortie tabulaire en  bout de pipe ; préciser  -s pour le
+> column -t aligne  une sortie tabulaire en  bout de pipe ; préciser  -s pour le
 > séparateur d'entrée.

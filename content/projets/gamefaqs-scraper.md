@@ -11,7 +11,7 @@ period: "2025"
 draft: false
 ---
 
-> `guide` est un script en ligne de commande qui archive un guide de jeu publié sur GameFAQs ou LP Archive, puis le rend lisible hors ligne. Il tient dans un fichier bash unique, qui porte son propre nettoyeur Python et son propre filtre Pandoc. Il dépend de curl, de pandoc et de python3-lxml, rien d'autre.
+> `guide` est un script en ligne de commande qui archive un guide de jeu publié sur GameFAQs ou LP Archive et le rend lisible hors ligne. Il tient dans un fichier bash unique, qui porte son propre nettoyeur Python et son propre filtre Pandoc. Il dépend de curl, de pandoc et de python3-lxml, rien d'autre.
 
 Ce qui suit décrit ce que le script fait d'une URL, dans l'ordre où il le fait. Chaque étape y reçoit la raison de sa forme. Les contraintes qui l'ont façonné viennent moins du code que des sites d'en face : ils se protègent, ils changent, ils vivent du travail bénévole de leurs auteurs.
 
@@ -66,7 +66,7 @@ Une fois `brut/guide.html` écrit, `guide -R ./guides/un-titre` rejoue la second
 
 ## Ce qu'un site sert, ce qu'on en garde
 
-Le nettoyeur fait une seule passe sur le DOM de chaque page, puis les recolle. Il retire les débris par une expression XPath unique : scripts, styles, `nav`, `header`, `footer`, `aside`, formulaires, blocs de pagination, sommaires du site, blocs publicitaires. Le sommaire maison part aussi, Pandoc en reconstruisant un avec `--toc`.
+Le nettoyeur fait une seule passe sur le DOM de chaque page avant de les recoller. Il retire les débris par une expression XPath unique : scripts, styles, `nav`, `header`, `footer`, `aside`, formulaires, blocs de pagination, sommaires du site, blocs publicitaires. Le sommaire maison part aussi, Pandoc en reconstruisant un avec `--toc`.
 
 Les tableaux demandent plus qu'un filtre. Un guide de 2003 se met en page avec des `<table>` : l'outil doit distinguer une grille de données d'un échafaudage. La décision se prend sur la seule structure, sans regarder le texte :
 
@@ -87,17 +87,23 @@ Un cadre YouTube devient un lien en clair plutôt que de disparaître : hors li
 
 Le script parle à des sites qui filtrent. 3 réglages de curl viennent de là. Chacun a été payé par un échec.
 
-- **`--http1.1`** : le HTTP/2 fait refuser la requête, le protocole fixant aussi les suites TLS et la négociation ALPN, qui trahissent le client ;
-- **les en-têtes d'un Chrome 130 complet** : GameFAQs vérifie les `Sec-Fetch-*`, pas seulement l'agent utilisateur, et un `User-Agent` seul ne suffit plus ;
-- **des en-têtes différents pour les images** : une image n'est pas un document, elle part avec un `Referer` et un `Sec-Fetch-Dest: image`. Sans cela, le site renvoie une page d'erreur à la place du fichier.
+- ** `--http1.1` ** : le HTTP/2 fait refuser la requête, le protocole fixant
+aussi les suites TLS et la négociation ALPN, qui trahissent le client ; - **les
+en-têtes d'un Chrome 130 complet** : GameFAQs vérifie les `Sec-Fetch-*`, pas
+seulement l'agent utilisateur : un `User-Agent` seul ne suffit plus ; - **des
+en-têtes différents pour les images** : une image n'est pas un document, elle
+part avec un `Referer` et un `Sec-Fetch-Dest: image`. Sans cela, le site renvoie
+une page d'erreur à la place du fichier.
 
 2 réserves de parallélisme séparent les 2 natures de requête. Les pages du guide arrivent en série, les images par 4 au plus. Les sites bridant ce parallélisme, les images manquantes sont reprises une par une : elles passent alors presque toutes. Celles qui résistent sont nommées en fin de course.
 
 L'énumération des pages dépend du site. GameFAQs publie ses guides sous 2 formes, que le script distingue :
 
-- **paginée** : il lit les numéros de la barre de pagination, plus le total annoncé par « Page 1 of N » ;
-- **découpée en sections** : il remonte la table des matières, puis tous les liens vers le même identifiant de guide.
- LP Archive se contente d'un motif de lien. Un plafond à 400 pages empêche un énumérateur parti en boucle de remplir le disque.
+- **paginée** : il lit les numéros de la barre de pagination, plus le total
+annoncé par «Page 1 of N» ; - **découpée en sections** : il remonte la table des
+matières et tous les liens vers le même identifiant de guide. LP Archive se
+contente d'un motif de lien. Un plafond à 400 pages empêche un énumérateur parti
+en boucle de remplir le disque.
 
 ---
 
@@ -107,7 +113,7 @@ Le cache est la pièce qui protège le mieux le site d'en face. Chaque dossier g
 
 La première page part donc avec `--etag-compare` et une date de dernière modification. Un `304` met fin à la conversation. Rien n'est retéléchargé. Si le rendu manque, il se refait sur le cache ; sinon le script sort en annonçant que rien n'a changé.
 
-Le nommage du dossier a demandé 2 corrections successives, toutes deux venues de collisions réelles. Un même `<title>` couvre parfois 4 guides du même jeu, quand la troncature à 48 caractères effaçait ce qui les distinguait. Le nom de l'auteur passe donc devant et complète le slug. Reste le cas de 2 guides de même titre et de même auteur : le script refuse alors d'écrire dans un dossier dont le `cache.yaml` porte une autre source : il suffixe `-2`, `-3`.
+Le nommage du dossier a demandé 2 corrections successives, toutes deux venues de collisions réelles. Un même `<title>` couvre parfois 4 guides du même jeu, quand la troncature à 48 caractères effaçait ce qui les distinguait. Le nom de l'auteur passe donc devant et complète le slug. Reste le cas de 2 guides de même titre et de même auteur. Le script refuse alors d'écrire dans un dossier dont le `cache.yaml` porte une autre source : il suffixe `-2`, `-3`.
 
 La plomberie est groupée sous `brut/` pour que le livrable reste seul en surface :
 
@@ -134,8 +140,7 @@ La plomberie est groupée sous `brut/` pour que le livrable reste seul en surfac
   <figcaption>Seul <code>un-titre.txt</code> et le dossier <code>images/</code> intéressent le lecteur. Le reste sert à ne pas redemander au site ce qu’il a déjà donné.</figcaption>
 </figure>
 
-
-Cette séparation entre `meta.yaml` et `cache.yaml` n'est pas cosmétique : le premier décrit l'œuvre, le second décrit la copie. Une date de parution introuvable ne se remplace jamais par la date du jour : la fausseté serait invisible. Le script la cherche dans les métadonnées déclarées, puis dans une étiquette du texte du type « Updated: 03/15/23 ». Faute de la trouver, il renonce et le dit.
+Cette séparation entre `meta.yaml` et `cache.yaml` n'est pas cosmétique : le premier décrit l'œuvre, le second décrit la copie. Une date de parution introuvable ne se remplace jamais par la date du jour : la fausseté serait invisible. Le script la cherche dans les métadonnées déclarées, à défaut dans une étiquette du texte du type «Updated : 03/15/23». Faute de la trouver, il renonce et le dit.
 
 ---
 
@@ -143,12 +148,17 @@ Cette séparation entre `meta.yaml` et `cache.yaml` n'est pas cosmétique : le 
 
 Pandoc convertit presque tout vers presque tout. À une condition : lui mâcher le travail. Un filtre Lua de 40 lignes corrige 4 comportements, chacun constaté sur un guide réel.
 
-- **une image distante fait échouer la conversion** vers les 3 formats qui incorporent les fichiers, docx, odt et html5 : le filtre retire les images non rapatriées pour ceux-là, et les garde ailleurs, où un lien suffit ;
-- **un `<hr>` ne devient pas un saut de page** : dans un guide, la barre horizontale sépare les chapitres, le filtre l'écrit donc en saut de page pour docx et odt ;
-- **un en-tête de tableau en gras passe inaperçu** : les guides en produisent beaucoup, et une première ligne dont chaque cellule est en gras devient l'en-tête, qui se répétera d'une page à l'autre ;
-- **un `<br>` dans une cellule gonfle la grille markdown** jusqu'à la rendre illisible : il devient un point-virgule.
+- **une image distante fait échouer la conversion** vers les 3 formats qui
+incorporent les fichiers, docx, odt et html5 : le filtre retire les images non
+rapatriées pour ceux-là et les garde ailleurs, où un lien suffit ; - **un `<hr>`
+ne devient pas un saut de page** : dans un guide, la barre horizontale sépare
+les chapitres, le filtre l'écrit donc en saut de page pour docx et odt ; - **un
+en-tête de tableau en gras passe inaperçu** : les guides en produisent
+beaucoup : une première ligne dont chaque cellule est en gras devient l'en-tête,
+qui se répétera d'une page à l'autre ; - **un `<br>` dans une cellule gonfle la
+grille markdown** jusqu'à la rendre illisible : il devient un point-virgule.
 
-Le gabarit docx se fabrique au lancement, à partir de celui de Pandoc lui-même. Le script l'extrait avec `--print-default-data-file`, puis patche `styles.xml` : bordures de tableau, en-tête répété, fond alterné, police à chasse fixe. Les marges passent enfin à 2 cm. Ce dernier point vient d'une mesure : à 9 points, la largeur par défaut donne 89 colonnes là où un guide en demande 79. Le gabarit n'est jamais mis en cache, sinon il figerait une base Pandoc périmée.
+Le gabarit docx se fabrique au lancement, à partir de celui de Pandoc lui-même. Le script l'extrait avec `--print-default-data-file` avant de patcher `styles.xml` : bordures de tableau, en-tête répété, fond alterné, police à chasse fixe. Les marges passent enfin à 2 cm. Ce dernier point vient d'une mesure : à 9 points, la largeur par défaut donne 89 colonnes là où un guide en demande 79. Le gabarit n'est jamais mis en cache, sinon il figerait une base Pandoc périmée.
 
 ---
 

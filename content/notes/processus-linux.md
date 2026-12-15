@@ -2,6 +2,11 @@
 title: "Processus : observer, cibler, arrêter, contraindre"
 description: "Référence d'exploitation des processus sous Linux : lire l'état du système (ps, top, uptime, /proc), retrouver le bon PID avant d'agir, arrêter avec la bonne commande de la famille kill, régler priorité et limites, diagnostiquer une charge ou une fuite de mémoire."
 tags: ["linux", "cli", "ps", "top", "kill", "runbook", "processus"]
+# Partie du livre des notes et rang dans cette partie : la table des
+# chapitres les lit, le classement par année ne voulait rien dire pour
+# des fiches de référence.
+partie: "Système"
+weight: 30
 updated: 2026-08-18
 validated: 2026-08-18
 owner: "opérateur du système"
@@ -38,10 +43,10 @@ En une phrase : `ps` pour scripter, `top` pour regarder, `pgrep` pour cibler,
 
 ## Principes fondamentaux
 
-> **Un processus est un arbre, pas une liste.** Chaque processus a un parent, et
-> tuer un parent ne tue pas nécessairement ses enfants : ils sont adoptés par
-> l'init. C'est pourquoi arrêter un service par son PID principal laisse parfois
-> des travailleurs orphelins qui continuent d'écrire.
+> **Un processus est un arbre, pas une liste.** Chaque processus a un parent ;
+> le tuer ne tue pas nécessairement ses enfants : ils sont adoptés par l'init.
+> C'est pourquoi arrêter un service par son PID principal laisse parfois des
+> travailleurs orphelins qui continuent d'écrire.
 
 ```
    init (PID 1)
@@ -77,8 +82,8 @@ s  +     chef de session, premier plan
 > `available`, jamais `free`. Un système sain a peu de mémoire libre.
 
 > **Tuer est un dernier recours, cibler est le vrai travail.** L'erreur coûteuse
-> n'est pas de choisir le mauvais signal, c'est de viser le mauvais processus.
-> D'où la règle : sélectionner, vérifier la sélection, puis seulement agir.
+> n'est  pas  de choisir le mauvais signal, c'est de viser le mauvais processus.
+> D'où la règle : sélectionner, vérifier la sélection et agir seulement ensuite.
 
 ---
 
@@ -97,7 +102,7 @@ top                              # temps réel ; P trie par CPU, M par mémoire
 top -o %MEM -b -n1 | head -15    # même chose, non interactif, scriptable
 ```
 
-État attendu : une charge inférieure au nombre de cœurs, et une valeur
+État attendu : une charge inférieure au nombre de cœurs et une valeur
 `available` confortable. Dans `top`, une part élevée de `wa` signale une attente
 disque, pas un manque de processeur.
 
@@ -126,15 +131,15 @@ pidof nginx                      # équivalent simple, nom exact
 ```
 
 État attendu : la liste des PID visés, avec leur ligne de commande, avant toute
-action destructrice. `pgrep -f` puis `pkill -f` avec le même motif : la
+action destructrice. `pgrep -f` puis `pkill -f` avec le même motif : la
 vérification et l'action emploient la même sélection, c'est la seule discipline
 qui évite de tuer le mauvais processus.
 
-L'ancienne forme `ps aux | grep motif` a 2 défauts : elle liste son propre
-`grep`, et son motif attrape des lignes sans rapport. `pgrep` n'a ni l'un ni
+L'ancienne forme `ps aux | grep motif` a 2 défauts : elle liste son propre
+`grep` ; son motif attrape des lignes sans rapport. `pgrep` n'a ni l'un ni
 l'autre.
 
-### Arrêter : la famille kill
+### Arrêter : la famille kill
 
 ```bash
 kill 1234                        # SIGTERM au PID 1234, forme par défaut
@@ -162,15 +167,15 @@ pgrep -f 'motif' -a              # 3. contrôler
 pkill -KILL -f 'motif'           # 4. forcer seulement si nécessaire
 ```
 
-Différence à connaître : `killall` compare le nom de l'exécutable, `pkill`
-compare un motif, et `pkill -f` compare la ligne de commande entière. Un
-`pkill python` tue tous les scripts Python de la machine ; `pkill -f
-'python /opt/monapp/serveur.py'` vise le bon.
+Différence à connaître : `killall` compare le nom de l'exécutable, `pkill`
+compare un motif et `pkill -f` compare la ligne de commande entière. Un
+`pkill python` tue tous les scripts Python de la machine ;
+`pkill -f 'python /opt/monapp/serveur.py'` vise le bon.
 
 La sémantique de chaque signal, les codes 137 et 143, `trap` et le nettoyage
 sont dans le runbook signaux et codes de sortie.
 
-### Contraindre : priorité, mémoire, temps
+### Contraindre : priorité, mémoire, temps
 
 ```bash
 nice -n 19 commande              # lancer à priorité basse (19 = la plus basse)
@@ -184,9 +189,9 @@ ulimit -v 2000000                # limite d'espace virtuel, shell courant
 
 État attendu : la commande s'exécute plus lentement mais laisse la machine
 réactive. `nice` n'améliore jamais les performances de la commande, il protège
-le reste du système : c'est un outil de courtoisie, pas d'accélération.
+le reste du système : c'est un outil de courtoisie, pas d'accélération.
 
-Seul root peut abaisser une valeur de politesse, donc relever une priorité :
+Seul root peut abaisser une valeur de politesse, donc relever une priorité :
 `renice -n -5` échoue pour un utilisateur ordinaire, ce qui est voulu.
 
 ### Répondre à la question inverse
@@ -267,7 +272,7 @@ for p in $(pgrep -u "$USER" ffmpeg); do renice -n 15 -p "$p"; done
 
 ### Le système est lent, la charge est élevée
 
-Distinguer processeur, disque et mémoire avant d'agir :
+Distinguer processeur, disque et mémoire avant d'agir :
 
 ```bash
 uptime ; nproc                   # charge rapportée aux cœurs
@@ -294,8 +299,8 @@ ps -o pid,stat,wchan,comm -p "$pid"
 
 État `D` : attente non interruptible, aucun signal ne passe, KILL compris.
 Traiter la cause, disque en panne ou montage réseau perdu, pas le processus.
-État `Z` : ce n'est plus un processus, il attend que son parent lise son code de
-sortie ; agir sur le parent.
+État `Z` : ce n'est plus un processus, il attend que son parent lise son code de
+sortie ; agir sur le parent.
 
 ### La mémoire disparaît
 
@@ -317,9 +322,9 @@ ls /proc/"$pid"/fd | wc -l                     # ce que le processus a ouvert
 cat /proc/"$pid"/limits | grep 'open files'    # ses limites réelles
 ```
 
-La limite s'hérite du processus qui a lancé le service : la changer dans le shell
-ne change rien à un service déjà démarré. Corriger dans l'unité ou dans le script
-de démarrage, puis relancer.
+La limite s'hérite du processus qui a lancé le service : la changer dans le
+shell ne change rien à un service déjà démarré. Corriger dans l'unité ou dans le
+script de démarrage avant de relancer.
 
 ### Un démontage est refusé, « target is busy »
 
@@ -358,7 +363,7 @@ sudo perf top -p "$pid"          # si perf est installé
 
 ### Tuer un parent n'arrête pas ses enfants
 
-Comportement structurel : les enfants sont réadoptés par l'init et continuent.
+Comportement structurel : les enfants sont réadoptés par l'init et continuent.
 Viser le groupe de processus, `kill -TERM -PID`, ou employer le gestionnaire de
 services qui connaît l'arborescence complète.
 
@@ -416,8 +421,8 @@ done | sort -rn | head
 
 ## Voir aussi
 
-Ce qu'un processus rend en s'arrêtant, et la traduction d'un code supérieur à
-128 en nom de signal, sont traités dans le runbook signaux-codes-sortie.
+Ce qu'un processus rend en s'arrêtant et la traduction d'un code supérieur à 128
+en nom de signal sont traités dans le runbook signaux-codes-sortie.
 
 ---
 
@@ -432,27 +437,27 @@ man 5 proc, documentation du noyau              primaire    2026-09-03
 man 1 lsof, man 1 fuser                         primaire    2026-09-03
 ```
 
-Ce qui bouge : les colonnes disponibles dans `ps -o`, les champs de `/proc`
-ajoutés par le noyau, et la bascule complète vers les cgroups v2 qui change les
+Ce qui bouge : les colonnes disponibles dans `ps -o`, les champs de `/proc`
+ajoutés par le noyau et la bascule complète vers les cgroups v2 qui change les
 outils de mesure applicables.
 
 ---
 
 ## Points clés à retenir
 
-Cibler avant d'agir : `pgrep -a` avec le motif exact, puis `pkill` avec le même
-motif. L'erreur coûteuse est de viser le mauvais processus, pas de choisir le
-mauvais signal.
+Cibler avant d'agir : `pgrep -a` avec le motif exact, `pkill` ensuite avec le
+même motif. L'erreur coûteuse est de viser le mauvais processus, pas de choisir
+le mauvais signal.
 
 `pkill python` tue tous les scripts Python de la machine ; `pkill -f` sur la
 ligne complète vise le bon.
 
-TERM, fenêtre de 5 secondes, contrôle, puis KILL seulement si nécessaire.
+TERM, fenêtre de 5 secondes, contrôle, KILL seulement si nécessaire.
 
-La colonne `STAT` décide : `D` ne se tue pas, `Z` se traite par le parent, `T`
+La colonne `STAT` décide : `D` ne se tue pas, `Z` se traite par le parent, `T`
 se reprend avec `fg` ou SIGCONT.
 
-Comparer la charge au nombre de cœurs, et lire `available` plutôt que `free`.
+Comparer la charge au nombre de cœurs et lire `available` plutôt que `free`.
 
 `lsof` et `fuser` répondent à la question inverse : qui tient ce fichier, ce
 point de montage, ce port.

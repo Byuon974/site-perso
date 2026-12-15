@@ -2,6 +2,11 @@
 title: "Shell interactif et environnement Bash"
 description: "Référence d'exploitation des shells interactifs Bash et Zsh sous Linux : édition de ligne et historique, résolution des noms de commandes, expansions, alias et fonctions, variables et PATH, élévation de privilèges."
 tags: ["linux", "cli", "bash", "sudo", "shell", "runbook"]
+# Partie du livre des notes et rang dans cette partie : la table des
+# chapitres les lit, le classement par année ne voulait rien dire pour
+# des fiches de référence.
+partie: "Pour commencer"
+weight: 10
 updated: 2026-08-18
 validated: 2026-08-18
 owner: "opérateur du système"
@@ -15,7 +20,7 @@ _Référence d'exploitation des shells interactifs Bash et Zsh sous Linux : édi
 
 ## Table d'équivalence bash / zsh
 
-Les commandes qui changent de nom ou de syntaxe entre les 2 shells :
+Les commandes qui changent de nom ou de syntaxe entre les 2 shells :
 
 ```
 Intention                      Bash                    Zsh
@@ -37,7 +42,7 @@ Complétion                     paquet bash-completion  compinit (intégré)
 ```
 
 3 divergences de comportement mordent plus souvent que les autres, vérifiées
-sous Bash 5.2 et Zsh 5.9 :
+sous Bash 5.2 et Zsh 5.9 :
 
 ```
 Situation                        Bash                    Zsh
@@ -55,10 +60,10 @@ alias dans un script             non développé sauf      développé
 
 ## Principes fondamentaux
 
-> **L'ordre de résolution des noms est fixe, et il ne commence pas par le
-> PATH.** Les 2 shells cherchent dans l'ordre : alias, mot réservé, fonction,
-> commande interne, puis PATH. Une fonction du même nom qu'un script installé
-> dans `~/.local/bin` gagne toujours : le script n'est jamais appelé, sans aucun
+> **L'ordre de résolution des noms est fixe et il ne commence pas par le PATH.**
+> Les  2  shells cherchent dans l'ordre : alias, mot réservé, fonction, commande
+> interne,   PATH.   Une  fonction  du  même  nom  qu'un  script  installé  dans
+> `~/.local/bin`  gagne  toujours :  le  script  n'est jamais appelé, sans aucun
 > message.
 
 ```
@@ -83,7 +88,7 @@ alias dans un script             non développé sauf      développé
 > **Le fichier de démarrage lu dépend du type de shell.** Une variable définie
 > dans `~/.bashrc` ou `~/.zshrc` manque en SSH non interactif et dans cron. Zsh
 > a un fichier de plus, `~/.zshenv`, lu par TOUTES les invocations, y compris
-> les scripts : c'est le seul endroit qui garantit la présence d'une variable
+> les scripts : c'est le seul endroit qui garantit la présence d'une variable
 > partout.
 
 ```
@@ -114,27 +119,27 @@ alias dans un script             non développé sauf      développé
 > **Le shell suit un ordre d'expansion fixe.** Pour chaque commande : accolades,
 > tilde, paramètres et variables, substitution de commande, expansion
 > arithmétique, découpage en mots selon IFS, expansion des chemins, suppression
-> des guillemets. Cet ordre explique la plupart des surprises de quotation : le
+> des guillemets. Cet ordre explique la plupart des surprises de quotation : le
 > découpage IFS a lieu après la substitution, donc `$(cmd)` non protégé par des
 > guillemets se fait découper sous Bash.
 
-> **Zsh ne découpe pas les expansions non protégées.** `$var` contenant des
-> espaces reste un seul mot, sauf `setopt SH_WORD_SPLIT`. Un script écrit sous
-> zsh sans guillemets casse une fois porté sous bash, et une boucle
-> `for x in $liste` ne fait qu'un tour sous zsh là où bash en fait un par mot :
-> mettre des guillemets partout, ou expanser un tableau avec `${(f)var}` ou
+> **Zsh  ne  découpe  pas  les  expansions non protégées.** `$var` contenant des
+> espaces  reste  un seul mot, sauf `setopt SH_WORD_SPLIT`. Un script écrit sous
+> zsh   sans   guillemets   casse   une   fois   porté  sous  bash.  Une  boucle
+> `for x in $liste`  ne  fait qu'un tour sous zsh là où bash en fait un par mot.
+> Le  remède :  des guillemets partout, ou un tableau expansé par `${(f)var}` ou
 > `${=var}` selon le séparateur voulu.
 
 > **Les alias sont une substitution textuelle, les fonctions une logique.** Un
 > alias remplace un mot par du texte avant interprétation, sans accepter
 > d'arguments au milieu. Sous Bash, les alias ne sont pas développés dans les
-> shells non interactifs : un alias appelé depuis un script est introuvable.
+> shells non interactifs : un alias appelé depuis un script est introuvable.
 > Sous Zsh ils le sont, ce qui rend un script portable dépendant d'un alias
-> présent d'un côté et absent de l'autre : écrire des fonctions.
+> présent d'un côté et absent de l'autre : écrire des fonctions.
 
-> **Une variable doit être exportée pour être héritée.** Seule une variable
-> exportée est transmise aux processus enfants, et un processus déjà lancé
-> n'hérite jamais d'une modification postérieure à son démarrage : le relancer.
+> **Une  variable  doit  être  exportée  pour être héritée.** Seule une variable
+> exportée est transmise aux processus enfants. Un processus déjà lancé n'hérite
+> jamais d'une modification postérieure à son démarrage : le relancer.
 
 > **Sourcer ajoute, cela n'enlève rien.** `source ~/.bashrc` empile les entrées
 > de `PROMPT_COMMAND`, redéfinit les fonctions et laisse en place tout ce qui a
@@ -148,11 +153,11 @@ alias dans un script             non développé sauf      développé
 > blanc-seing. Toute édition passe par `visudo`, qui valide la syntaxe avant
 > d'enregistrer.
 
-> **Garder une session de secours ouverte avant toute modification sensible.**
-> Avant d'éditer sudoers, le PATH système ou les fichiers de démarrage,
-> conserver un second terminal déjà authentifié : une erreur de syntaxe peut
-> rendre l'élévation de privilèges impossible, et cette session est alors la
-> seule voie de réparation.
+> **Garder  une  session de secours ouverte avant toute modification sensible.**
+> Avant  d'éditer  sudoers,  le  PATH  système  ou  les  fichiers  de démarrage,
+> conserver  un  second  terminal  déjà  authentifié. Une erreur de syntaxe peut
+> rendre l'élévation de privilèges impossible : cette session est alors la seule
+> voie de réparation.
 
 ---
 
@@ -177,7 +182,7 @@ print -l -- ${(ok)functions}     # toutes les fonctions définies
 État attendu : `type -a` liste chaque définition du plus prioritaire au moins
 prioritaire. 3 lignes signifient 3 candidats, dont un seul s'exécute.
 
-Contournements ponctuels, à connaître exactement pour ne pas viser à côté :
+Contournements ponctuels, à connaître exactement pour ne pas viser à côté :
 
 ```
 Écriture        Contourne             Exécute alors
@@ -191,13 +196,14 @@ unset -f cmd    supprime la fonction  le PATH, pour toute la session
 ```
 
 Vérifié sous Bash 5.2 et Zsh 5.9 avec un alias, une fonction et un script
-homonymes : l'appel nu exécute l'alias, `\demo` exécute la fonction, `command
-demo` exécute le script du PATH. Sous Zsh, `unfunction` remplace `unset -f`, et
-`disable` remplace `enable -n` pour neutraliser une commande interne.
+homonymes : l'appel nu exécute l'alias, `\demo` exécute la fonction,
+`command demo` exécute le script du PATH. Sous Zsh, `unfunction` remplace
+`unset -f` ; `disable` remplace `enable -n` pour neutraliser une commande
+interne.
 
 ### Historique et rappel de commandes
 
-Rappel, identique dans les 2 shells :
+Rappel, identique dans les 2 shells :
 
 ```bash
 history 20                       # 20 dernières commandes (zsh : history -20)
@@ -234,15 +240,15 @@ setopt SHARE_HISTORY             # partage entre sessions ouvertes
 
 **`SAVEHIST` vaut 0 par défaut.** Un `HISTFILE` défini sans `SAVEHIST` produit
 un historique qui disparaît à la fermeture du terminal, sans message. Vérifié
-sous Zsh 5.9. `SHARE_HISTORY` contient déjà l'effet de `INC_APPEND_HISTORY` :
+sous Zsh 5.9. `SHARE_HISTORY` contient déjà l'effet de `INC_APPEND_HISTORY` :
 les activer ensemble est contradictoire.
 
-État attendu : les commandes passées sont rappelables sans les retaper, et une
+État attendu : les commandes passées sont rappelables sans les retaper. Une
 commande préfixée d'un espace n'entre pas dans l'historique, ce qui sert pour
 une ligne contenant un secret. `histverify` transforme `!!` en insertion à
 relire au lieu d'une exécution immédiate.
 
-Recherche insensible à la casse, readline 8.3 et Bash 5.3 uniquement :
+Recherche insensible à la casse, readline 8.3 et Bash 5.3 uniquement :
 
 ```bash
 bind 'set search-ignore-case on'   # 5.3+ ; « unknown variable name » sous 8.2
@@ -259,14 +265,14 @@ Ctrl-y                           # colle le dernier texte coupé
 Ctrl-x Ctrl-e                    # édite la commande courante dans $EDITOR
 ```
 
-État attendu : le curseur se déplace et le texte s'édite sans les touches
+État attendu : le curseur se déplace et le texte s'édite sans les touches
 fléchées. Si `Alt-b` et `Alt-f` insèrent des caractères accentués au lieu de
-déplacer le curseur, le terminal envoie Meta en 8 bits : ajouter
-`set meta-flag on` et `set input-meta on` dans `~/.inputrc`, ou utiliser `Échap`
+déplacer le curseur, le terminal envoie Meta en 8 bits. Ajouter
+`set meta-flag on` et `set input-meta on` dans `~/.inputrc`, ou taper `Échap`
 puis la lettre.
 
 Les raccourcis ci-dessus sont ceux du keymap emacs, actif par défaut dans les
-2 shells. Zsh n'utilise pas readline : il embarque son propre éditeur, ZLE,
+2 shells. Zsh n'utilise pas readline : il embarque son propre éditeur, ZLE,
 qui ignore totalement `~/.inputrc`. Les associations passent par `bindkey`, dans
 `~/.zshrc`.
 
@@ -278,8 +284,8 @@ bindkey -M viins '^R' history-incremental-search-backward
 zle -la                          # tous les widgets disponibles
 ```
 
-État attendu : `bindkey -L` affiche une ligne par touche associée. Sous bash,
-l'équivalent est `bind -p`, et les réglages persistants vont dans `~/.inputrc`.
+État attendu : `bindkey -L` affiche une ligne par touche associée. Sous bash,
+l'équivalent est `bind -p` ; les réglages persistants vont dans `~/.inputrc`.
 
 ### Alias et fonctions
 
@@ -298,11 +304,11 @@ backup() {
 }
 ```
 
-État attendu : alias et fonctions sont disponibles dans la session interactive,
-et persistants s'ils sont définis dans `~/.bashrc` ou un fichier sourcé par lui.
+État attendu : alias et fonctions sont disponibles dans la session interactive,
+persistants s'ils sont définis dans `~/.bashrc` ou un fichier sourcé par lui.
 
 Avant de nommer une fonction, vérifier qu'aucun exécutable du PATH ne porte ce
-nom : la fonction le masquerait définitivement.
+nom : la fonction le masquerait définitivement.
 
 ```bash
 type -a extract                  # « is /home/user/.local/bin/extract » : pris
@@ -316,9 +322,9 @@ alias -g G='| grep -i'           # global : substitué N'IMPORTE OÙ dans la lig
 alias -s pdf=zathura             # suffixe : `fichier.pdf` ouvre zathura
 ```
 
-État attendu : `ls G motif` devient `ls | grep -i motif`. Les alias globaux se
-substituent aussi à l'intérieur d'une chaîne de commandes : un nom court comme
-`G` ou `L` peut se déclencher là où il n'était pas attendu, réserver les
+État attendu : `ls G motif` devient `ls | grep -i motif`. Les alias globaux se
+substituent aussi à l'intérieur d'une chaîne de commandes. Un nom court comme
+`G` ou `L` peut se déclencher là où il n'était pas attendu : réserver les
 majuscules à cet usage.
 
 ### Recharger la configuration sans empiler l'état
@@ -330,7 +336,7 @@ exec zsh                         # idem sous zsh
 
 État attendu : même terminal, même répertoire courant, aucune trace de la
 session précédente. Les tâches en arrière-plan survivent au remplacement mais
-sortent de la table des jobs : vérifier avec `jobs` avant.
+sortent de la table des jobs : vérifier avec `jobs` avant.
 
 `source` reste utile pour un fichier d'aliases seul, qui ne définit ni hook ni
 `PROMPT_COMMAND`, ni widget ZLE.
@@ -363,7 +369,7 @@ path_prepend() {
 path_prepend "$HOME/.local/bin"
 ```
 
-Sous zsh, le shell le fait nativement : `path` est un tableau lié à `PATH`, et
+Sous zsh, le shell le fait nativement : `path` est un tableau lié à `PATH` ;
 `typeset -U` y interdit les doublons.
 
 ```zsh
@@ -374,7 +380,7 @@ path=("$HOME/.local/bin" /usr/local/bin $path)
 État attendu : le répertoire apparaît une seule fois en tête de `$PATH`, même
 après plusieurs rechargements. Toujours réinclure `$PATH` dans une affectation
 directe, sous peine de perdre l'accès aux commandes système. Pour une unité
-systemd, utiliser `Environment=` ; pour cron, définir les variables en tête de
+systemd, utiliser `Environment=` ; pour cron, définir les variables en tête de
 crontab, l'environnement de cron étant quasi vide.
 
 ### Substitution de commande et de processus
@@ -392,11 +398,11 @@ ${| read -r ligne < fichier; }          # 5.3+ : résultat dans REPLY
 
 État attendu : `$(...)` capture du texte, `<(...)` fournit un chemin de fichier
 virtuel, `${ ...; }` fait la même chose que `$(...)` sans créer de sous-shell.
-Sous Bash 5.2, cette dernière forme échoue avec « bad substitution » : vérifier
+Sous Bash 5.2, cette dernière forme échoue avec « bad substitution » : vérifier
 `bash --version` avant de l'employer dans un fichier partagé.
 
 Zsh ajoute `=(commande)`, qui matérialise la sortie dans un vrai fichier
-temporaire plutôt qu'un tube nommé : indispensable pour un programme qui fait
+temporaire plutôt qu'un tube nommé : indispensable pour un programme qui fait
 des accès non séquentiels ou qui refuse un FIFO.
 
 ```zsh
@@ -404,13 +410,13 @@ diff =(sort a.txt) =(sort b.txt)
 ```
 
 Pour préserver les variables modifiées dans une boucle de lecture, alimenter par
-substitution de processus : `while read l; do ...; done < <(commande)` garde les
-variables, alors que `commande | while read` les perd dans un sous-shell sous
-bash. Zsh exécute le dernier étage d'un tube dans le shell courant : le même
-code y conserve la variable, ce qui rend le bogue invisible jusqu'au portage.
-Mesuré sur une boucle de 3 lignes : `count=3` sous zsh, `count=0` sous bash,
-et `count=3` sous bash avec `shopt -s lastpipe`, inopérant en interactif car il
-exige que le contrôle de tâches soit désactivé.
+substitution de processus. `while read l; do ...; done < <(commande)` garde les
+variables ; `commande | while read` les perd dans un sous-shell sous bash. Zsh
+exécute le dernier étage d'un tube dans le shell courant : le même code y
+conserve la variable, ce qui rend le bogue invisible jusqu'au portage. Mesuré
+sur une boucle de 3 lignes : `count=3` sous zsh, `count=0` sous bash, `count=3`
+sous bash avec `shopt -s lastpipe`. Cette option reste inopérante en interactif,
+puisqu'elle exige que le contrôle de tâches soit désactivé.
 
 ### Élévation de privilèges (sudo, su, visudo)
 
@@ -438,8 +444,8 @@ invalide, ce qui évite de verrouiller l'accès root.
 
 ### Les modifications de ~/.bashrc ne prennent pas effet
 
-Symptôme : une variable, un alias ou une fonction ajouté à `~/.bashrc` reste
-indisponible. Cause probable : le shell courant a déjà lu le fichier, ou il
+Symptôme : une variable, un alias ou une fonction ajouté à `~/.bashrc` reste
+indisponible. Cause probable : le shell courant a déjà lu le fichier, ou il
 s'agit d'un shell de login qui ne lit pas `~/.bashrc`.
 
 ```bash
@@ -458,11 +464,11 @@ exec zsh
 
 ### Un script de ~/.local/bin n'est pas celui qui s'exécute
 
-Symptôme : la commande répond autre chose que le script installé, ou ignore ses
-options, sans message d'erreur. Cause probable : un alias ou une fonction du
+Symptôme : la commande répond autre chose que le script installé, ou ignore ses
+options, sans message d'erreur. Cause probable : un alias ou une fonction du
 même nom, défini dans `~/.bashrc` ou un fichier d'aliases, masque le PATH.
 
-Première action de discrimination :
+Première action de discrimination :
 
 ```bash
 type -a nom_de_la_commande
@@ -480,8 +486,8 @@ chemin, mais le mauvais        homonyme dans le PATH : lire l'ordre complet
 Dans les 2 cas, retirer aussi la ligne du fichier de configuration : sans
 cela, le masquage revient au prochain terminal.
 
-Si la commande est correcte mais introuvable : vérifier que le répertoire est
-bien dans `$PATH`, et que le shell n'a pas mémorisé un ancien chemin.
+Si la commande est correcte mais introuvable : vérifier que le répertoire est
+bien dans `$PATH` et que le shell n'a pas mémorisé un ancien chemin.
 
 ```bash
 hash -r                          # bash : vide le cache des chemins
@@ -489,13 +495,13 @@ rehash                           # zsh : idem
 ```
 
 Sous zsh, `zstyle ':completion:*' rehash true` dans `~/.zshrc` rend ce
-rafraîchissement automatique, ce qui évite le « command not found » qui suit
-l'installation d'un paquet dans un terminal déjà ouvert.
+rafraîchissement automatique. Finis les «command not found» après l'installation
+d'un paquet dans un terminal déjà ouvert.
 
 ### Le prompt ralentit et PROMPT_COMMAND s'allonge
 
-Symptôme : après plusieurs `source ~/.bashrc`, l'invite met du temps à
-s'afficher. Cause probable : une ligne du type
+Symptôme : après plusieurs `source ~/.bashrc`, l'invite met du temps à
+s'afficher. Cause probable : une ligne du type
 `PROMPT_COMMAND="history -a; $PROMPT_COMMAND"` se concatène à elle-même à chaque
 rechargement.
 
@@ -524,8 +530,8 @@ _hist_sync() { history -a; }
 
 ### Sous zsh, ~/.inputrc n'a aucun effet
 
-Symptôme : les réglages d'édition de ligne fonctionnent sous bash et sont
-ignorés sous zsh, y compris `set completion-ignore-case on`. Cause probable :
+Symptôme : les réglages d'édition de ligne fonctionnent sous bash et sont
+ignorés sous zsh, y compris `set completion-ignore-case on`. Cause probable :
 zsh n'utilise pas readline, mais son propre éditeur ZLE, qui ne lit jamais ce
 fichier. Comportement structurel, pas un défaut de configuration.
 
@@ -536,9 +542,9 @@ zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'      # casse ignorée
 
 ### « no matches found » et la commande ne s'exécute pas du tout
 
-Symptôme : sous zsh, `commande *.log` échoue avec « no matches found » quand
+Symptôme : sous zsh, `commande *.log` échoue avec « no matches found » quand
 aucun fichier ne correspond, alors que bash passe le motif littéral au
-programme. Cause probable : l'option `NOMATCH`, active par défaut, considère un
+programme. Cause probable : l'option `NOMATCH`, active par défaut, considère un
 motif sans correspondance comme une erreur.
 
 ```zsh
@@ -553,8 +559,8 @@ qui font leur propre globbing.
 
 ### La variable est définie dans le terminal mais absente dans cron ou SSH
 
-Symptôme : un script marche en interactif, échoue en cron ou en SSH non
-interactif. Cause probable : ces contextes ne lisent ni `~/.bashrc` ni
+Symptôme : un script marche en interactif, échoue en cron ou en SSH non
+interactif. Cause probable : ces contextes ne lisent ni `~/.bashrc` ni
 `~/.profile`, leur environnement est minimal.
 
 ```bash
@@ -567,8 +573,8 @@ MAILTO=admin@exemple.fr
 
 ### Un alias ne fonctionne pas dans un script
 
-Symptôme : un alias défini dans `~/.bashrc` est introuvable une fois le script
-bash lancé, alors que le même script fonctionne sous zsh. Cause probable : bash
+Symptôme : un alias défini dans `~/.bashrc` est introuvable une fois le script
+bash lancé, alors que le même script fonctionne sous zsh. Cause probable : bash
 ne développe pas les alias dans les shells non interactifs, zsh le fait.
 
 ```bash
@@ -581,8 +587,8 @@ sous bash.
 
 ### Variables perdues après une boucle « while read » dans un pipe
 
-Symptôme : un compteur modifié dans `cmd | while read` vaut zéro après la
-boucle. Cause probable : le pipe exécute la boucle dans un sous-shell, dont les
+Symptôme : un compteur modifié dans `cmd | while read` vaut zéro après la
+boucle. Cause probable : le pipe exécute la boucle dans un sous-shell, dont les
 variables ne remontent pas.
 
 ```bash
@@ -593,7 +599,7 @@ echo "$count"                    # correct : boucle dans le shell courant
 
 ### Terminal corrompu après l'affichage d'un fichier binaire
 
-Symptôme : caractères illisibles, invite cassée, écho absent. Cause probable :
+Symptôme : caractères illisibles, invite cassée, écho absent. Cause probable :
 des octets de contrôle ont été envoyés au terminal.
 
 ```bash
@@ -604,8 +610,8 @@ stty sane                        # rétablit les réglages de terminal seuls
 
 ### sudo demande un mot de passe malgré une règle NOPASSWD
 
-Symptôme : `sudo cmd` redemande le mot de passe alors qu'une règle NOPASSWD
-existe. Cause probable : la règle ne correspond pas exactement, chemin relatif
+Symptôme : `sudo cmd` redemande le mot de passe alors qu'une règle NOPASSWD
+existe. Cause probable : la règle ne correspond pas exactement, chemin relatif
 contre chemin absolu, ou arguments différents.
 
 ```bash
@@ -624,14 +630,14 @@ sudo -l                          # règle réellement appliquée
 > un `/etc/nsswitch.conf` piégé. La CVE-2025-32462 permet d'exécuter des
 > commandes prévues pour un autre hôte. Les 2 sont corrigées en 1.9.17p1. La
 > CVE-2026-35535 (CVSS 7.4, publiée le 3 avril 2026) vient d'un abandon de
-> privilèges non vérifié avant l'appel du mailer : un échec de `setuid`,
+> privilèges non vérifié avant l'appel du mailer : un échec de `setuid`,
 > `setgid` ou `setgroups` n'était pas fatal.
 
 > **Le numéro de version ne suffit pas pour la CVE de 2026.** La branche stable
 > amont est restée en 1.9.17p2 (juillet 2025), le correctif étant le commit
 > `3e474c2` repris en patch par les distributions à partir de mars 2026.
 > `sudo -V` affiche donc 1.9.17p2 sur un système corrigé comme sur un système
-> vulnérable : lire le journal du paquet.
+> vulnérable : lire le journal du paquet.
 
 ```bash
 sudo -V | head -1                        # version amont
@@ -641,30 +647,29 @@ rpm -q --changelog sudo | head -20       # RHEL et Fedora
 ```
 
 État attendu : le journal mentionne la CVE-2026-35535 ou le correctif du mailer.
-Contournement tant que le paquet n'est pas à jour, en désactivant le mailer :
+Contournement tant que le paquet n'est pas à jour, en désactivant le mailer :
 
 ```bash
 sudo visudo -f /etc/sudoers.d/99-mailer  # Defaults mailerpath=""
 ```
 
-> **Durcir la configuration sudo.** Ajouter `Defaults !use_chroot` et supprimer
-> toute directive `CHROOT=` ou `runchroot=`, ce qui neutralise la voie de la
-> CVE chroot. Conserver `Defaults use_pty` et `Defaults env_reset`, et éviter
-> les règles host-spécifiques au profit de règles par groupe ou par commande.
+> **Durcir  la configuration sudo.** Ajouter `Defaults !use_chroot` et supprimer
+> toute directive `CHROOT=` ou `runchroot=`, ce qui neutralise la voie de la CVE
+> chroot.  Conserver  `Defaults use_pty`  et  `Defaults env_reset` ;  éviter les
+> règles host-spécifiques au profit de règles par groupe ou par commande.
 
 > **Limiter NOPASSWD au strict nécessaire.** Le réserver aux comptes de service,
 > restreint à des commandes précises avec chemin absolu, jamais `NOPASSWD: ALL`
-> pour un compte humain. Auditer :
+> pour un compte humain. Auditer :
 > `grep -r NOPASSWD /etc/sudoers /etc/sudoers.d/`
 
-> **Se méfier des commandes sudo qui ouvrent un shell.** Autoriser via sudo un
+> **Se  méfier  des commandes sudo qui ouvrent un shell.** Autoriser via sudo un
 > éditeur, un pager (`less`, `vi`) ou un interpréteur (`python`) revient souvent
-> à donner un shell root, ces outils permettant d'exécuter des commandes.
-> Préférer `sudoedit` pour l'édition, et le tag `NOEXEC` quand il est
-> disponible.
+> à  donner  un  shell  root,  ces  outils  permettant d'exécuter des commandes.
+> Préférer `sudoedit` pour l'édition et le tag `NOEXEC` quand il est disponible.
 
 > **Le périmètre de sudo ne couvre pas le noyau.** Une élévation locale peut
-> venir du noyau lui-même, comme la CVE-2026-31431 (avril 2026, CVSS 7.8) :
+> venir du noyau lui-même, comme la CVE-2026-31431 (avril 2026, CVSS 7.8) :
 > maintenir sudo à jour ne dispense pas des mises à jour de noyau.
 
 ---
@@ -674,11 +679,11 @@ sudo visudo -f /etc/sudoers.d/99-mailer  # Defaults mailerpath=""
 ### HISTCONTROL=erasedups est incompatible avec l'écriture incrémentale
 
 `erasedups` ne purge que la liste en mémoire. Avec `history -a` exécuté à chaque
-invite, les lignes partent au fichier avant toute purge : le fichier garde les
-doublons, la session non, et les 2 vues divergent. Comportement structurel.
+invite, les lignes partent au fichier avant toute purge. Le fichier garde les
+doublons, la session non : les 2 vues divergent. Comportement structurel.
 Employer `ignoreboth` seul, ou renoncer à l'écriture incrémentale.
 
-### Substitution de commande dans une boucle : performance catastrophique
+### Substitution de commande dans une boucle : performance catastrophique
 
 Appeler `$(commande)` à chaque itération relance un sous-processus à chaque
 tour, ce qui s'effondre sur des milliers d'itérations. Sortir l'appel de la
@@ -687,38 +692,38 @@ en Bash 5.3, qui exécute sans fork.
 
 ### Sous zsh, un script sans guillemets se comporte différemment sous bash
 
-`for f in $liste` fait un seul tour sous zsh et un tour par mot sous bash, le
-découpage IFS des expansions non protégées étant désactivé par défaut sous zsh.
-Comportement structurel, réglé par `setopt SH_WORD_SPLIT` mais au prix de la
-cohérence avec le reste de la configuration zsh. Contournement : mettre des
-guillemets systématiquement, et expanser explicitement quand un découpage est
+`for f in $liste` fait un seul tour sous zsh et un tour par mot sous bash : le
+découpage IFS des expansions non protégées y est désactivé par défaut.
+Comportement structurel. `setopt SH_WORD_SPLIT` le règle, au prix de la
+cohérence avec le reste de la configuration zsh. Contournement : mettre des
+guillemets systématiquement ; expanser explicitement quand un découpage est
 voulu, `${=var}` par les espaces ou `${(f)var}` par les sauts de ligne.
 
 ### Zsh perd moins de variables dans les tubes, ce qui masque un bogue portable
 
-Le dernier étage d'un tube s'exécute dans le shell courant sous zsh : une
+Le dernier étage d'un tube s'exécute dans le shell courant sous zsh : une
 variable modifiée dans `cmd | while read` y survit à la boucle. Le même code
-sous bash rend zéro. Un script mis au point sous zsh échoue une fois porté :
+sous bash rend zéro. Un script mis au point sous zsh échoue une fois porté :
 écrire `< <(commande)`, qui fonctionne dans les 2 shells.
 
 ### secure_path neutralise le PATH de l'utilisateur sous sudo
 
 Par défaut, sudo réinitialise le PATH selon `Defaults secure_path`. Une commande
-accessible dans le PATH de l'utilisateur devient introuvable sous sudo :
+accessible dans le PATH de l'utilisateur devient introuvable sous sudo :
 utiliser le chemin absolu, ou ajuster `secure_path` via `visudo`.
 
 ### LD_LIBRARY_PATH défini globalement casse des commandes système
 
 Défini dans l'environnement global, il force des binaires système à charger des
 bibliothèques inattendues, avec des erreurs de symboles à la clé. Ne jamais
-l'exporter globalement : le poser pour la seule commande concernée,
+l'exporter globalement : le poser pour la seule commande concernée,
 `LD_LIBRARY_PATH=/opt/lib commande`.
 
 ---
 
 ## Protocole d'urgence
 
-Situation : une modification de sudoers, du PATH ou d'un fichier de démarrage a
+Situation : une modification de sudoers, du PATH ou d'un fichier de démarrage a
 rendu le système inutilisable ou l'élévation impossible.
 
 **1. Stopper.** Ne pas fermer le terminal en cours. Ne lancer aucune autre
@@ -740,10 +745,10 @@ authentifiée en cours est la dernière voie d'accès.
 **5. Escalader.** Sans accès root et sans session de secours, passer au
 démarrage sur support externe.
 
-### Cas : le shell ne démarre plus après édition de sa configuration
+### Cas : le shell ne démarre plus après édition de sa configuration
 
-Le fichier fautif est lu avant l'invite : le terminal se ferme ou boucle sur une
-erreur. Démarrer sans aucun fichier de configuration, corriger, puis relancer.
+Le fichier fautif est lu avant l'invite : le terminal se ferme ou boucle sur une
+erreur. Démarrer sans aucun fichier de configuration, corriger, relancer.
 
 ```bash
 bash --norc --noprofile          # bash sans configuration
@@ -755,10 +760,10 @@ bash -n ~/.bashrc                # idem
 Depuis un autre shell, si le shell de connexion lui-même est cassé :
 `chsh -s /bin/bash` rétablit un shell fonctionnel sans toucher aux fichiers.
 
-### Cas : PATH cassé, plus aucune commande ne répond
+### Cas : PATH cassé, plus aucune commande ne répond
 
 Les commandes internes du shell restent disponibles. Reconstruire le PATH avec
-la commande interne `export`, sans dépendre d'un binaire externe :
+la commande interne `export`, sans dépendre d'un binaire externe :
 
 ```bash
 export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
@@ -769,7 +774,7 @@ rehash                           # zsh
 ### Cas : sudoers invalide, sudo refuse de fonctionner
 
 `visudo` empêche ce cas à l'écriture. Il survient après une édition directe.
-Ordre de tentative, du moins destructeur au plus lourd :
+Ordre de tentative, du moins destructeur au plus lourd :
 
 ```bash
 pkexec visudo                    # polkit, indépendant de sudoers
@@ -777,7 +782,7 @@ su -                             # si un mot de passe root existe
 ```
 
 À défaut, redémarrer en mode secours ou sur un support live, monter la racine et
-corriger le fichier :
+corriger le fichier :
 
 ```bash
 mount /dev/sdaX /mnt
@@ -798,7 +803,7 @@ id                               # identité et groupes courants
 ```
 
 Si aucune sauvegarde n'existe et que sudoers est cassé, la récupération passe
-par le support de secours : ne pas tenter les étapes suivantes.
+par le support de secours : ne pas tenter les étapes suivantes.
 
 ### Étapes de restauration
 
@@ -915,44 +920,44 @@ sudo, avis de sécurité  https://www.sudo.ws/security/advisories/
 
 ## Points clés à retenir
 
-Avant de nommer une fonction ou un alias : `type -a nom` sous bash, `whence -a
+Avant de nommer une fonction ou un alias : `type -a nom` sous bash, `whence -a
 nom` sous zsh, sinon un script du PATH est masqué sans message.
 
 `\commande` ne contourne que l'alias, `command commande` contourne aussi la
-fonction : viser le bon niveau selon ce qui masque. Retirer : `unset -f` sous
+fonction : viser le bon niveau selon ce qui masque. Retirer : `unset -f` sous
 bash, `unfunction` sous zsh.
 
-Après modification d'un fichier de démarrage : `exec bash` ou `exec zsh` plutôt
+Après modification d'un fichier de démarrage : `exec bash` ou `exec zsh` plutôt
 que `source`, qui empile les hooks et laisse en place ce qui a été supprimé du
 fichier.
 
-Variable absente en cron ou en SSH non interactif : ces contextes ne lisent ni
+Variable absente en cron ou en SSH non interactif : ces contextes ne lisent ni
 `~/.bashrc` ni `~/.profile`, définir l'environnement dans le contexte lui-même.
 
 Toute affectation de `$PATH` doit réinclure `$PATH`, sinon les commandes système
 disparaissent de la session.
 
-Pour préserver les variables d'une boucle de lecture : alimenter par
+Pour préserver les variables d'une boucle de lecture : alimenter par
 `< <(commande)`, jamais par `commande |`, qui crée un sous-shell.
 
-Avant d'éditer sudoers, le PATH système ou un fichier de démarrage : garder un
+Avant d'éditer sudoers, le PATH système ou un fichier de démarrage : garder un
 second terminal déjà authentifié.
 
-Éditer sudoers uniquement par `visudo`, et vérifier un fichier existant par
+Éditer sudoers uniquement par `visudo` ; vérifier un fichier existant par
 `visudo -c -f`.
 
-sudo : `sudo -V` ne prouve pas que la CVE-2026-35535 est corrigée, la branche
+sudo : `sudo -V` ne prouve pas que la CVE-2026-35535 est corrigée, la branche
 stable étant restée en 1.9.17p2. Lire le changelog du paquet.
 
-Sous zsh : `HISTFILE` sans `SAVEHIST` ne sauvegarde rien, `SAVEHIST` valant 0
+Sous zsh : `HISTFILE` sans `SAVEHIST` ne sauvegarde rien, `SAVEHIST` valant 0
 par défaut.
 
-Sous zsh, `~/.inputrc` est ignoré : les associations de touches passent par
+Sous zsh, `~/.inputrc` est ignoré : les associations de touches passent par
 `bindkey` dans `~/.zshrc`.
 
-Script écrit sous zsh et destiné à tourner sous bash : mettre des guillemets
-autour de chaque expansion, et alimenter les boucles par `< <(commande)`, les
-2 shells ne découpant ni ne sous-shellant de la même façon.
+Script écrit sous zsh et destiné à tourner sous bash : mettre des guillemets
+autour de chaque expansion, alimenter les boucles par `< <(commande)`. Les 2
+shells ne découpent ni ne sous-shellent de la même façon.
 
 `Ctrl-r` et `Alt-.` restent les 2 raccourcis les plus rentables, dans les
 2 shells.

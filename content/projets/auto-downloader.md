@@ -24,9 +24,9 @@ C'est le premier outil complet que j'ai écrit, avant que j'emploie une IA pour 
 
 ## Ce qui a motivé ce projet
 
-Beaucoup de bandes-son de jeux vidéo qui comptent pour moi n'existent tout simplement plus sur les plateformes officielles. Les causes varient. Certaines n'ont jamais été mises en vente numérique. D'autres l'ont été, puis retirées. D'autres encore dépendaient d'une licence expirée, ou n'ont jamais quitté le marché japonais en édition physique. Seuls quelques sites de fans en archivent encore des versions correctes.
+Beaucoup de bandes-son de jeux vidéo qui comptent pour moi n'existent tout simplement plus sur les plateformes officielles. Les causes varient. Certaines n'ont jamais été mises en vente numérique. D'autres l'ont été avant d'être retirées. D'autres encore dépendaient d'une licence expirée, ou n'ont jamais quitté le marché japonais en édition physique. Seuls quelques sites de fans en archivent encore des versions correctes.
 
-Ces sites se consultent au navigateur. Pour un album complet, cela veut dire cliquer piste par piste, sauvegarder chacune dans le bon dossier sous le bon nom, puis recommencer à l'album suivant.
+Ces sites se consultent au navigateur. Pour un album complet, cela veut dire cliquer piste par piste, sauvegarder chacune dans le bon dossier sous le bon nom et recommencer à l'album suivant.
 
 Le besoin tenait donc en une phrase : garder l'usage strictement personnel, mais transformer la corvée en un flux gérable, file d'attente et rythme de requêtes compris.
 

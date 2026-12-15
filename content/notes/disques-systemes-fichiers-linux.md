@@ -2,6 +2,11 @@
 title: "Disques, partitions et systèmes de fichiers"
 description: "Référence d'exploitation des opérations sur les disques sous Linux : écriture sectorielle et imagerie (dd), partitionnement GPT/MBR (parted), création de systèmes de fichiers (mkfs), analyse de l'espace (ncdu, du, df)."
 tags: ["linux", "cli", "dd", "parted", "mkfs", "ncdu", "runbook", "disques"]
+# Partie du livre des notes et rang dans cette partie : la table des
+# chapitres les lit, le classement par année ne voulait rien dire pour
+# des fiches de référence.
+partie: "Système"
+weight: 31
 updated: 2026-08-18
 validated: 2026-08-18
 owner: "opérateur du système"
@@ -33,17 +38,17 @@ Espace libre par montage                  df -h               Vue d'ensemble
                                                               rapide
 ```
 
-> En une  phrase : lsblk  pour identifier, parted  pour partitionner,  mkfs pour
+> En une  phrase : lsblk  pour identifier, parted  pour partitionner,  mkfs pour
 > formater, dd/ddrescue pour imager ou copier secteur à secteur, ncdu et df pour
 > analyser   l'occupation.   Toutes   ces   actions,    sauf  l'analyse,    sont
-> destructrices : vérifier la cible 2 fois.
+> destructrices : vérifier la cible 2 fois.
 
 ## Principes fondamentaux
 
 > Ces commandes ne demandent pas confirmation et  ne pardonnent pas. dd écrit là
-> où on lui dit,  sans filet ; un mkfs efface le  système de fichiers existant ;
-> parted réécrit  la table  de partitions.  Aucune corbeille,  aucun « êtes-vous
-> sûr ».   Une  lettre  de  disque   erronée  (sdb  au  lieu   de  sdc)  détruit
+> où on lui dit,  sans filet ; un mkfs efface le  système de fichiers existant ;
+> parted réécrit  la table  de partitions.  Aucune corbeille,  aucun « êtes-vous
+> sûr ».   Une  lettre  de  disque   erronée  (sdb  au  lieu   de  sdc)  détruit
 > le mauvais support.
 
 > Toujours  identifier la  cible  avant  d'écrire.  lsblk  montre la  hiérarchie
@@ -53,12 +58,12 @@ Espace libre par montage                  df -h               Vue d'ensemble
 > modèle, pas seulement par sa lettre.
 
 > Démonter avant de formater ou de partitionner. Modifier un système de fichiers
-> monté corrompt les données et peut figer  le système. Démonter ( `umount` ) la
-> cible  avant mkfs  ou  parted,  et vérifier  qu'aucun  processus ne  l'utilise
-> ( `lsof` , `fuser` ).
+> monté  corrompt  les  données et peut figer le système. Démonter (`umount`) la
+> cible  avant  mkfs  ou  parted  et  vérifier  qu'aucun  processus ne l'utilise
+> (`lsof`, `fuser`).
 
 > GPT a  remplacé MBR  pour les disques  modernes. MBR  est limité à  2 To  et 4
-> partitions primaires ;  GPT lève ces  limites et stocke une  table redondante.
+> partitions primaires ;  GPT lève ces  limites et stocke une  table redondante.
 > Pour tout nouveau  disque, choisir GPT, sauf contrainte  de compatibilité avec
 > un système très ancien.
 
@@ -68,11 +73,11 @@ Espace libre par montage                  df -h               Vue d'ensemble
 > des erreurs de  lecture, ddrescue est  préférable à dd car  il continue malgré
 > les secteurs défectueux.
 
-> L'espace  disque a  2 ennemis  distincts :  les octets  et  les inodes.  Un
-> « disque plein » peut  venir de fichiers volumineux (df montre  les octets) ou
-> d'une  multitude  de  petits  fichiers   épuisant  les  inodes  (  `df -i`  ).
-> Diagnostiquer les 2 ; ncdu trouve  les gros consommateurs d'octets, mais un
-> manque d'inodes exige `df -i` et la chasse aux répertoires surpeuplés.
+> L'espace  disque  a 2 ennemis distincts : les octets et les inodes. Un «disque
+> plein»  peut  venir  de  fichiers  volumineux  (df montre les octets) ou d'une
+> multitude  de petits fichiers épuisant les inodes (`df -i`). Diagnostiquer les
+> 2 ; ncdu trouve les gros consommateurs d'octets, mais un manque d'inodes exige
+> `df -i` et la chasse aux répertoires surpeuplés.
 
 ## Opérations standard
 
@@ -88,8 +93,8 @@ sudo blkid                            # UUID et type de chaque partition
 df -h                                 # espace par système de fichiers monté
 ```
 
-État attendu :  la  cartographie des disques  s'affiche.  Cette étape  n'est pas
-optionnelle :  elle conditionne la  sûreté de  toutes les  opérations suivantes.
+État attendu :  la  cartographie des disques  s'affiche.  Cette étape  n'est pas
+optionnelle :  elle conditionne la  sûreté de  toutes les  opérations suivantes.
 Confirmer le disque par sa taille et son modèle, jamais par sa seule lettre.
 
 ### Partitionner (parted)
@@ -106,7 +111,7 @@ sudo parted /dev/sdX                  # session interactive
 sudo parted -s /dev/sdX mklabel gpt mkpart primary ext4 1MiB 100%
 ```
 
-État  attendu :  la  table  de  partitions est  créée.  `mklabel`  efface  toute
+État  attendu :  la  table  de  partitions est  créée.  `mklabel`  efface  toute
 partition existante. Aligner la première partition  sur 1 MiB (défaut de parted)
 pour les performances. Vérifier avec `print` avant de quitter.
 
@@ -122,8 +127,8 @@ sudo mkfs.btrfs /dev/sdX1            # Btrfs (snapshots, CoW)
 sudo blkid /dev/sdX1
 ```
 
-État attendu :  le  système de fichiers  est créé,  prêt à  monter.  mkfs efface
-irrémédiablement le  contenu existant. Choisir  le FS selon l'usage :  ext4 pour
+État attendu :  le  système de fichiers  est créé,  prêt à  monter.  mkfs efface
+irrémédiablement le  contenu existant. Choisir  le FS selon l'usage :  ext4 pour
 Linux, exFAT ou FAT32 pour l'échange multiplateforme, Btrfs pour les snapshots.
 
 ### Imager et copier secteur à secteur (dd, ddrescue)
@@ -139,7 +144,7 @@ sudo dd if=/dev/sdX of=/dev/sdY bs=4M status=progress conv=fsync
 sudo ddrescue /dev/sdX image.img journal.logfile
 ```
 
-État   attendu :   l'image  ou   le   clone  est   écrit,   octet  pour   octet.
+État   attendu :   l'image  ou   le   clone  est   écrit,   octet  pour   octet.
 `status=progress` est  indispensable pour suivre  une opération longue.  Pour un
 disque qui présente des secteurs illisibles,  utiliser ddrescue avec son fichier
 journal, qui permet de reprendre et de réessayer les zones difficiles.
@@ -155,17 +160,17 @@ du -sh /chemin/*                      # taille de chaque sous-élément
 du -sh /chemin/* | sort -rh | head    # les plus gros, classés
 ```
 
-État attendu : les  consommateurs d'espace sont identifiés. ncdu  est l'outil le
+État attendu : les  consommateurs d'espace sont identifiés. ncdu  est l'outil le
 plus efficace pour explorer interactivement. Si df montre de la place libre mais
-que l'écriture échoue,  vérifier `df -i`  : les inodes peuvent  être épuisés par
+que l'écriture échoue,  vérifier `df -i`  : les inodes peuvent  être épuisés par
 une multitude de petits fichiers.
 
 ## Dépannage par symptôme
 
 ### dd a écrit sur le mauvais disque
 
-Symptôme : un  disque de données  a été écrasé  par une image.  Cause probable :
-lettre de  périphérique erronée (sdb vs  sdc), non vérifiée  avant. Correction :
+Symptôme : un  disque de données  a été écrasé  par une image.  Cause probable :
+lettre de  périphérique erronée (sdb vs  sdc), non vérifiée  avant. Correction :
 arrêter immédiatement, ne plus écrire, tenter une récupération.
 
 ```bash
@@ -178,9 +183,9 @@ sudo ddrescue /dev/sdX rescue.img rescue.log   # imager d'abord
 
 ### « Device or resource busy » au démontage ou au formatage
 
-Symptôme :  umount ou  mkfs refuse  d'agir,  le périphérique  est occupé.  Cause
-probable : un  processus utilise le  point de montage,  ou il est  encore monté.
-Correction : identifier et arrêter ce qui occupe.
+Symptôme :  umount ou  mkfs refuse  d'agir,  le périphérique  est occupé.  Cause
+probable : un  processus utilise le  point de montage,  ou il est  encore monté.
+Correction : identifier et arrêter ce qui occupe.
 
 ```bash
 lsof +D /point/de/montage             # processus utilisant le montage
@@ -190,8 +195,8 @@ sudo umount /dev/sdX1                 # une fois libéré
 
 ### « No space left on device » alors que df montre de la place
 
-Symptôme :  l'écriture  échoue bien  que  df affiche  de l'espace  libre.  Cause
-probable : les  inodes sont épuisés (beaucoup de  petits fichiers). Correction :
+Symptôme :  l'écriture  échoue bien  que  df affiche  de l'espace  libre.  Cause
+probable : les  inodes sont épuisés (beaucoup de  petits fichiers). Correction :
 vérifier les inodes et faire le ménage.
 
 ```bash
@@ -202,8 +207,8 @@ find /chemin -xdev -type f | cut -d/ -f1-4 | sort | uniq -c | sort -rn | head
 
 ### parted refuse d'écrire ou avertit sur l'alignement
 
-Symptôme :  parted  signale un  mauvais alignement  ou un  chevauchement.  Cause
-probable :  partition  non  alignée  sur une  frontière  optimale.  Correction :
+Symptôme :  parted  signale un  mauvais alignement  ou un  chevauchement.  Cause
+probable :  partition  non  alignée  sur une  frontière  optimale.  Correction :
 laisser parted aligner (unités MiB) et démarrer à 1MiB.
 
 ```bash
@@ -212,9 +217,9 @@ sudo parted -a optimal /dev/sdX mkpart primary ext4 1MiB 100%
 
 ## Sécurité et précautions
 
-> La  règle d'or :  identifier  la  cible avant  d'écrire.  Relire `lsblk -f`  ,
-> confirmer le  disque par sa taille  et son modèle.  La majorité des  pertes de
-> données dd/mkfs viennent  d'une lettre de périphérique confondue.  Une seconde
+> La  règle  d'or :  identifier  la  cible  avant  d'écrire.  Relire `lsblk -f`,
+> confirmer  le  disque  par  sa taille et son modèle. La majorité des pertes de
+> données  dd/mkfs  viennent d'une lettre de périphérique confondue. Une seconde
 > de vérification contre une perte irréversible.
 
 > Démonter avant  de modifier.  mkfs et  parted sur un  FS monté  corrompent les
@@ -231,7 +236,7 @@ sudo parted -a optimal /dev/sdX mkpart primary ext4 1MiB 100%
 
 ## Protocole d'urgence
 
-Situation : une écriture s'est faite sur le mauvais support, une partition a été
+Situation : une écriture s'est faite sur le mauvais support, une partition a été
 supprimée, un système de fichiers a été créé par-dessus des données.
 
 **1. Arrêter toute écriture, immédiatement.** C'est la seule action dont
@@ -265,10 +270,10 @@ sudo file -s /dev/sdXN          # signature de début de partition
 ```
 
 **4. Isoler le support.** Débrancher si c'est un disque externe. S'il s'agit
-d'un disque système et que la machine tourne encore, ne pas redémarrer : le
+d'un disque système et que la machine tourne encore, ne pas redémarrer : le
 démarrage écrit. Passer par une clé de secours pour la suite.
 
-**5. Décider avant d'agir.** 2 chemins seulement, et ils s'excluent :
+**5. Décider avant d'agir.** 2 chemins seulement et ils s'excluent :
 
 ```
 Données irremplaçables       imager d'abord, travailler sur la copie,
@@ -294,7 +299,7 @@ command -v ddrescue              # sinon : installer depuis un AUTRE support
 ```
 
 L'espace de destination doit être au moins égal à la taille totale du disque
-source, pas à celle des données : l'image est sectorielle.
+source, pas à celle des données : l'image est sectorielle.
 
 ### Étapes
 
@@ -307,7 +312,7 @@ sudo ddrescue -d -r3 /dev/sdX /destination/image.img /destination/image.map
 ```
 
 État attendu : `ddrescue` affiche le taux de secteurs récupérés et écrit un
-fichier de journal. Ce journal permet de reprendre une passe interrompue :
+fichier de journal. Ce journal permet de reprendre une passe interrompue :
 ne pas le supprimer.
 
 **2. Travailler sur une copie de l'image, pas sur l'image elle-même.**
@@ -324,7 +329,7 @@ sudo testdisk /destination/travail.img              # analyse et reconstruction
 ```
 
 Pour extraire des fichiers sans reconstruire la table, `photorec` travaille par
-signatures : il retrouve le contenu mais perd les noms et l'arborescence.
+signatures : il retrouve le contenu mais perd les noms et l'arborescence.
 
 **4. Vérifier un système de fichiers retrouvé avant de le monter en écriture.**
 
@@ -333,8 +338,8 @@ sudo fsck -n /dev/loopNp1        # -n : diagnostic seul, aucune réparation
 sudo mount -o ro /dev/loopNp1 /mnt/verif
 ```
 
-**5. Recopier ce qui a été retrouvé vers un support sain**, puis seulement
-alors réutiliser le support d'origine.
+**5. Recopier ce qui a été retrouvé vers un support sain**, avant de réutiliser
+le support d'origine.
 
 ### Validation d'état
 
@@ -344,8 +349,8 @@ find /destination/restaure -type f | wc -l       # volumétrie attendue
 sudo losetup -d /dev/loopN                       # détacher proprement
 ```
 
-État attendu : le nombre de fichiers correspond à ce qui était attendu, un
-échantillon s'ouvre correctement, et le périphérique de boucle est détaché.
+État attendu : le nombre de fichiers correspond à ce qui était attendu, un
+échantillon s'ouvre correctement et le périphérique de boucle est détaché.
 
 ---
 
@@ -378,9 +383,9 @@ L'occupation de `/tmp` en tmpfs, bornée indépendamment du disque, relève du
 runbook temporaires-vidages.
 
 Le cas des fichiers supprimés encore ouverts explique la plupart des écarts
-entre `du` et `df` : `du` parcourt les entrées de répertoire, un fichier
-supprimé n'en a plus, et son espace reste pourtant réservé jusqu'à la fermeture
-du dernier descripteur.
+entre `du` et `df` : `du` parcourt les entrées de répertoire, un fichier
+supprimé n'en a plus ; son espace reste pourtant réservé jusqu'à la fermeture du
+dernier descripteur.
 
 ---
 
@@ -399,20 +404,20 @@ Documentation btrfs  https://btrfs.readthedocs.io/
 
 ## Points clés à retenir
 
-> dd,  mkfs et  parted sont destructeurs  et sans  confirmation :  identifier la
+> dd,  mkfs et  parted sont destructeurs  et sans  confirmation :  identifier la
 > cible avec lsblk -f, par taille et modèle, avant chaque action.
 
-> Démonter (umount) avant de formater  ou partitionner ; lsof/fuser pour trouver
-> ce qui occupe un périphérique « busy ».
+> Démonter (umount) avant de formater  ou partitionner ; lsof/fuser pour trouver
+> ce qui occupe un périphérique « busy ».
 
-> GPT pour  tout nouveau disque (au-delà  de 2 To,  plus de 4  partitions) ; MBR
+> GPT pour  tout nouveau disque (au-delà  de 2 To,  plus de 4  partitions) ; MBR
 > seulement par contrainte de compatibilité.
 
-> dd :  bs=4M pour la  vitesse, status=progress pour  le suivi,  conv=fsync pour
+> dd :  bs=4M pour la  vitesse, status=progress pour  le suivi,  conv=fsync pour
 > garantir l'écriture. ddrescue sur un support défaillant.
 
-> « Disque plein »  a  2 causes :  octets (df  -h, ncdu)  ou inodes  (df -i).
+> « Disque plein »  a  2 causes :  octets (df  -h, ncdu)  ou inodes  (df -i).
 > Diagnostiquer les 2.
 
-> Récupération : ne  plus écrire sur  le disque touché, l'imager  avec ddrescue,
+> Récupération : ne  plus écrire sur  le disque touché, l'imager  avec ddrescue,
 > travailler sur la copie.

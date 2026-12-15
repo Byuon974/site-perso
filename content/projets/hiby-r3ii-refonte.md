@@ -126,7 +126,7 @@ Le premier essai n'a rien donné. La décompilation a dit pourquoi en quelques m
 
 ## Le halo et ce que le mode clair a imposé
 
-Il manquait encore un élément de la maquette : un halo de couleur derrière la pochette, sur l'écran de lecture. Dans la nuit du jour 3 au jour 4, une image plein écran, posée derrière tous les autres éléments, a donné le résultat attendu en mode sombre. Le halo suit même la couleur d'accent que l'on règle dans les menus, sans une ligne de code.
+Il manquait encore un élément de la maquette : un halo de couleur derrière la pochette, sur l'écran de lecture. Dans la nuit du jour 3 au jour 4, une image plein écran posée derrière tous les autres éléments a donné le résultat attendu en mode sombre. Le halo suit même la couleur d'accent réglée dans les menus. Sans une ligne de code.
 
 <figure>
   <picture>
@@ -177,7 +177,7 @@ Une refonte se juge aussi à ce qu'elle refuse. En cours de route, 4 pistes ont
 - **le cache de pochettes sur la carte**, qui demandait du code neuf pour un gain que la bibliothèque obtient autrement, avec des images de taille raisonnable : agrandir le cache en mémoire, déjà présent, a suffi ;
 - **les briques internes du système**, qui datent de plusieurs années : les moderniser risquerait tout pour ne rien rapporter d'utile, elles restent en l'état.
 
-Restait une dernière tentation : remplacer tout le logiciel par Rockbox, un lecteur libre qui tourne déjà sur des modèles voisins. Le port était faisable, le lecteur HiBy restant disponible au démarrage ; il aurait toutefois fallu partir d'un portage encore instable, conçu pour d'autres appareils. Chacune de ces décisions est notée avec sa raison, de sorte qu'aucune piste ne sera rouverte par oubli.
+Restait une dernière tentation : remplacer tout le logiciel par Rockbox, un lecteur libre qui tourne déjà sur des modèles voisins. Le port était faisable, le lecteur HiBy restant disponible au démarrage. Il aurait toutefois fallu partir d'un portage encore instable, conçu pour d'autres appareils. Chacune de ces décisions est notée avec sa raison. Aucune piste ne se rouvrira par oubli.
 
 Le projet s'arrête à la version 7, au petit matin du jour 4. D'autres idées restent ouvertes : une liseuse qui adapte la taille du texte à l'écran, une entrée blanche dans le sélecteur de couleur. Chacune demanderait du code neuf pour un confort marginal. Le gain ne justifie plus l'effort : c'est le bon moment pour s'arrêter.
 

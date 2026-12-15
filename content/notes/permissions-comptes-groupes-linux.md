@@ -1,28 +1,33 @@
 ---
 title: "Permissions, comptes et groupes"
-description: "Référence d'exploitation de la gestion des droits et des identités sous Linux : permissions de fichiers (chmod), propriété (chown, chgrp), comptes utilisateurs (useradd), groupes (groupadd, groupmod, gpasswd), et surveillance des sessions (who, w)."
+description: "Référence d'exploitation de la gestion des droits et des identités sous Linux : permissions de fichiers (chmod), propriété (chown, chgrp), comptes utilisateurs (useradd), groupes (groupadd, groupmod, gpasswd) et surveillance des sessions (who, w)."
 tags: ["linux", "cli", "chmod", "chown", "useradd", "runbook", "permissions", "securite"]
+# Partie du livre des notes et rang dans cette partie : la table des
+# chapitres les lit, le classement par année ne voulait rien dire pour
+# des fiches de référence.
+partie: "Droits et sécurité"
+weight: 40
 updated: 2026-08-18
 validated: 2026-08-18
 owner: "opérateur du système"
 target: "Linux (Arch/Artix, Debian, RHEL), shadow-utils"
 ---
 
-_Référence d'exploitation de la gestion des droits et des identités sous Linux : permissions de fichiers (chmod), propriété (chown, chgrp), comptes utilisateurs (useradd), groupes (groupadd, groupmod, gpasswd), et surveillance des sessions (who, w). Couvre les opérations courantes, le dépannage par symptôme, la sécurité et les pièges classiques. Cible un usage en ligne de commande sur systèmes Linux._
+_Référence d'exploitation de la gestion des droits et des identités sous Linux : permissions de fichiers (chmod), propriété (chown, chgrp), comptes utilisateurs (useradd), groupes (groupadd, groupmod, gpasswd) et surveillance des sessions (who, w). Couvre les opérations courantes, le dépannage par symptôme, la sécurité et les pièges classiques. Cible un usage en ligne de commande sur systèmes Linux._
 
 ## Principes fondamentaux
 
 > 3  entités, 3  permissions,  lues en  octal ou  en symbolique.  Chaque
 > fichier porte des droits pour le propriétaire (u), le groupe (g) et les autres
 > (o),  chacun en lecture  (r=4),  écriture (w=2),  exécution (x=1).  Le triplet
-> octal (par exemple 755) résume les 3 ; la forme symbolique (rwxr-xr-x) les
+> octal (par exemple 755) résume les 3 ; la forme symbolique (rwxr-xr-x) les
 > détaille. chmod accepte les 2 notations.
 
-> Sur un répertoire, x veut dire « traverser »,  pas « exécuter ». Le bit x d'un
+> Sur un répertoire, x veut dire « traverser »,  pas « exécuter ». Le bit x d'un
 > répertoire autorise l'accès à son contenu (cd, accès aux fichiers par chemin),
 > tandis que r  autorise le listing des noms.  Un répertoire en r  sans x laisse
-> voir   les  noms   sans   y  accéder,    source   classique  de   « Permission
-> denied » déroutants.
+> voir   les  noms   sans   y  accéder,    source   classique  de   « Permission
+> denied » déroutants.
 
 > Les bits  spéciaux changent le comportement  d'exécution et de  groupe. setuid
 > (4000) exécute un binaire avec l'identité  du propriétaire, setgid (2000) avec
@@ -32,14 +37,14 @@ _Référence d'exploitation de la gestion des droits et des identités sous Linu
 
 > Propriété  et  permissions  sont 2  choses  distinctes.  chown  change  qui
 > possède, chmod change ce que chacun peut faire. Modifier l'un sans l'autre est
-> une cause  fréquente d'accès  refusé : un fichier  bien permissionné  mais mal
+> une cause  fréquente d'accès  refusé : un fichier  bien permissionné  mais mal
 > possédé reste inaccessible.
 
-> Groupe primaire et groupes  secondaires ne jouent pas le même  rôle. Le groupe
-> primaire  est  celui  des  fichiers  créés  par  l'utilisateur ;  les  groupes
-> secondaires  ouvrent des  accès supplémentaires.  Une  modification de  groupe
-> secondaire  ne prend  effet qu'à  la prochaine  ouverture de  session (ou  via
-> `newgrp` ), car les groupes sont fixés au login.
+> Groupe  primaire  et groupes secondaires ne jouent pas le même rôle. Le groupe
+> primaire  est  celui  des  fichiers  créés  par  l'utilisateur ;  les  groupes
+> secondaires  ouvrent  des  accès  supplémentaires.  Une modification de groupe
+> secondaire  ne  prend  effet  qu'à  la  prochaine ouverture de session (ou via
+> `newgrp`), car les groupes sont fixés au login.
 
 > Toujours garder une session privilégiée ouverte lors d'un changement de droits
 > massif.  Un chmod  ou chown récursif  erroné sur  /etc, /usr  ou le  home peut
@@ -63,8 +68,8 @@ chmod 1777 /tmp
 chmod --reference=modele fichier   # copie les permissions d'un autre fichier
 ```
 
-État attendu :  les permissions changent.  Le `X`  majuscule en récursif  est la
-bonne pratique : il pose x sur les répertoires et les fichiers déjà exécutables,
+État attendu :  les permissions changent.  Le `X`  majuscule en récursif  est la
+bonne pratique : il pose x sur les répertoires et les fichiers déjà exécutables,
 sans rendre exécutable chaque fichier de données.
 
 ### Changer la propriété (chown, chgrp)
@@ -79,7 +84,7 @@ chown --reference=modele fichier
 chown :groupe fichier              # change seulement le groupe (syntaxe chown)
 ```
 
-État attendu :  propriétaire et/ou groupe changent. Sur  un changement récursif,
+État attendu :  propriétaire et/ou groupe changent. Sur  un changement récursif,
 vérifier d'abord  la cible (un chemin  erroné est destructeur). chgrp  ne touche
 jamais au propriétaire, utile quand seule l'appartenance de groupe doit bouger.
 
@@ -97,8 +102,8 @@ usermod -s /bin/zsh alice                # change le shell
 userdel -r alice                         # supprime le compte ET son home
 ```
 
-État attendu : le compte est créé, modifié ou supprimé. Le `-a` de `usermod -aG`
-est critique :  sans lui,  l'utilisateur est retiré  de tous ses  autres groupes
+État attendu : le compte est créé, modifié ou supprimé. Le `-a` de `usermod -aG`
+est critique :  sans lui,  l'utilisateur est retiré  de tous ses  autres groupes
 secondaires. Un compte de service prend `-r` (système) et un shell nologin.
 
 ### Gérer les groupes (groupadd, groupmod, gpasswd)
@@ -113,9 +118,9 @@ groupdel projet                    # supprime le groupe
 id alice                           # vérifie les groupes effectifs
 ```
 
-État attendu : le  groupe est créé ou modifié, l'appartenance  ajustée. Après un
-ajout de  groupe secondaire, l'utilisateur  doit rouvrir une session  (ou lancer
-`newgrp projet` ) pour que le groupe soit actif.
+État  attendu :  le groupe est créé ou modifié, l'appartenance ajustée. Après un
+ajout  de  groupe  secondaire, l'utilisateur doit rouvrir une session (ou lancer
+`newgrp projet`) pour que le groupe soit actif.
 
 ### Surveiller les sessions (who, w)
 
@@ -128,7 +133,7 @@ w utilisateur                      # sessions d'un utilisateur précis
 last                               # historique des connexions
 ```
 
-État attendu : la liste des sessions s'affiche.  `w` est plus riche que `who`  :
+État attendu : la liste des sessions s'affiche.  `w` est plus riche que `who`  :
 il montre  la charge, le  temps d'inactivité et  la commande en cours  de chaque
 session, utile pour repérer une session oubliée ou suspecte.
 
@@ -136,9 +141,9 @@ session, utile pour repérer une session oubliée ou suspecte.
 
 ### « Permission denied » alors que les permissions semblent bonnes
 
-Symptôme : l'accès échoue malgré des droits  rwx apparents sur le fichier. Cause
-probable : un répertoire parent manque du  bit x (traversée), ou le propriétaire
-est incorrect. Correction : vérifier la chaîne de répertoires et la propriété.
+Symptôme : l'accès échoue malgré des droits  rwx apparents sur le fichier. Cause
+probable : un répertoire parent manque du  bit x (traversée), ou le propriétaire
+est incorrect. Correction : vérifier la chaîne de répertoires et la propriété.
 
 ```bash
 namei -l /chemin/complet/vers/fichier   # montre les droits à chaque niveau
@@ -148,9 +153,9 @@ chmod o+x /chemin/parent                # rétablir la traversée si besoin
 
 ### usermod a retiré l'utilisateur de ses groupes
 
-Symptôme :  après  un  usermod  -G,  l'utilisateur  a  perdu  des  accès.  Cause
-probable :   `-G`  sans  `-a`   remplace  la  liste  des   groupes  secondaires.
-Correction : toujours utiliser `-aG` pour ajouter.
+Symptôme :  après  un  usermod  -G,  l'utilisateur  a  perdu  des  accès.  Cause
+probable :   `-G`  sans  `-a`   remplace  la  liste  des   groupes  secondaires.
+Correction : toujours utiliser `-aG` pour ajouter.
 
 ```bash
 usermod -aG nouveaugroupe utilisateur   # AJOUTE sans retirer les autres
@@ -159,9 +164,9 @@ id utilisateur                           # vérifier le résultat
 
 ### Un nouveau groupe n'est pas pris en compte
 
-Symptôme : un utilisateur  ajouté à un groupe n'a pas les  accès attendus. Cause
-probable : les groupes sont fixés à l'ouverture de session ; la session courante
-est   antérieure.    Correction :    rouvrir   une   session   ou   activer   le
+Symptôme : un utilisateur  ajouté à un groupe n'a pas les  accès attendus. Cause
+probable : les groupes sont fixés à l'ouverture de session ; la session courante
+est   antérieure.    Correction :    rouvrir   une   session   ou   activer   le
 groupe ponctuellement.
 
 ```bash
@@ -171,9 +176,9 @@ newgrp projet                      # active le groupe dans le shell courant
 
 ### Un chmod récursif a cassé des accès
 
-Symptôme : après un  chmod -R, des programmes ou des  connexions échouent. Cause
-probable :  x retiré sur  des répertoires,  ou permissions  trop larges  sur des
-fichiers   sensibles.   Correction :    utiliser   X   majuscule  et   restaurer
+Symptôme : après un  chmod -R, des programmes ou des  connexions échouent. Cause
+probable :  x retiré sur  des répertoires,  ou permissions  trop larges  sur des
+fichiers   sensibles.   Correction :    utiliser   X   majuscule  et   restaurer
 les cas particuliers.
 
 ```bash
@@ -185,13 +190,13 @@ chmod 700 ~/.ssh && chmod 600 ~/.ssh/*
 ## Sécurité
 
 > Surveiller les  binaires setuid/setgid. Un  binaire setuid root mal  écrit est
-> une   voie    d'escalade   de    privilèges.     Inventorier   régulièrement :
+> une   voie    d'escalade   de    privilèges.     Inventorier   régulièrement :
 > `find / -perm -4000 -type f 2>/dev/null`  (setuid) et  `-perm -2000` (setgid).
 > Retirer le bit des binaires qui n'en ont pas besoin.
 
-> Comptes de service  sans shell de login.  Un compte qui n'a pas  vocation à se
-> connecter prend un shell  `nologin` ou `false` et l'option `-r`  . Cela réduit
-> la surface d'attaque si le compte est compromis.
+> Comptes  de  service  sans shell de login. Un compte qui n'a pas vocation à se
+> connecter prend un shell `nologin` ou `false` et l'option `-r`. Cela réduit la
+> surface d'attaque si le compte est compromis.
 
 > Permissions minimales  sur les  fichiers sensibles. Clés  SSH privées  en 600,
 > ~/.ssh  en 700,  fichiers de  configuration contenant  des secrets  en 600  et
@@ -203,8 +208,8 @@ chmod 700 ~/.ssh && chmod 600 ~/.ssh/*
 
 ## Protocole d'urgence
 
-Situation : un `chmod` ou un `chown` récursif a été lancé sur une arborescence
-système, ou un compte a perdu son accès. Le symptôme typique est immédiat :
+Situation : un `chmod` ou un `chown` récursif a été lancé sur une arborescence
+système, ou un compte a perdu son accès. Le symptôme typique est immédiat :
 `sudo` refuse de fonctionner, les services tombent, la session graphique ne
 démarre plus.
 
@@ -212,7 +217,7 @@ démarre plus.
 valide, c'est la seule voie de réparation. Ne pas se déconnecter, ne pas
 redémarrer.
 
-**2. Vérifier ce qui reste possible**, avant que le ticket sudo n'expire :
+**2. Vérifier ce qui reste possible**, avant que le ticket sudo n'expire :
 
 ```bash
 sudo -v                          # renouvelle l'autorisation tant qu'elle marche
@@ -220,7 +225,7 @@ sudo -i                          # ouvre un shell root et le GARDE ouvert
 ```
 
 Un shell root ouvert dans un second terminal vaut mieux que toute autre
-précaution : le conserver pendant toute la réparation.
+précaution : le conserver pendant toute la réparation.
 
 **3. Mesurer l'étendue.** Un récursif laisse une trace de date homogène, ce qui
 permet de délimiter précisément ce qui a été touché.
@@ -231,7 +236,7 @@ find /chemin -newermt '-10 minutes' | wc -l
 ```
 
 **4. Vérifier les 3 points qui bloquent tout.** Dans cet ordre, ce sont eux
-qui décident si le système reste utilisable :
+qui décident si le système reste utilisable :
 
 ```bash
 stat -c '%a %U:%G %n' /usr/bin/sudo   # attendu : 4755 root:root
@@ -240,11 +245,11 @@ stat -c '%a %U:%G %n' /etc/shadow     # attendu : 600 ou 640, jamais 644
 ```
 
 Un `/etc/shadow` devenu lisible par tous est un incident de sécurité, pas
-seulement une gêne : traiter les mots de passe comme exposés.
+seulement une gêne : traiter les mots de passe comme exposés.
 
 **5. Escalader si l'élévation est déjà perdue.** Sans sudo ni session root,
-essayer dans l'ordre `pkexec`, puis `su -`, puis le démarrage sur une clé de
-secours. Le runbook clé de secours prend le relais.
+essayer dans l'ordre : `pkexec`, `su -`, le démarrage sur une clé de secours. Le
+runbook clé de secours prend le relais.
 
 ---
 
@@ -261,7 +266,7 @@ pacman -Qkk 2>&1 | tail -3       # sur Arch : ampleur des écarts constatés
 ### Étapes
 
 **1. Rétablir les droits critiques à la main**, avant tout le reste, parce que
-la suite en dépend :
+la suite en dépend :
 
 ```bash
 sudo chown root:root /usr/bin/sudo && sudo chmod 4755 /usr/bin/sudo
@@ -271,7 +276,7 @@ sudo chmod 644 /etc/passwd /etc/group
 ```
 
 **2. Restaurer les droits d'un ensemble de paquets.** C'est la seule méthode
-fiable pour une arborescence système : le gestionnaire de paquets connaît les
+fiable pour une arborescence système : le gestionnaire de paquets connaît les
 modes attendus, pas l'opérateur.
 
 ```bash
@@ -285,7 +290,7 @@ sudo apt install --reinstall paquet
 ```
 
 **3. Réparer un dossier personnel.** Les droits y sont uniformes, la
-reconstruction est directe :
+reconstruction est directe :
 
 ```bash
 sudo chown -R utilisateur:utilisateur /home/utilisateur
@@ -367,9 +372,9 @@ man 5 sudoers, man 8 visudo                     primaire    2026-09-03
 man 7 acl, man 1 setfacl                        primaire    2026-09-03
 ```
 
-Ce qui bouge : les valeurs par défaut de `/etc/login.defs` selon la
-distribution, et le comportement de `sudo` sur les variables d'environnement.
-La série sudo-rs diverge de sudo sur certaines options : voir le runbook
+Ce qui bouge : les valeurs par défaut de `/etc/login.defs` selon la
+distribution ; le comportement de `sudo` sur les variables d'environnement. La
+série sudo-rs diverge de sudo sur certaines options : voir le runbook
 socle-gnu-outils-rust.
 
 ---
@@ -379,20 +384,20 @@ socle-gnu-outils-rust.
 > Permissions  en  octal  (755)  ou  symbolique  (rwxr-xr-x),   pour  u/g/o,  en
 > r=4/w=2/x=1. chmod accepte les 2.
 
-> Sur un répertoire,  x = traverser, r = lister.  Un « Permission denied » vient
-> souvent d'un parent sans x : namei -l le révèle.
+> Sur un répertoire,  x = traverser, r = lister.  Un « Permission denied » vient
+> souvent d'un parent sans x : namei -l le révèle.
 
-> usermod  -aG,  jamais  -G  seul :  sans  -a,  l'utilisateur  perd  ses  autres
+> usermod  -aG,  jamais  -G  seul :  sans  -a,  l'utilisateur  perd  ses  autres
 > groupes secondaires.
 
 > Un   groupe   secondaire   ajouté   ne   prend   effet   qu'à   la   prochaine
 > session (ou via newgrp).
 
-> En récursif, chmod -R u+rwX,go+rX :  le X majuscule évite de rendre exécutable
+> En récursif, chmod -R u+rwX,go+rX :  le X majuscule évite de rendre exécutable
 > chaque fichier de données.
 
-> chown change  la propriété,  chmod les droits :  un fichier mal  possédé reste
+> chown change  la propriété,  chmod les droits :  un fichier mal  possédé reste
 > inaccessible même bien permissionné.
 
-> Sécurité : auditer les setuid/setgid (find -perm -4000), comptes de service en
+> Sécurité : auditer les setuid/setgid (find -perm -4000), comptes de service en
 > nologin, clés SSH en 600 / ~/.ssh en 700.

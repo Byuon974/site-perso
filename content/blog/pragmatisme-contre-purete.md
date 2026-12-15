@@ -9,11 +9,11 @@ categories: ["méthode"]
 
 Quand mon tuteur m'a demandé de concevoir une plateforme SaaS, je m'y suis mis avec sérieux et avec la mauvaise méthode. J'ai cherché mes solutions dans les endroits que je connaissais déjà. Le résultat a été plus insidieux qu'un blocage : j'avançais trop lentement pour l'échéance qu'on m'avait donnée.
 
-Il m'a fallu des mois pour nommer ce qui clochait. Le symptôme était pourtant net : devant chaque question neuve, je repartais vers le backend, mon terrain connu, et j'y cherchais une réponse qui était ailleurs. Trouver la bonne solution est moins un problème de manque d'options qu'un problème de carte mentale trop étroite.
+Il m'a fallu des mois pour nommer ce qui clochait. Le symptôme était pourtant net : devant chaque question neuve, je repartais vers le backend, mon terrain connu, pour y chercher une réponse qui était ailleurs. Trouver la bonne solution est moins un problème de manque d'options qu'un problème de carte mentale trop étroite.
 
 ## À quoi ressemble une carte trop étroite
 
-Concrètement, ça donnait ceci. Je m'enlisais dans la comparaison d'ORM alors que le vrai arbitrage se jouait ailleurs. Je passais des heures sur une configuration de VPS pour finir sans décision. Chaque question méritait qu'on s'y penche. Aucune ne faisait avancer l'application, et je manquais de recul pour trancher vite. Je m'épuisais dans des demi-choix au lieu de construire.
+Concrètement, ça donnait ceci. Je m'enlisais dans la comparaison d'ORM alors que le vrai arbitrage se jouait ailleurs. Je passais des heures sur une configuration de VPS pour finir sans décision. Chaque question méritait qu'on s'y penche. Aucune ne faisait avancer l'application ; je manquais de recul pour trancher vite. Je m'épuisais dans des demi-choix au lieu de construire.
 
 Aucune de ces heures n'était du temps perdu en soi. Elles tombaient simplement toutes du même côté de la carte, celui que je connaissais déjà.
 

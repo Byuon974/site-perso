@@ -2,24 +2,28 @@
 title: "Fichiers d'état du système sous /etc"
 description: "Référence d'exploitation des fichiers que les commandes d'administration écrivent : bases de comptes (passwd, shadow, group, gshadow), outils d'édition et de validation dédiés, résolution par NSS, et la règle qui associe à chaque fichier de `/etc` son éditeur sûr."
 tags: ["linux", "cli", "passwd", "shadow", "nss", "runbook", "etc", "securite"]
+# Partie du livre des notes et rang dans cette partie : la table des
+# chapitres les lit, le classement par année ne voulait rien dire pour
+# des fiches de référence.
+partie: "Droits et sécurité"
+weight: 41
 updated: 2026-08-18
 validated: 2026-08-18
 owner: "opérateur du système"
 target: "Linux, shadow-utils, Arch, Artix, Debian"
 ---
 
-_Référence d'exploitation des fichiers que les commandes d'administration écrivent : bases de comptes (passwd, shadow, group, gshadow), outils d'édition et de validation dédiés, résolution par NSS, et la règle générale qui associe à chaque fichier de `/etc` son éditeur sûr et son validateur. Se lit surtout en réparation, quand la commande n'est plus disponible et qu'il ne reste que le fichier._
+_Référence d'exploitation des fichiers que les commandes d'administration écrivent : bases de comptes (passwd, shadow, group, gshadow), outils d'édition et de validation dédiés, résolution par NSS et la règle générale qui associe à chaque fichier de `/etc` son éditeur sûr et son validateur. Se lit surtout en réparation, quand la commande n'est plus disponible et qu'il ne reste que le fichier._
 
 ---
 
 
 ## Principes fondamentaux
 
-> **Les commandes écrivent des fichiers, et ce sont les fichiers qui font foi.**
-> `useradd`, `usermod`, `passwd` ne sont que des éditeurs de 4 fichiers
-> texte. En fonctionnement normal, employer les commandes. En réparation, depuis
-> un chroot ou un mode maintenance, seule la connaissance du format permet
-> d'agir.
+> **Les  commandes  écrivent des fichiers : ce sont les fichiers qui font foi.**
+> `useradd`,  `usermod`,  `passwd` ne sont que des éditeurs de 4 fichiers texte.
+> En  fonctionnement  normal,  employer  les commandes. En réparation, depuis un
+> chroot ou un mode maintenance, seule la connaissance du format permet d'agir.
 
 ```
    commande            fichier écrit                effet
@@ -48,11 +52,11 @@ Format de /etc/shadow, neuf champs
    expiration : réservé
 ```
 
-> **Le premier caractère du champ de hash dit l'état du compte.** `*` interdit la
-> connexion par mot de passe sans verrouiller, `!` verrouille en conservant
-> l'empreinte, `!!` signale un mot de passe jamais défini, et un préfixe
-> `$y$` ou `$6$` désigne l'algorithme d'une empreinte réelle. Un champ vide
-> signifie aucun mot de passe requis, ce qui est un incident.
+> **Le  premier  caractère du champ de hash dit l'état du compte.** `*` interdit
+> la  connexion  par mot de passe sans verrouiller, `!` verrouille en conservant
+> l'empreinte, `!!` signale un mot de passe jamais défini et un préfixe `$y$` ou
+> `$6$`  désigne  l'algorithme  d'une  empreinte  réelle. Un champ vide signifie
+> aucun mot de passe requis, ce qui est un incident.
 
 > **Les fichiers à tiret final sont les copies de sécurité automatiques.**
 ### Le facteur de coût yescrypt ne fait rien
@@ -60,7 +64,7 @@ Format de /etc/shadow, neuf champs
 `/etc/login.defs` porte un réglage `YESCRYPT_COST_FACTOR`, dans la plage 1 à 11,
 défaut 5. Le relever ne renforce aucun mot de passe d'usager.
 
-La page de manuel de `login.defs` le pose sans détour : ce réglage ne concerne
+La page de manuel de `login.defs` le pose sans détour : ce réglage ne concerne
 que la génération des mots de passe de groupe. Les mots de passe d'usager sont
 produits par PAM, qui ne lit pas cette valeur. L'annonce Arch du changement
 d'algorithme le confirme et renvoie au seul levier réel.
@@ -79,7 +83,7 @@ bien une empreinte au coût voulu, la valeur étant lisible dans le préfixe
 `$y$jN$` du champ de hachage.
 
 > `/etc/passwd-`, `/etc/shadow-`, `/etc/group-` sont réécrits à chaque
-> modification par les outils shadow. Vérifié : ils existent, avec les mêmes
+> modification par les outils shadow. Vérifié : ils existent, avec les mêmes
 > modes que les originaux. Ce sont eux que l'on restaure en premier.
 
 > **Le fichier n'est pas toujours la seule source.** `getent` interroge la chaîne
@@ -88,7 +92,7 @@ bien une empreinte au coût voulu, la valeur étant lisible dans le préfixe
 > une machine intégrée à un annuaire.
 
 > **À chaque fichier d'état son éditeur et son validateur.** La règle vaut
-> au-delà des comptes : éditer à la main un fichier qui a un outil dédié, c'est
+> au-delà des comptes : éditer à la main un fichier qui a un outil dédié, c'est
 > renoncer au verrouillage et à la vérification de syntaxe.
 
 ---
@@ -119,7 +123,7 @@ sudo vigr                              # /etc/group
 sudo vigr -s                           # /etc/gshadow
 ```
 
-Ces outils posent un verrou, lancent l'éditeur défini par `VISUAL` ou `EDITOR`,
+Ces outils posent un verrou, lancent l'éditeur défini par `VISUAL` ou `EDITOR`
 et proposent de vérifier à la sortie. Un éditeur lancé directement sur ces
 fichiers perd les modifications concurrentes d'un `passwd` exécuté au même
 moment.
@@ -150,7 +154,7 @@ sudo userdel -r utilisateur                        # -r supprime le home
 ```
 
 L'oubli du `-a` dans `usermod -aG` remplace tous les groupes secondaires au lieu
-d'ajouter : perte d'accès silencieuse, et une des erreurs les plus fréquentes.
+d'ajouter : perte d'accès silencieuse et une des erreurs les plus fréquentes.
 Vérifier après coup avec `id`, dans une nouvelle session.
 
 ### Comptes de service
@@ -179,7 +183,7 @@ L'appartenance ne prend effet qu'à la prochaine ouverture de session : les
 processus en cours gardent les groupes hérités à leur démarrage. `newgrp` ou
 `sg` donnent un shell avec le nouveau groupe sans se déconnecter.
 
-### La règle générale : éditeur et validateur par fichier
+### La règle générale : éditeur et validateur par fichier
 
 ```
 Fichier                     Éditer avec        Valider avec
@@ -203,7 +207,7 @@ empêchent le système de démarrer.
 
 ### Fichiers .pacnew et .pacsave
 
-Une mise à jour ne remplace jamais un fichier de configuration modifié : elle
+Une mise à jour ne remplace jamais un fichier de configuration modifié : elle
 dépose la version neuve à côté.
 
 ```bash
@@ -282,7 +286,7 @@ sudo chmod 700 /home/utilisateur
 
 ### Un compte apparaît dans `getent` mais pas dans `/etc/passwd`
 
-Comportement normal : il vient d'une autre source NSS.
+Comportement normal : il vient d'une autre source NSS.
 
 ```bash
 grep ^passwd /etc/nsswitch.conf
@@ -291,7 +295,7 @@ getent passwd utilisateur                  # confirme la résolution
 
 ### `/etc/shadow` est lisible par tous
 
-Incident de sécurité, pas une gêne : les empreintes peuvent être cassées hors
+Incident de sécurité, pas une gêne : les empreintes peuvent être cassées hors
 ligne. Traiter les mots de passe comme exposés.
 
 ```bash
@@ -339,9 +343,9 @@ suivant créé dans la même plage.
 sudo find / -xdev -nouser -o -nogroup 2>/dev/null | head
 ```
 
-### Le hash n'est pas lisible, et c'est voulu
+### Le hash est illisible par construction
 
-Aucun outil ne retrouve un mot de passe depuis `/etc/shadow` : le champ contient
+Aucun outil ne retrouve un mot de passe depuis `/etc/shadow` : le champ contient
 une empreinte, pas un chiffrement réversible. La seule réponse à un mot de passe
 perdu est de le réinitialiser.
 
@@ -349,7 +353,7 @@ perdu est de le réinitialiser.
 
 ## Protocole d'urgence
 
-Situation : les fichiers de comptes sont corrompus, ou l'accès administrateur
+Situation : les fichiers de comptes sont corrompus, ou l'accès administrateur
 est perdu.
 
 **1. Ne pas fermer la session en cours.** Si un shell root est ouvert quelque
@@ -372,7 +376,7 @@ sudo pwck -r
 ```
 
 **4. Sans accès root**, passer par le mode maintenance ou une clé de secours,
-monter la racine, corriger le fichier dans le chroot, puis `pwck` avant de
+monter la racine, corriger le fichier dans le chroot et lancer `pwck` avant de
 refermer. Voir le runbook noyau pour l'accès en mode maintenance.
 
 **5. Ne jamais éditer ces fichiers depuis une session dont on n'est pas certain
@@ -420,7 +424,7 @@ getent passwd root    # la ligne root est intacte
 ```
 
 **4. Reconstituer les comptes créés après la copie**, avec les commandes plutôt
-qu'à la main, puis redéfinir leurs mots de passe.
+qu'à la main ; redéfinir ensuite leurs mots de passe.
 
 ### Validation d'état
 
@@ -459,13 +463,12 @@ diff /etc/passwd /etc/passwd- ; diff /etc/group /etc/group-
 sudo find /etc -name '*.pacnew' -o -name '*.pacsave' -printf '%T+\t%p\n' | sort
 ```
 
-Les commandes qui écrivent dans ces fichiers, et la réparation d'une
-arborescence dont les droits ont été détruits, relèvent du runbook
-permissions-comptes.
+Les commandes qui écrivent dans ces fichiers et la réparation d'une arborescence
+dont les droits ont été détruits relèvent du runbook permissions-comptes.
 
 `vipw` et `vigr` ouvrent l'éditeur désigné par `EDITOR` et posent un verrou.
-Pour la survie dans vim et nvim, et notamment la sortie sans écrire, voir
-runbook edition-vim-nvim.
+Pour la survie dans vim et nvim, notamment la sortie sans écrire, voir runbook
+edition-vim-nvim.
 
 Ce document traite `/etc`. Les fichiers de configuration personnels, sous
 `~/.config` et à la racine du répertoire personnel, relèvent du runbook
@@ -514,7 +517,7 @@ stat -c '%a %U:%G %n' /etc/passwd /etc/shadow /etc/group /etc/gshadow
 
 > **Un compte dont le champ de hachage commence par `!` est verrouillé, pas
 > désactivé.** L'authentification par mot de passe est refusée, l'accès par clé
-> SSH continue de fonctionner. Fermer un compte demande les 2 gestes :
+> SSH continue de fonctionner. Fermer un compte demande les 2 gestes :
 > verrouiller et retirer les clés.
 
 ```bash
@@ -524,7 +527,7 @@ ls -l /home/utilisateur/.ssh/authorized_keys 2>/dev/null
 
 > **Les copies à tiret final contiennent l'état précédent.** `/etc/passwd-`,
 > `/etc/shadow-` et `/etc/group-` sont écrites à chaque modification. Elles ont
-> la même sensibilité que les originaux et se contrôlent avec eux : une copie
+> la même sensibilité que les originaux et se contrôlent avec eux : une copie
 > de sécurité en 644 annule la protection du fichier qu'elle double.
 
 ```bash
@@ -544,20 +547,20 @@ find /etc -name '*.pacnew' -newer /var/log/pacman.log -ls 2>/dev/null
 ## Points clés à retenir
 
 `stat -c %a /etc/shadow` doit rendre 640 ou 600. En 644, les hachages sont
-publiés, et rien dans le système ne le signale.
+publiés ; rien dans le système ne le signale.
 
-Verrouiller un compte ne ferme pas l'accès par clé SSH : les 2 gestes se
+Verrouiller un compte ne ferme pas l'accès par clé SSH : les 2 gestes se
 font ensemble.
 
 
-Les commandes écrivent 4 fichiers : en réparation, il ne reste que les
-fichiers, et le format devient la seule compétence utile.
+Les commandes écrivent 4 fichiers. En réparation, il ne reste que les fichiers :
+le format devient la seule compétence utile.
 
-Le premier caractère du champ de hash dit tout : `*` pas de connexion par mot de
+Le premier caractère du champ de hash dit tout : `*` pas de connexion par mot de
 passe, `!` verrouillé, `!!` jamais défini, `$y$` ou `$6$` empreinte réelle.
 
 Les copies à tiret final, `/etc/shadow-` et ses voisines, sont le premier
-recours d'une récupération, et elles se restaurent ensemble.
+recours d'une récupération ; elles se restaurent ensemble.
 
 `vipw`, `vigr`, `visudo` posent un verrou et valident : un éditeur ordinaire ne
 fait ni l'un ni l'autre.
@@ -570,5 +573,5 @@ d'empreintes.
 `getent` interroge NSS, pas seulement le fichier : un compte absent de
 `/etc/passwd` peut être parfaitement valide.
 
-`usermod -aG` sans le `-a` remplace tous les groupes secondaires, et
+`usermod -aG` sans le `-a` remplace tous les groupes secondaires ;
 l'appartenance ne s'applique qu'à la session suivante.

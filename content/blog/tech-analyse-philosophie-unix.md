@@ -7,21 +7,21 @@ tags: ["unix", "linux", "philosophie", "scripts", "systemd"]
 categories: ["système"]
 ---
 
-Je me suis donné une règle, il y a quelques années : avant d'ajouter une dépendance, écrire ce qu'elle m'évite d'écrire. La plupart du temps, la réponse tient en quelques dizaines de lignes, et la dépendance ne passe pas.
+Je me suis donné une règle, il y a quelques années : avant d'ajouter une dépendance, écrire ce qu'elle m'évite d'écrire. La plupart du temps, la réponse tient en quelques dizaines de lignes : la dépendance ne passe pas.
 
-Cette règle vient de la philosophie Unix. Elle a un coût, que je paie à chaque projet, et un rendement, que je ne mesure que des mois plus tard. Ce qui suit est le relevé des 2, sur des outils que j'ai écrits.
+Cette règle vient de la philosophie Unix. Elle a un coût que je paie à chaque projet et un rendement que je ne mesure que des mois plus tard. Ce qui suit est le relevé des 2, sur des outils que j'ai écrits.
 
 ---
 
 ## Le bazar plutôt que la cathédrale
 
-Avant Unix, les systèmes d'exploitation ressemblaient à des cathédrales : monolithiques, propriétaires, coûteux, et à peu près impossibles à bidouiller pour qui n'était pas dans le sérail.
+Avant Unix, les systèmes d'exploitation ressemblaient à des cathédrales : monolithiques, propriétaires, coûteux et à peu près impossibles à bidouiller pour qui n'était pas dans le sérail.
 
 Ken Thompson et Dennis Ritchie, les 2 ingénieurs à l'origine d'Unix, ont fait le pari inverse avec leurs collègues des Bell Labs : préférer le bazar à la cathédrale. Plutôt qu'un seul programme géant, un ensemble de petits outils. Chacun bon dans une seule tâche, tous pensés pour collaborer. Une idée simple, qui a tenu cinquante ans.
 
-La version qu'on cite partout tient en 3 règles, attribuées à Doug McIlroy : faire une chose et la faire bien, travailler ensemble, manipuler des flux textuels. Ce résumé est tardif, puisqu'on le doit à Peter Salus en 1994, puis à Eric Raymond en 2003.
+La version qu'on cite partout tient en 3 règles, attribuées à Doug McIlroy : faire une chose et la faire bien, travailler ensemble, manipuler des flux textuels. Ce résumé est tardif : Peter Salus l'a formulé en 1994, Eric Raymond l'a repris en 2003.
 
-L'original est de 1978, signé McIlroy, Pinson et Tague en avant-propos d'un numéro du *Bell System Technical Journal*. Il compte 4 points, et le deuxième est celui qu'on cite le moins alors qu'il porte tout le reste :
+L'original est de 1978, signé McIlroy, Pinson et Tague en avant-propos d'un numéro du *Bell System Technical Journal*. Il compte 4 points. Le deuxième est celui qu'on cite le moins alors qu'il porte tout le reste :
 
 > Partez du principe que la sortie de votre programme deviendra l'entrée d'un autre, encore inconnu. Ne l'encombrez pas d'informations parasites. Évitez les formats colonnaires rigides et les formats binaires. N'exigez pas de saisie interactive.
 
@@ -31,9 +31,12 @@ L'original est de 1978, signé McIlroy, Pinson et Tague en avant-propos d'un num
 
 ## Le contrat qui rend 2 programmes composables
 
-Écrire 2 programmes au lieu d'un ne suffit pas à les rendre composables. Il faut qu'ils respectent un contrat, et ce contrat tient en 4 clauses qu'Unix a fixées il y a cinquante ans.
+Écrire 2 programmes au lieu d'un ne suffit pas à les rendre composables. Il faut qu'ils respectent un contrat, tenu en 4 clauses qu'Unix a fixées il y a cinquante ans.
 
-**La sortie standard porte la donnée, et rien d'autre.** Un seul résultat, dans un format que le programme suivant sait lire. Dès qu'un message de confort s'y glisse, la substitution de commande le ramasse avec le reste et l'enchaînement casse.
+**La sortie standard porte la donnée et rien d'autre.** Un seul résultat, dans
+un format que le programme suivant sait lire. Dès qu'un message de confort s'y
+glisse, la substitution de commande le ramasse avec le reste et l'enchaînement
+casse.
 
 **La sortie d'erreur porte le récit.** Les étapes, les compteurs, les avertissements, les échecs : tout ce qu'un humain lit et qu'aucun programme n'a à analyser. La séparation se vérifie d'une ligne, en redirigeant la sortie standard vers un fichier : ce qui reste à l'écran est le récit, ce qui tombe dans le fichier est la donnée.
 
@@ -46,7 +49,7 @@ if sys.stderr.isatty():
 
 Sans ce test, les codes d'échappement partent dans le tube et salissent la donnée du suivant.
 
-**Le code de retour porte le verdict.** 0 quand c'est fait, autre chose sinon, avec des valeurs stables d'un outil à l'autre : 2 pour un mauvais usage, 127 pour une dépendance absente. Un appelant décide alors avec `&&` et `||`, sans lire un seul message.
+**Le code de retour porte le verdict.** 0 quand c'est fait, une valeur non nulle sinon, stable d'un outil à l'autre : 2 pour un mauvais usage, 127 pour une dépendance absente. Un appelant décide alors avec `&&` et `||`, sans lire un seul message.
 
 **Ce qui circule est un format documenté.** Un chemin, du texte, un fichier dont la spécification est publique. Jamais une structure interne, jamais un protocole maison.
 
@@ -56,7 +59,7 @@ Ces 4 clauses tenues, la composition se passe de colle. Mes 2 programmes d'archi
 rendre "$(aspirer --navigateur https://exemple.org/article)"
 ```
 
-La substitution ne capture que le chemin du WARC, parce que c'est la seule chose que le premier programme a écrite sur sa sortie standard. Le second lit ce chemin, archive hors ligne, et écrit à son tour un chemin. Aucun des 2 ne sait que l'autre existe.
+La substitution ne capture que le chemin du WARC, parce que c'est la seule donnée que le premier programme a écrite sur sa sortie standard. Le second lit ce chemin, archive hors ligne et écrit à son tour un chemin. Aucun des 2 ne sait que l'autre existe.
 
 C'est là que se trouve le vrai rendement. Le jour où je veux filtrer les captures avant de les rendre lisibles, ou garder les WARC dans un dépôt plutôt que sur le disque, le 3ᵉ programme se glisse entre les 2 sans que ni l'un ni l'autre change d'une ligne. Un programme qui fait les 2 gestes à la fois m'aurait demandé de le rouvrir.
 
@@ -76,7 +79,7 @@ Elle coûte enfin une forme d'inconfort. Un outil qui fait une chose vous laisse
 
 ## Ce qu'elle rend
 
-Le rendement arrive plus tard, et il arrive sous 3 formes.
+Le rendement arrive plus tard, sous 3 formes.
 
 **La durée.** Mes plus vieux scripts ont 2 ans et tournent encore, à quelques retouches près, malgré les changements des sites qu'ils interrogent. Rien dans leur pile n'a eu besoin d'être migré, parce qu'il n'y a rien à migrer.
 
@@ -88,7 +91,7 @@ Le rendement arrive plus tard, et il arrive sous 3 formes.
 
 ## Mesurer avant de construire
 
-La règle a une contrepartie, sans quoi elle devient un dogme : chercher ce qui existe déjà, et le mesurer sur le cas réel.
+La règle a une contrepartie, sans quoi elle devient un dogme : chercher ce qui existe déjà et le mesurer sur le cas réel.
 
 Avant d'écrire l'extraction de `rendre`, j'ai passé la même page à trafilatura et à readability. Trafilatura en gardait 17 % du texte, readability 1 %. Ma méthode, qui retient le bloc le plus dense après avoir rétabli les `div` qui jouent le rôle de tableau, en garde 99 %.
 
@@ -117,11 +120,15 @@ Je m'applique la thèse à moi-même. `aspirer` n'a pas de moteur JavaScript, do
 
 Je code avec Claude Code au quotidien. L'objection est évidente : défendre les outils qui font une chose, en s'appuyant sur un outil généraliste qui prétend tout faire.
 
-Elle ne tient pas, et pour une raison qui est elle-même une règle d'Unix. L'IA produit du texte. Elle s'insère donc dans une chaîne, elle ne la remplace pas. Elle écrit des morceaux ; décider lesquels existent, ce qu'ils s'envoient et où passe la frontière entre eux reste mon travail, et c'est ce travail-là qui fait l'architecture.
+Elle ne tient pas, pour une raison qui est elle-même une règle d'Unix. L'IA
+produit du texte. Elle s'insère donc dans une chaîne, elle ne la remplace pas.
+Elle écrit des morceaux ; décider lesquels existent, ce qu'ils s'envoient et où
+passe la frontière entre eux reste mon travail : c'est lui qui fait
+l'architecture.
 
 `aspirer` et `rendre` sont 2 programmes séparés parce que j'ai décidé qu'archiver et rendre lisible étaient 2 gestes de coût différent. Aucun assistant ne prend cette décision à ma place : il écrit très bien le programme unique que je ne veux pas.
 
-Ce que j'écris avant de générer, les contraintes et les décisions d'architecture consignées, sert exactement à ça : obtenir d'un outil non déterministe quelque chose que je peux relire et reconduire. L'IA génère, je relis, je reconduis. La séparation du mécanisme et de la politique, vieille de cinquante ans, décrit assez bien la répartition.
+Ce que j'écris avant de générer, les contraintes et les décisions d'architecture consignées, sert exactement à ça : obtenir d'un outil non déterministe un résultat que je peux relire et reconduire. L'IA génère, je relis, je reconduis. La séparation du mécanisme et de la politique, vieille de cinquante ans, décrit assez bien la répartition.
 
 ---
 
@@ -137,11 +144,20 @@ Ce qui me pose question, c'est leur *manière* d'exister. Un composant peut deve
 - Ses journaux passent en format binaire, `journald` notamment.
 - Ses dépendances forment un labyrinthe que je peine à cartographier.
 
-Le deuxième signe est celui que je touche du doigt le plus souvent. Mes runbooks se cherchent sur le message d'erreur brut, celui que l'utilisateur voit à l'écran. Un journal binaire interdit ce geste : il faut un outil pour le lire, et cet outil décide de ce que je vois. La troisième règle de McIlroy est ce qui rend un système inspectable par quelqu'un qui ne l'a pas écrit.
+Le deuxième signe est celui que je touche du doigt le plus souvent. Mes runbooks se cherchent sur le message d'erreur brut, celui que l'utilisateur voit à l'écran. Un journal binaire interdit ce geste : il faut un outil pour le lire, qui décide de ce que je vois. La troisième règle de McIlroy est ce qui rend un système inspectable par quelqu'un qui ne l'a pas écrit.
 
-Je ne suis pas le premier à le relever, et les noms qui l'ont fait avant moi valent mieux que mon avis. Patrick Volkerding reproche à systemd de piloter quantité de services depuis un seul démon, ce qui contredit la règle du programme qui fait une chose. McIlroy, qui a écrit la formulation de 1978, a critiqué l'enflure de Linux en la comparant aux outils taillés court des premières versions de Research Unix. Dès 1984, enfin, Kernighan et Pike s'alarmaient de l'accumulation de fonctions dans 4.2BSD et System V.
+Je ne suis pas le premier à le relever ; les noms qui l'ont fait avant moi
+valent mieux que mon avis. Patrick Volkerding reproche à systemd de piloter
+quantité de services depuis un seul démon, ce qui contredit la règle du
+programme qui fait une chose. McIlroy, qui a écrit la formulation de 1978, a
+critiqué l'enflure de Linux en la comparant aux outils taillés court des
+premières versions de Research Unix. Dès 1984, enfin, Kernighan et Pike
+s'alarmaient de l'accumulation de fonctions dans 4.2BSD et System V.
 
-Le reproche inverse existe aussi, et il est ancien. En 1981 déjà, Don Norman reprochait à Unix de négliger l'interface au point que l'utilisateur ne peut pas s'en faire un modèle mental juste, ce qui rend l'erreur coûteuse facile. Un système composable n'est pas automatiquement un système utilisable.
+Le reproche inverse existe aussi. Il est ancien. En 1981 déjà, Don Norman
+reprochait à Unix de négliger l'interface au point que l'utilisateur ne peut pas
+s'en faire un modèle mental juste, ce qui rend l'erreur coûteuse facile. Un
+système composable n'est pas automatiquement un système utilisable.
 
 Je ne tranche pas à leur place. Ce que je cherche, c'est où passe la ligne.
 
@@ -159,4 +175,6 @@ Je m'en sers comme d'une boussole. Elle me fait poser 3 questions avant d'écrir
 
 Cette philosophie est vivante, enfouie sous des couches de décisions prises par pragmatisme et de fausses bonnes idées. Elle ressurgit chaque fois que quelqu'un préfère la simplicité à une fonctionnalité de plus.
 
-Je m'y tiens la plupart du temps, et le point par lequel j'ai commencé est celui sur lequel je ne transige pas. La complexité s'accumule toute seule. La simplicité, jamais. C'est ce travail-là que je choisis de continuer.
+Je m'y tiens la plupart du temps ; le point par lequel j'ai commencé est celui
+sur lequel je ne transige pas. La complexité s'accumule toute seule. La
+simplicité, jamais. C'est ce travail-là que je choisis de continuer.

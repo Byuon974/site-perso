@@ -17,13 +17,13 @@ draft: false
   <a class="btn-secondary" href="/deadlock/index.html" download="deadlock-learning-load.html">Télécharger le fichier</a>
 </p>
 
-Le sujet est un jeu, la matière est de la donnée publique. Ce qui suit décrit comment une question de game design est devenue vérifiable, puis ce que l'exercice a refusé de conclure.
+Le sujet est un jeu, la matière est de la donnée publique. Ce qui suit décrit comment une question de game design est devenue vérifiable et ce que l'exercice a refusé de conclure.
 
 ## D'où vient cette page
 
-Un jeu en accès restreint suscite beaucoup de commentaires et presque aucune mesure. Les joueurs parlent d'une courbe d'apprentissage brutale, les défenseurs répondent « skill issue », et les 2 camps avancent sans chiffre. Le désaccord porte pourtant sur des choses qui se comptent. Combien de nombres le jeu affiche. Combien de mécaniques le tutoriel nomme. Combien de temps dure une partie selon le rang.
+Un jeu en accès restreint suscite beaucoup de commentaires et presque aucune mesure. Les joueurs parlent d'une courbe d'apprentissage brutale, les défenseurs répondent «skill issue» ; les 2 camps avancent sans chiffre. Le désaccord porte pourtant sur des choses qui se comptent. Combien de nombres le jeu affiche. Combien de mécaniques le tutoriel nomme. Combien de temps dure une partie selon le rang.
 
-La question de départ tient en une ligne : est-ce que les reproches tiennent quand on va chercher la donnée ? Elle a produit une soirée de recoupement, puis cette page.
+La question de départ tient en une ligne : est-ce que les reproches tiennent quand on va chercher la donnée ? Elle a produit une soirée de recoupement et cette page.
 
 Elle ne juge pas si le jeu est bon. Elle demande s'il est difficile à apprendre. À quel endroit, exactement.
 
@@ -47,13 +47,15 @@ L'intérêt du croisement se voit sur le tutoriel. Les fichiers disent que le tu
   <figcaption>La vue d’ensemble. Chaque affirmation porte son verdict, le chiffre qui le décide et la limite de ce que ce chiffre prouve.</figcaption>
 </figure>
 
-Chaque page répond à une question et une seule. Elle s'ouvre sur le verdict, pose le chiffre qui le porte, puis déroule les preuves. Quelques résultats parmi les 21 :
+Chaque page répond à une question et une seule. Elle s'ouvre sur le verdict, pose le chiffre qui le porte et déroule les preuves. Quelques résultats parmi les 21 :
 
-- le jeu affiche **3 722 nombres**, dont 1 750 pour les seules capacités de héros ;
-- **953 mots** de texte dans le jeu servent à recopier un build, contre 847 pour tout le tutoriel ;
-- **32 objets sur 156** font la moitié des achats, ce qui transforme le build en routine plutôt qu'en décision ;
-- une partie dure **39,9 minutes** au rang le plus bas contre 31,8 au plus haut, et les débutants abandonnent 3,4 fois plus souvent ;
-- les nombres de couloirs ou d'objectifs ont été retouchés **56 jours distincts** depuis le 10 août 2024.
+- le jeu affiche **3 722 nombres**, dont 1 750 pour les seules capacités de
+héros ; - **953 mots** de texte dans le jeu servent à recopier un build, contre
+847 pour tout le tutoriel ; - **32 objets sur 156** font la moitié des achats,
+ce qui transforme le build en routine plutôt qu'en décision ; - une partie dure
+**39,9 minutes** au rang le plus bas contre 31,8 au plus haut : les débutants
+abandonnent 3,4 fois plus souvent ; - les nombres de couloirs ou d'objectifs ont
+été retouchés **56 jours distincts** depuis le 10 août 2024.
 
 ## Les 3 affirmations que les chiffres contredisent
 
@@ -63,17 +65,19 @@ Une analyse qui confirme tout n'a rien examiné. Celle-ci retourne 3 reproches p
 
 « Standard, c'est 25 % de victoires écrasantes et 25 % de défaites cuisantes » : la mesure donne environ 15 % de parties à sens unique. Dans les 2 files d'attente.
 
-« Le jeu punit au lieu d'enseigner » : mesuré par rang, les débutants ne meurent pas davantage par minute jouée, et mourir leur coûte moins d'âmes qu'aux joueurs expérimentés. Leurs parties durent simplement plus longtemps.
+«Le jeu punit au lieu d'enseigner» : mesuré par rang, les débutants ne meurent
+pas davantage par minute jouée ; mourir leur coûte même moins d'âmes qu'aux
+joueurs expérimentés. Leurs parties durent simplement plus longtemps.
 
 Ces 3 verdicts sont les plus utiles de la page. Ils coupent contre le sens commun du sujet : c'est ce qui donne du poids aux 18 autres.
 
-## Ce qu'on jette, et pourquoi
+## Ce qu'on jette et pourquoi
 
 Une moyenne cache une décision sur ce qu'on garde. Celles-ci sont écrites dans le code, à côté du calcul.
 
 Les moyennes par rang sont pondérées par le nombre de parties : un palier qui pèse 5 000 parties ne vaut pas un palier qui en pèse 80 000. Les paliers sous 1 000 parties sortent du calcul, leur bruit dépassant leur signal. Le palier 0, celui des joueurs sans rang attribué, est traité à part. Il mélange des comptes neufs et des comptes inactifs : le fondre dans le premier palier le salirait.
 
-Le lien entre le taux de victoire d'un objet et le moment où on l'achète est mesuré sur le classement des objets plutôt que sur leurs valeurs brutes, ce qu'on appelle une corrélation de Spearman. La raison tient en une phrase. On s'attend à ce que l'un monte quand l'autre monte, sans que ce soit une droite, et quelques objets extrêmes suffiraient à fausser la mesure classique.
+Le lien entre le taux de victoire d'un objet et le moment où on l'achète est mesuré sur le classement des objets plutôt que sur leurs valeurs brutes, ce qu'on appelle une corrélation de Spearman. La raison tient en une phrase. On s'attend à ce que l'un monte quand l'autre monte, sans que ce soit une droite ; quelques objets extrêmes suffiraient à fausser la mesure classique.
 
 ## Ce que la page refuse de conclure
 
@@ -85,17 +89,16 @@ Chaque affirmation porte sa limite propre, affichée sous son verdict. Annoncer 
 
 ## Alimenter la page
 
-<figure>
-  <picture>
-    <source srcset="/images/uploads/deadlock-sources.webp" type="image/webp">
-    <img src="/images/uploads/deadlock-sources.png" alt="Page Sources : le script de collecte, la zone de dépôt du dossier et le rapport des changements" width="1440" height="900" loading="lazy">
-  </picture>
-  <figcaption>La page Sources. Le script de collecte, la zone où déposer le dossier, et le rapport de ce que le dépôt a changé.</figcaption>
-</figure>
+<figure> <picture> <source srcset="/images/uploads/deadlock-sources.webp"
+type="image/webp"> <img src="/images/uploads/deadlock-sources.png" alt="Page
+Sources : le script de collecte, la zone de dépôt du dossier et le rapport des
+changements" width="1440" height="900" loading="lazy"> </picture> <figcaption>La
+page Sources. Le script de collecte, la zone où déposer le dossier et le rapport
+de ce que le dépôt a changé.</figcaption> </figure>
 
 La page embarque une copie des données : elle se lit tout de suite. Elle sait aussi se nourrir à nouveau.
 
-La page Sources donne le script de collecte, 11 lignes de `curl` qui écrivent dans un dossier `deadlock-data`. On dépose ensuite ce dossier entier sur la page. Elle ouvre les sous-dossiers, laisse de côté ce qui n'est pas une donnée, reconnaît chaque fichier à son contenu plutôt qu'à son nom, et recalcule.
+La page Sources donne le script de collecte, 11 lignes de `curl` qui écrivent dans un dossier `deadlock-data`. On dépose ensuite ce dossier entier sur la page. Elle ouvre les sous-dossiers, laisse de côté ce qui n'est pas une donnée, reconnaît chaque fichier à son contenu plutôt qu'à son nom et recalcule.
 
 Le rapport qui suit le dépôt répond à la question qu'on se pose vraiment : qu'est-ce qui a bougé ? Il liste les verdicts qui ont changé de statut et les chiffres qui ont changé de valeur, l'avant et l'après côte à côte. Chaque ligne pointe vers la page concernée. Sans lui, recharger 11 fichiers oblige à relire 18 pages pour trouver la différence.
 
@@ -105,11 +108,11 @@ Reste un dernier maillon. Un dépôt ne change les chiffres que dans l'onglet ou
 
 ## Les choix techniques
 
-Une seule page, qui ne dépend de rien et ne se compile pas. Les données voyagent avec elle et tous les calculs se font sur la machine du lecteur. Rien n'est envoyé nulle part, et aucun service extérieur n'est appelé au passage.
+Une seule page, qui ne dépend de rien et ne se compile pas. Les données voyagent avec elle et tous les calculs se font sur la machine du lecteur. Rien n'est envoyé nulle part ; aucun service extérieur n'est appelé au passage.
 
 L'accessibilité a été décidée en amont plutôt qu'ajoutée à la fin. La couleur ne porte jamais seule une information : un statut arrive toujours avec un mot et un pictogramme, lisible par quelqu'un qui distingue mal le rouge du vert. Sous chaque graphique, un tableau se déplie avec les mêmes chiffres, pour que ce qui se lit à l'œil se lise aussi à voix haute. Les polices accompagnent la page, qui garde donc son allure même ouverte sans connexion.
 
-Les 18 pages ont été vérifiées dans un vrai navigateur, du téléphone au grand écran. Rien ne déborde sur les côtés, rien ne casse, et un outil d'audit d'accessibilité ne relève aucun manquement.
+Les 18 pages ont été vérifiées dans un vrai navigateur, du téléphone au grand écran. Rien ne déborde sur les côtés, rien ne casse et un outil d'audit d'accessibilité ne relève aucun manquement.
 
 ## Pourquoi la page est en anglais
 

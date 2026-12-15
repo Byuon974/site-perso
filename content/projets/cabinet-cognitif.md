@@ -14,7 +14,7 @@ draft: false
 
 Une page web unique qui rassemble 12 exercices de calcul et d'attention, écrite pour un membre de ma famille qui cherchait un support utilisable par des enfants de primaire.
 
-La demande tenait en peu de mots : quelque chose qui marche tout de suite, qu'on n'ait ni compte à créer ni application à installer, et où aucune publicité ne vienne s'intercaler. J'ai livré un fichier HTML unique qu'on ouvre d'un double-clic et qui fonctionne hors ligne.
+La demande tenait en peu de mots : quelque chose qui marche tout de suite, qu'on n'ait ni compte à créer ni application à installer et où aucune publicité ne vienne s'intercaler. J'ai livré un fichier HTML unique qu'on ouvre d'un double-clic et qui fonctionne hors ligne.
 
 <p class="actions-outil">
   <a class="btn-primary" href="/cabinet-cognitif/" target="_blank" rel="noopener">Ouvrir l'outil</a>
@@ -26,9 +26,9 @@ La demande tenait en peu de mots : quelque chose qui marche tout de suite, qu'o
 
 Un enfant de 8 ans devant un écran ne lit pas les instructions. Il clique. Si ce premier clic ne produit rien de compréhensible, il va voir ailleurs.
 
-Cette réalité a écarté d'emblée plusieurs solutions qui auraient été plus confortables pour moi. Une application React aurait demandé un chargement, puis une installation. Un site avec des comptes aurait imposé une inscription parentale. Un outil en ligne aurait supposé une connexion stable, ce qui n'est pas acquis partout.
+Cette réalité a écarté d'emblée plusieurs solutions qui auraient été plus confortables pour moi. Une application React aurait demandé un chargement avant une installation. Un site avec des comptes aurait imposé une inscription parentale. Un outil en ligne aurait supposé une connexion stable, ce qui n'est pas acquis partout.
 
-Le fichier unique répond à ces 3 problèmes d'un coup. On le copie sur une clé. On l'envoie par mail. On le pose sur un bureau, et il s'ouvre.
+Le fichier unique répond à ces 3 problèmes d'un coup. On le copie sur une clé. On l'envoie par mail. On le pose sur un bureau : il s'ouvre.
 
 ## Les 12 exercices
 
@@ -36,7 +36,7 @@ Le fichier unique répond à ces 3 problèmes d'un coup. On le copie sur une cl�
 
 4 travaillent l'attention et la vitesse de traitement. Ils viennent de protocoles de neuropsychologie, adaptés en versions courtes et sans enjeu : la grille reprend la table de Schulte, les couleurs le test de Stroop, le parcours le Trail Making, la mémoire le N-back.
 
-Leurs noms cliniques ont disparu de l'interface, et c'est délibéré. Un enfant de 8 ans à qui on annonce un « test de Stroop » comprend qu'on l'évalue. « Les couleurs » se lance sans arrière-pensée.
+Leurs noms cliniques ont disparu de l'interface. Le choix est délibéré. Un enfant de 8 ans à qui on annonce un «test de Stroop» comprend qu'on l'évalue. «Les couleurs» se lance sans arrière-pensée.
 
 Chaque exercice porte un rappel de technique, consultable à tout moment. L'enfant qui bloque sur une division y apprend la méthode. Il cesse de deviner.
 

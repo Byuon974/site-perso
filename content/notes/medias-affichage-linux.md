@@ -2,6 +2,11 @@
 title: "Médias et affichage graphique sous Linux"
 description: "Référence d'exploitation des outils multimédias et d'affichage sous Linux/X11 : transcodage et filtrage audio-vidéo (ffmpeg), visionneuse d'images légère (feh), miroir et contrôle d'appareils Android (scrcpy), configuration dynamique des écrans (xrandr)."
 tags: ["linux", "cli", "ffmpeg", "scrcpy", "xrandr", "x11", "runbook", "medias"]
+# Partie du livre des notes et rang dans cette partie : la table des
+# chapitres les lit, le classement par année ne voulait rien dire pour
+# des fiches de référence.
+partie: "Système"
+weight: 32
 updated: 2026-06-18
 validated: 2026-08-18
 owner: "opérateur du système"
@@ -33,23 +38,23 @@ Configurer résolution et écrans           xrandr              Sorties,
                                                               disposition
 ```
 
-> En une  phrase : ffmpeg pour  tout transcodage audio-vidéo, feh  pour afficher
+> En une  phrase : ffmpeg pour  tout transcodage audio-vidéo, feh  pour afficher
 > des  images et  poser un  fond d'écran,  scrcpy  pour miroiter  et piloter  un
 > Android, xrandr pour gérer les écrans sous X11.
 
 ## Principes fondamentaux
 
-> ffmpeg sépare  conteneur, flux  et codec.  Un fichier  vidéo est  un conteneur
-> (mp4, mkv) qui transporte des flux  (vidéo, audio, sous-titres), chacun encodé
-> avec un  codec (H.264,  AAC).  ffmpeg peut  copier les  flux sans  réencoder (
-> `-c copy`  , rapide,  sans  perte) ou  les réencoder  (lent,  avec réglage  de
+> ffmpeg  sépare  conteneur,  flux  et  codec. Un fichier vidéo est un conteneur
+> (mp4,  mkv) qui transporte des flux (vidéo, audio, sous-titres), chacun encodé
+> avec  un  codec  (H.264,  AAC).  ffmpeg  peut  copier  les flux sans réencoder
+> (`-c copy`,  rapide,  sans  perte)  ou  les  réencoder  (lent, avec réglage de
 > qualité). Distinguer les 2 est la clé de l'efficacité.
 
-> Copier vaut  mieux que  réencoder quand c'est  possible. Changer  de conteneur
-> sans  toucher aux  flux (  `-c copy`  ) est  quasi instantané  et sans  perte.
-> Réencoder ne  se justifie  que pour  changer de  codec,  réduire la  taille ou
-> appliquer   un   filtre.    Réencoder    par   réflexe   gaspille   du   temps
-> et dégrade la qualité.
+> Copier  vaut  mieux  que  réencoder quand c'est possible. Changer de conteneur
+> sans  toucher  aux  flux  (`-c copy`)  est  quasi  instantané  et  sans perte.
+> Réencoder  ne  se  justifie  que  pour  changer de codec, réduire la taille ou
+> appliquer  un  filtre.  Réencoder  par réflexe gaspille du temps et dégrade la
+> qualité.
 
 > feh  est minimaliste  et orienté  X11. Léger  et scriptable,  feh  affiche des
 > images,  monte des  diaporamas et  pose des fonds  d'écran.  Il dépend  de X11
@@ -58,7 +63,7 @@ Configurer résolution et écrans           xrandr              Sorties,
 
 > scrcpy s'appuie sur  adb et n'enregistre rien sur l'appareil.  Le miroir passe
 > par le pont de débogage Android (adb),  en USB ou en réseau. scrcpy n'installe
-> aucune application persistante sur le téléphone  et ne stocke rien dessus : le
+> aucune application persistante sur le téléphone  et ne stocke rien dessus : le
 > flux   est   traité   côté   ordinateur.     Le   débogage   USB   doit   être
 > autorisé sur l'appareil.
 
@@ -69,9 +74,9 @@ Configurer résolution et écrans           xrandr              Sorties,
 > configuration du gestionnaire de fenêtres).
 
 > La qualité d'un encodage se règle, elle ne se devine pas. Pour H.264/H.265, le
-> CRF (Constant Rate  Factor) contrôle la qualité : plus  bas, meilleure qualité
+> CRF (Constant Rate  Factor) contrôle la qualité : plus  bas, meilleure qualité
 > et fichier  plus gros  (18 à 23  est une  plage usuelle).  Le preset  règle le
-> compromis vitesse/compression.  Annoncer une « bonne qualité »  sans fixer CRF
+> compromis vitesse/compression.  Annoncer une « bonne qualité »  sans fixer CRF
 > et preset n'a pas de sens.
 
 ## Opérations standard
@@ -95,7 +100,7 @@ ffmpeg -f concat -safe 0 -i liste.txt -c copy fusion.mp4
 ffmpeg -ss 00:00:05 -i video.mp4 -frames:v 1 capture.png
 ```
 
-État attendu :  le média de  sortie est produit.  `-c copy` évite  le réencodage
+État attendu :  le média de  sortie est produit.  `-c copy` évite  le réencodage
 quand seul le conteneur ou un découpage  change. Pour réduire la taille, ajuster
 `-crf`  (plus  haut   =  plus  petit,   qualité  moindre)   et  `-preset`  (plus
 lent = mieux compressé).
@@ -113,7 +118,7 @@ feh --bg-fill image.jpg               # fond d'écran (rempli sans déformer)
 feh -t -y 150 répertoire/             # planche de vignettes
 ```
 
-État attendu : l'image  ou le diaporama s'affiche, ou le  fond d'écran est posé.
+État attendu : l'image  ou le diaporama s'affiche, ou le  fond d'écran est posé.
 Les  options `--bg-*`  génèrent un  script  ~/.fehbg rejouable  au démarrage  de
 session pour restaurer le fond.
 
@@ -131,8 +136,8 @@ scrcpy --turn-screen-off
 adb tcpip 5555 && adb connect IP:5555 && scrcpy
 ```
 
-État attendu :  l'écran du  téléphone apparaît,  contrôlable à  la souris  et au
-clavier. Prérequis : débogage USB autorisé sur l'appareil. `--max-size` améliore
+État attendu :  l'écran du  téléphone apparaît,  contrôlable à  la souris  et au
+clavier. Prérequis : débogage USB autorisé sur l'appareil. `--max-size` améliore
 la  fluidité  sur   liaison  lente.   Pour  le  sans-fil,   activer  d'abord  le
 mode TCP via adb en USB.
 
@@ -149,18 +154,18 @@ xrandr --output HDMI-1 --off          # désactiver une sortie
 xrandr --output eDP-1 --scale 1.2x1.2 # mise à l'échelle (dépannage HiDPI)
 ```
 
-État attendu : la disposition et  la résolution changent immédiatement. Les noms
+État attendu : la disposition et  la résolution changent immédiatement. Les noms
 de sorties (eDP-1, HDMI-1) viennent de `xrandr` sans argument. Ces réglages sont
-temporaires :  les inscrire  dans ~/.xprofile  ou la  config du  gestionnaire de
+temporaires :  les inscrire  dans ~/.xprofile  ou la  config du  gestionnaire de
 fenêtres pour les rendre permanents.
 
 ## Dépannage par symptôme
 
-### ffmpeg : le découpage avec -c copy décale ou fige le début
+### ffmpeg : le découpage avec -c copy décale ou fige le début
 
-Symptôme : un extrait  coupé sans réencodage commence par un  gel ou un décalage
-audio.  Cause  probable : la  coupe  tombe entre  2 images-clés  (keyframes).
-Correction : réencoder pour une coupe précise, ou couper sur une image-clé.
+Symptôme : un extrait  coupé sans réencodage commence par un  gel ou un décalage
+audio.  Cause  probable : la  coupe  tombe entre  2 images-clés  (keyframes).
+Correction : réencoder pour une coupe précise, ou couper sur une image-clé.
 
 ```bash
 # Coupe précise (réencode, donc exacte à la frame)
@@ -170,9 +175,9 @@ ffmpeg -ss 00:01:00 -i entree.mp4 -t 30 \
 
 ### ffmpeg : la concaténation échoue ou désynchronise
 
-Symptôme :  la  fusion  par  concat  produit  des  artefacts  ou  échoue.  Cause
-probable :   les  fichiers  n'ont  pas  les  mêmes  codec/résolution/paramètres.
-Correction :    harmoniser    par   réencodage   avant   de    concaténer,    ou
+Symptôme :  la  fusion  par  concat  produit  des  artefacts  ou  échoue.  Cause
+probable :   les  fichiers  n'ont  pas  les  mêmes  codec/résolution/paramètres.
+Correction :    harmoniser    par   réencodage   avant   de    concaténer,    ou
 utiliser le filtre concat.
 
 ```bash
@@ -183,8 +188,8 @@ ffmpeg -i a.mp4 -i b.mp4 \
 
 ### feh : « Can't open X display »
 
-Symptôme :  feh refuse de  démarrer en  l'absence d'affichage.  Cause probable :
-variable DISPLAY non  définie (session non graphique, SSH  sans X). Correction :
+Symptôme :  feh refuse de  démarrer en  l'absence d'affichage.  Cause probable :
+variable DISPLAY non  définie (session non graphique, SSH  sans X). Correction :
 s'assurer d'un contexte X11.
 
 ```bash
@@ -194,8 +199,8 @@ echo $DISPLAY                         # doit être défini (ex. :0)
 
 ### scrcpy : « ERROR: Could not find any ADB device »
 
-Symptôme : scrcpy ne détecte pas le téléphone. Cause probable : débogage USB non
-autorisé, câble de  charge seule, ou adb non démarré.  Correction : autoriser le
+Symptôme : scrcpy ne détecte pas le téléphone. Cause probable : débogage USB non
+autorisé, câble de  charge seule, ou adb non démarré.  Correction : autoriser le
 débogage et vérifier adb.
 
 ```bash
@@ -206,8 +211,8 @@ adb kill-server && adb start-server   # réinitialiser le pont
 
 ### xrandr : un écran branché n'apparaît pas
 
-Symptôme : un écran  connecté n'est pas listé ou reste  éteint. Cause probable :
-sortie  non activée,  ou  mode non  détecté.  Correction :  forcer la  détection
+Symptôme : un écran  connecté n'est pas listé ou reste  éteint. Cause probable :
+sortie  non activée,  ou  mode non  détecté.  Correction :  forcer la  détection
 et activer la sortie.
 
 ```bash
@@ -296,21 +301,21 @@ ImageMagick           https://github.com/ImageMagick/ImageMagick/releases
 
 ## Points clés à retenir
 
-> ffmpeg : distinguer conteneur,  flux et codec. -c copy  change le conteneur ou
-> découpe sans réencoder (rapide, sans perte) ; réencoder seulement pour changer
+> ffmpeg : distinguer conteneur,  flux et codec. -c copy  change le conteneur ou
+> découpe sans réencoder (rapide, sans perte) ; réencoder seulement pour changer
 > de codec, réduire ou filtrer.
 
-> Qualité H.264/H.265 : régler  -crf (18-23 usuel, plus bas =  mieux) et -preset
-> (vitesse/compression). « Bonne qualité » sans CRF n'a pas de sens.
+> Qualité H.264/H.265 : régler  -crf (18-23 usuel, plus bas =  mieux) et -preset
+> (vitesse/compression). « Bonne qualité » sans CRF n'a pas de sens.
 
-> Une  coupe -c  copy  tombe  sur les  images-clés :  pour  une  coupe exacte  à
+> Une  coupe -c  copy  tombe  sur les  images-clés :  pour  une  coupe exacte  à
 > la frame, réencoder.
 
-> feh affiche  et pose des  fonds d'écran sous  X11 (variable DISPLAY) ;  --bg-*
+> feh affiche  et pose des  fonds d'écran sous  X11 (variable DISPLAY) ;  --bg-*
 > génère ~/.fehbg rejouable.
 
 > scrcpy  miroite  et  pilote un  Android  via  adb,  sans  rien  installer  sur
-> l'appareil ; débogage USB requis, --max-size pour la fluidité.
+> l'appareil ; débogage USB requis, --max-size pour la fluidité.
 
-> xrandr configure les  écrans X11 à chaud mais sans  persistance : inscrire les
+> xrandr configure les  écrans X11 à chaud mais sans  persistance : inscrire les
 > réglages dans ~/.xprofile ou la config du gestionnaire de fenêtres.
