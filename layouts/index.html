@@ -213,35 +213,4 @@
     </div>
   </div>
 </section>
-
-{{/* Chiffres du site, comptés à la construction : ils ne peuvent pas
-     devenir faux après l'ajout d'une page. */}}
-{{ $projets := where .Site.RegularPages "Section" "projets" }}
-{{ $notes := where .Site.RegularPages "Section" "notes" }}
-{{ $articles := where .Site.RegularPages "Section" "blog" }}
-<section class="bloc" id="chiffres" aria-labelledby="chiffres-t">
-  <div class="bloc-cadre">
-    <div class="entete">
-      <h2 id="chiffres-t">Aller plus loin</h2>
-    </div>
-    <dl class="cases">
-      <div>
-        <dt>projets</dt>
-        <dd>{{ len $projets }} <small><a href="{{ "projets/" | relURL }}">études de cas</a></small></dd>
-      </div>
-      <div>
-        <dt>notes</dt>
-        <dd>{{ len $notes }} <small><a href="{{ "notes/" | relURL }}">fiches Linux</a></small></dd>
-      </div>
-      <div>
-        <dt>blog</dt>
-        <dd>{{ len $articles }} <small><a href="{{ "blog/" | relURL }}">articles de fond</a></small></dd>
-      </div>
-      <div>
-        <dt>dernière mise à jour</dt>
-        <dd>{{ time.Format "2 Jan 2006" .Site.Lastmod }} <small>du contenu publié</small></dd>
-      </div>
-    </dl>
-  </div>
-</section>
 {{ end }}

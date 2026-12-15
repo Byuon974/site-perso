@@ -1868,12 +1868,6 @@ html {
   letter-spacing: -0.03em;
 }
 
-.entete:not(:has(p)) {
-  /* Sans chapeau, la grille à 2 colonnes serrerait le titre sur la
-     première et laisserait un vide à droite. */
-  grid-template-columns: 1fr;
-}
-
 .entete p {
   margin: 0;
   font-family: var(--font-display);
@@ -1963,55 +1957,6 @@ html {
   border: 1px solid var(--pastille-bord);
   color: var(--ink);
   border-radius: 2px;
-}
-
-
-/* ── GRILLE DE CHIFFRES ──────────────────────────────────────────────
-   Le bas de la page d'accueil de x2c : des cases à filets fins, un
-   libellé en chasse fixe rouge, un nombre en serif. Les filets se
-   recouvrent par marge négative pour qu'il n'y ait jamais de double
-   trait entre 2 cases. */
-
-.cases {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
-  border: var(--trait);
-  background: var(--surface);
-  margin: 0;
-}
-
-.cases > div {
-  padding: var(--e-4) var(--e-6);
-  border: var(--trait);
-  margin: -1px 0 0 -1px;
-}
-
-.cases dt {
-  font-family: var(--font-mono);
-  font-size: var(--t-xs);
-  color: var(--accent);
-}
-
-.cases dd {
-  /* Un compteur en serif de titrage se lit comme une phrase. En chasse
-     fixe il se lit comme une donnée, ce qu'il est : ces 4 cases sont un
-     relevé de l'état du site, pas une accroche. Les chiffres tabulaires
-     alignent les colonnes d'une case à l'autre. */
-  margin: var(--e-1) 0 0;
-  font-family: var(--font-mono);
-  font-size: var(--t-lg);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-}
-
-.cases dd small {
-  display: block;
-  margin-block-start: var(--e-1);
-  font-family: var(--font-mono);
-  font-size: var(--t-xs);
-  letter-spacing: 0;
-  color: var(--ink-muted);
 }
 
 
