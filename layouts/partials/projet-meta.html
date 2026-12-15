@@ -1,6 +1,12 @@
 {{/*
-  Chapô métadonnées projet : statut, période, rôle.
-  Rendu en ligne unique avec séparateurs point médian, discret et compact.
+  Attributs d'un projet : statut, période, rôle.
+
+  Rendus en tableau à 2 colonnes et non plus en une ligne à points
+  médians. L'œil balaie les valeurs sans relire les libellés, et un
+  lecteur d'écran annonce chaque valeur avec le sien, parce que les
+  libellés sont des <th scope="row">. C'est la forme que l'aide-mémoire
+  de x2c emploie déjà pour ses propres tables.
+
   N'affiche que ce qui est renseigné. Si rien, ne rend rien.
 */}}
 {{ $status := .Params.status }}
@@ -8,28 +14,23 @@
 {{ $period := .Params.period }}
 
 {{ if or $status $role $period }}
-<p class="projet-meta-ligne">
-  {{ with $status }}
-    {{ $s := lower . }}
-    {{ $class := "meta-status-neutral" }}
-    {{ if or (eq $s "en production") (eq $s "livré") (eq $s "terminé") (in $s "livré") }}
-      {{ $class = "meta-status-done" }}
-    {{ else if or (eq $s "en développement") (eq $s "en cours") (eq $s "actif") }}
-      {{ $class = "meta-status-active" }}
-    {{ else if or (eq $s "archivé") (eq $s "gelé") (eq $s "abandonné") }}
-      {{ $class = "meta-status-archived" }}
+<table class="attributs">
+  <caption class="visually-hidden">Fiche du projet</caption>
+  <tbody>
+    {{ with $status }}
+      {{ $s := lower . }}
+      {{ $class := "meta-status-neutral" }}
+      {{ if or (eq $s "en production") (eq $s "livré") (eq $s "terminé") (in $s "livré") }}
+        {{ $class = "meta-status-done" }}
+      {{ else if or (eq $s "en développement") (eq $s "en cours") (eq $s "actif") }}
+        {{ $class = "meta-status-active" }}
+      {{ else if or (eq $s "archivé") (eq $s "gelé") (eq $s "abandonné") }}
+        {{ $class = "meta-status-archived" }}
+      {{ end }}
+      <tr><th scope="row">statut</th><td><span class="meta-status {{ $class }}">{{ . }}</span></td></tr>
     {{ end }}
-    <span class="meta-status {{ $class }}">{{ . }}</span>
-  {{ end }}
-
-  {{ with $period }}
-    {{ if $status }}<span class="meta-sep" aria-hidden="true">·</span>{{ end }}
-    <span class="meta-period">{{ . }}</span>
-  {{ end }}
-
-  {{ with $role }}
-    {{ if or $status $period }}<span class="meta-sep" aria-hidden="true">·</span>{{ end }}
-    <span class="meta-role">{{ . }}</span>
-  {{ end }}
-</p>
+    {{ with $period }}<tr><th scope="row">période</th><td>{{ . }}</td></tr>{{ end }}
+    {{ with $role }}<tr><th scope="row">rôle</th><td>{{ . }}</td></tr>{{ end }}
+  </tbody>
+</table>
 {{ end }}

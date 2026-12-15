@@ -1,5 +1,8 @@
 {{ define "main" }}
-<article class="projet-single prose">
+<div class="livre">
+  {{ partial "sommaire-page.html" . }}
+
+  <article class="projet-single prose">
   {{ partial "page-header.html" (dict
       "ctx" .
       "wrapperClass" "projet-single-header"
@@ -30,4 +33,5 @@
 
   {{ partial "related.html" . }}
 </article>
+</div>
 {{ end }}

@@ -1,0 +1,97 @@
+# Aide-mémoire de l'environnement de travail.
+#
+# La page /uses/ était une suite de listes à puces sur 4 écrans. Elle est
+# devenue une feuille dense, en colonnes, imprimable sur une page : c'est
+# la forme de la page cheatsheet de x2c, et c'est la forme que ce contenu
+# avait déjà sans le dire, puisque chaque ligne y était un couple
+# « outil, ce que j'en fais ».
+#
+# La donnée vit ici plutôt que dans le gabarit : ajouter une ligne ne
+# demande pas de toucher au HTML, et le gabarit garde la légende, les
+# en-têtes de colonne et les portées, que Markdown ne sait pas produire.
+#
+# Aucun fait de l'ancienne page n'a été retiré.
+
+rubriques:
+  - titre: Machines
+    lignes:
+      - ecrit: ThinkPad E14 Gen 6
+        sens: "Portable, Lenovo 21M3002BFR, sous Artix Linux, init OpenRC."
+      - ecrit: Artix Linux
+        sens: "Terrain d'exploration : ce qu'un Linux devient sans systemd, ce que celui-ci prend en charge par défaut, ce qu'il faut remettre à la main."
+      - ecrit: Tour custom
+        sens: "Arch Linux, rolling release, dépôts AUR."
+      - ecrit: "`pacman`"
+        sens: "Gestionnaire de paquets officiel."
+      - ecrit: "`yay`"
+        sens: "Le même, pour l'AUR."
+
+  - titre: Environnement graphique
+    lignes:
+      - ecrit: "`i3`"
+        sens: "Gestionnaire de fenêtres en tuiles, navigation au clavier exclusivement."
+      - ecrit: "Workspaces I à VIII"
+        sens: "Nommés en chiffres romains. Aucune souris pour manipuler les fenêtres."
+      - ecrit: "`kitty`"
+        sens: "Terminal, police JetBrains Mono, thème sombre proche de Rose Pine."
+      - ecrit: "`tmux`"
+        sens: "Une session par contexte : perso, code, veille. Rechargement par raccourcis maison."
+      - ecrit: "`polybar`"
+        sens: "Barre en modules maison : tension batterie, Wi-Fi, notifications en attente, morceau en cours dans `mpd`."
+
+  - titre: Shell et édition
+    lignes:
+      - ecrit: "`zsh`"
+        sens: "Shell, avec `zsh-autosuggestions` et `zsh-syntax-highlighting`."
+      - ecrit: "Invite sur 2 lignes"
+        sens: "Chemin sur la première, invite sur la seconde : la largeur reste disponible."
+      - ecrit: "`neovim`"
+        sens: "Éditeur, configuration `lua` maison."
+      - ecrit: "`pyright`, `lua_ls`, `tsserver`"
+        sens: "LSP quand il sert. Sinon `treesitter` et grep."
+      - ecrit: "`yazi`"
+        sens: "Navigation de fichiers, plus rapide que `ranger` et sans ses bogues Unicode."
+
+  - titre: Navigateur
+    lignes:
+      - ecrit: Zen Browser
+        sens: "Principal, fork de Firefox."
+      - ecrit: LibreWolf
+        sens: "Veille sans traceurs."
+      - ecrit: Chromium
+        sens: "Aucun, sur aucune machine."
+
+  - titre: Musique, veille, notifications
+    lignes:
+      - ecrit: "`mpd`"
+        sens: "Serveur de musique, bibliothèque locale."
+      - ecrit: "`rmpc`"
+        sens: "Client en terminal. Jamais de flux en ligne."
+      - ecrit: "`newsboat`"
+        sens: "Flux RSS au clavier, signets vers un fichier plat que je grepe."
+      - ecrit: "`dunst`"
+        sens: "Notifications, historique consultable au clavier."
+
+  - titre: Écarté par choix
+    lignes:
+      - ecrit: IDE lourd
+        sens: "Aucun."
+      - ecrit: Docker Desktop
+        sens: "Aucun."
+      - ecrit: Suite bureautique graphique
+        sens: "Aucune par défaut."
+      - ecrit: "`pandoc`"
+        sens: "La sortie `.docx` ou `.pdf`, quand un rendu est demandé."
+
+  - titre: Ce site
+    lignes:
+      - ecrit: Hugo
+        sens: "Construction."
+      - ecrit: GitHub Actions
+        sens: "Publication."
+      - ecrit: GitHub Pages
+        sens: "Hébergement."
+      - ecrit: Instrument Serif, JetBrains Mono
+        sens: "Les 2 seules polices, auto-hébergées."
+      - ecrit: Dépendances JavaScript
+        sens: "Aucune bibliothèque externe, aucune étape de bundling."

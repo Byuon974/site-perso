@@ -17,12 +17,12 @@ taxonomies:
 # Paramètres personnalisés
 params:
   author: "Thomas"
-  description: "Développeur à La Réunion : applications métier de bout en bout, avec une culture d'infrastructure Linux. MSc IA & Big Data à Epitech, en recherche d'alternance."
+  description: "Développeur à La Réunion : applications métier de bout en bout, avec une culture d'infrastructure Linux. MSc IA & Big Data à Epitech, en alternance dans le groupe MACE."
   email: "thomasvs974.ent@gmail.com"
   linkedin: "https://www.linkedin.com/in/thomas-vinh-san-756037434"
   cv: "cv/cv-thomas.pdf"
 
-# Menus (URLs RELATIVES – IMPORTANT pour GitHub Pages /site-perso/)
+# Menus (URLs RELATIVES, IMPORTANT pour GitHub Pages /site-perso/)
 menu:
   main:
     - name: "Projets"

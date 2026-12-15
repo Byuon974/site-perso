@@ -1,27 +1,64 @@
 {{ define "main" }}
-<div class="home-container">
-  <div class="home-hero">
-    <div class="home-hero-text">
-      <h1>
-        Salut, moi c'est <em>{{ .Site.Params.author | default "Thomas" }}</em>
-      </h1>
-      <p class="tagline">
-        Quatre ans d'alternance en informatique, une trajectoire qui va de l'administration système
-        (Active Directory, serveurs Linux) à la conduite complète d'un projet logiciel.
-      </p>
-      <p class="tagline">
-        Pour la suite, je vise une <strong>alternance en IA ou data engineering</strong>,
-        dans le cadre de mon MSc IA & Big Data à Epitech.
-      </p>
-    </div>
+{{/*
+  Accueil repris sur la page d'accueil de x2c : un très grand titre, un
+  chapeau en italique rouge, une colonne de présentation avec un encadré
+  à filet rouge en face, puis des sections claires et sombres qui
+  alternent, chacune ouverte par un grand titre à gauche et un chapeau en
+  italique à droite.
 
-    <div class="home-hero-visual">
-      {{ partial "sun-avatar.html" . }}
-    </div>
+  Rien du contenu n'a été inventé : les textes, les 3 familles de
+  compétences, le parcours et les liens de contact sont ceux de l'ancienne
+  page. Seul leur ordre et leur habillage changent.
+*/}}
+
+{{/* Le soleil monte dans l'ouverture, à hauteur du titre : il est le
+     seul objet dessiné du site et le seul point chaud de la palette,
+     il ne peut pas rester une vignette posée en bas d'une colonne. */}}
+<section class="une">
+  <div class="une-texte">
+    <h1 class="titre-manifeste">Salut, moi c'est <em>{{ .Site.Params.author | default "Thomas" }}</em>.</h1>
+    <p class="chapo-manifeste">Je conçois des applications métier de bout en bout, avec une culture d'infrastructure Linux.</p>
+  </div>
+  <div class="une-soleil">
+    {{ partial "sun-avatar.html" . }}
+  </div>
+</section>
+
+<div class="manifeste">
+  <div class="manifeste-texte">
+    <p>
+      4 ans d'alternance en informatique, une trajectoire qui va de l'administration système
+      (Active Directory, serveurs Linux) à la conduite complète d'un projet logiciel.
+    </p>
+    <p>
+      Depuis décembre 2026, je suis technicien SI en alternance dans le <strong>groupe MACE</strong>,
+      pour mon MSc IA &amp; Big Data à Epitech.
+    </p>
   </div>
 
-  <section class="home-skills">
-    <h2>Compétences</h2>
+  <aside class="encadre" aria-labelledby="bref-t">
+    <h2 id="bref-t">En bref</h2>
+    <div class="encadre-item">
+      <h3><b>Formation</b> <em>en cours</em></h3>
+      <p>MSc IA &amp; Big Data, Epitech.</p>
+    </div>
+    <div class="encadre-item">
+      <h3><b>Alternance</b> <em>déc. 2026 à sept. 2027</em></h3>
+      <p>Technicien SI, groupe MACE.</p>
+    </div>
+    <div class="encadre-item">
+      <h3><b>Terrain</b> <em>La Réunion</em></h3>
+      <p>Du shell à l'architecture applicative.</p>
+    </div>
+  </aside>
+</div>
+
+<section class="bloc sombre" id="competences" aria-labelledby="competences-t">
+  <div class="bloc-cadre">
+    <div class="entete">
+      <h2 id="competences-t">Ce que je sais faire</h2>
+      <p>3 familles qui se répondent : écrire le code, tenir la machine qui le fait tourner, décider de ce qu'on bâtit.</p>
+    </div>
     <div class="skills-grid">
       <div class="skill-category">
         <h3>Développement</h3>
@@ -51,34 +88,48 @@
         </ul>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="home-timeline">
-    <h2>Parcours</h2>
+<section class="bloc" id="parcours" aria-labelledby="parcours-t">
+  <div class="bloc-cadre">
+    <div class="entete">
+      <h2 id="parcours-t">Parcours</h2>
+      <p>Le détail, poste par poste et diplôme par diplôme.</p>
+    </div>
     <ul class="timeline">
       <li class="timeline-item">
-        <time>2026 — 2027</time>
+        <time>2026-2027<span class="timeline-kind">Entreprise</span></time>
         <div class="timeline-body">
-          <h3>MSc IA &amp; Big Data</h3>
+          <h3>Technicien SI</h3>
           <p>
-            <strong>Epitech</strong>
-            <span aria-hidden="true">•</span>
-            <em>en recherche d'alternance</em>
+            <strong>Groupe MACE</strong>
+            <em>en alternance, de décembre 2026 à septembre 2027</em>
           </p>
         </div>
       </li>
 
       <li class="timeline-item">
-        <time>2025 — 2026<span class="timeline-kind">Entreprise</span></time>
+        <time>2026-2027<span class="timeline-kind">Formation</span></time>
+        <div class="timeline-body">
+          <h3>MSc IA &amp; Big Data</h3>
+          <p>
+            <strong>Epitech</strong>
+            <em>en alternance</em>
+          </p>
+        </div>
+      </li>
+
+      <li class="timeline-item">
+        <time>2025-2026<span class="timeline-kind">Entreprise</span></time>
         <div class="timeline-body">
           <h3>Concepteur-développeur d'applications</h3>
           <p>
             <strong>Delivrex</strong>
-            <span aria-hidden="true">•</span>
             <em>en alternance, contrat terminé</em>
           </p>
           <p>
-            Seul informaticien du service : conception et développement d'une
+            Seul informaticien du service : conception et développement d'une
             plateforme SaaS de régulation de transport médico-social, du besoin
             métier à l'architecture applicative.
           </p>
@@ -86,49 +137,52 @@
       </li>
 
       <li class="timeline-item">
-        <time>2025 — 2026<span class="timeline-kind">Formation</span></time>
+        <time>2025-2026<span class="timeline-kind">Formation</span></time>
         <div class="timeline-body">
           <h3>Expert en architecture et développement logiciel</h3>
           <p>
             <strong>CCI de la Réunion</strong>
-            <span aria-hidden="true">•</span>
             <em>en alternance</em>
           </p>
         </div>
       </li>
 
       <li class="timeline-item">
-        <time>2022 — 2025</time>
+        <time>2022-2025</time>
         <div class="timeline-body">
-          <h3>
-            Alternant : systèmes puis développement au Département de La Réunion
-          </h3>
+          <h3>Alternant : systèmes puis développement</h3>
+          <p>
+            <strong>Département de La Réunion</strong>
+            <em>en alternance</em>
+          </p>
           <p>
             Administration Linux, réseau et sécurité, automatisation de
-            déploiements avec Ansible, puis modélisation de bases de données et
+            déploiements avec Ansible ; puis modélisation de bases de données et
             refonte applicative en PHP.
           </p>
         </div>
       </li>
 
       <li class="timeline-item">
-        <time>2022 — 2024</time>
+        <time>2022-2024</time>
         <div class="timeline-body">
           <h3>BTS CERT</h3>
           <p>
             <strong>CCI de la Réunion</strong>
-            <span aria-hidden="true">•</span>
-            <em>Cybersécurité, Informatique et Réseaux</em>
-            <span aria-hidden="true">•</span>
-            <em>en alternance</em>
+            <em>Cybersécurité, Informatique et Réseaux, en alternance</em>
           </p>
         </div>
       </li>
     </ul>
-  </section>
+  </div>
+</section>
 
-  <section class="home-contact">
-    <h2>Me contacter</h2>
+<section class="bloc sombre" id="contact" aria-labelledby="contact-t">
+  <div class="bloc-cadre">
+    <div class="entete">
+      <h2 id="contact-t">Me contacter</h2>
+      <p>Le CV tient la version courte, le site la version longue.</p>
+    </div>
     <div class="contact-links">
       {{ with .Site.Params.cv }}
       {{/* Le nom publié ne change jamais : une adresse de CV se retrouve
@@ -148,68 +202,47 @@
         download="CV-{{ now.Year }}-Thomas-VINH-SAN.pdf"
         target="_blank"
         rel="noopener"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path
-            d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
-          />
-          <polyline points="14 2 14 8 20 8" />
-          <line x1="16" y1="13" x2="8" y2="13" />
-          <line x1="16" y1="17" x2="8" y2="17" />
-        </svg>
-        Télécharger mon CV
-      </a>
-      {{ end }} {{ with .Site.Params.linkedin }}
-      <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="contact-link">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
-          <rect x="2" y="9" width="4" height="12" />
-          <circle cx="4" cy="4" r="2" />
-        </svg>
-        LinkedIn
-      </a>
-      {{ end }} {{ with .Site.Params.email }}
-      <a href="mailto:{{ . }}" class="contact-link">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path
-            d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
-          />
-          <polyline points="22,6 12,13 2,6" />
-        </svg>
-        Email
-      </a>
+      >Télécharger mon CV</a>
+      {{ end }}
+      {{ with .Site.Params.linkedin }}
+      <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="contact-link">LinkedIn</a>
+      {{ end }}
+      {{ with .Site.Params.email }}
+      <a href="mailto:{{ . }}" class="contact-link">Email</a>
       {{ end }}
     </div>
-  </section>
-</div>
+  </div>
+</section>
+
+{{/* Chiffres du site, comptés à la construction : ils ne peuvent pas
+     devenir faux après l'ajout d'une page. */}}
+{{ $projets := where .Site.RegularPages "Section" "projets" }}
+{{ $notes := where .Site.RegularPages "Section" "notes" }}
+{{ $articles := where .Site.RegularPages "Section" "blog" }}
+<section class="bloc" id="chiffres" aria-labelledby="chiffres-t">
+  <div class="bloc-cadre">
+    <div class="entete">
+      <h2 id="chiffres-t">Aller plus loin</h2>
+      <p>Tout ce que j'ai écrit sur ce site, en 3 portes d'entrée.</p>
+    </div>
+    <dl class="cases">
+      <div>
+        <dt>projets</dt>
+        <dd>{{ len $projets }} <small><a href="{{ "projets/" | relURL }}">études de cas</a></small></dd>
+      </div>
+      <div>
+        <dt>notes</dt>
+        <dd>{{ len $notes }} <small><a href="{{ "notes/" | relURL }}">fiches Linux</a></small></dd>
+      </div>
+      <div>
+        <dt>blog</dt>
+        <dd>{{ len $articles }} <small><a href="{{ "blog/" | relURL }}">articles de fond</a></small></dd>
+      </div>
+      <div>
+        <dt>dernière mise à jour</dt>
+        <dd>{{ time.Format "2 January 2006" .Site.Lastmod }} <small>du contenu publié</small></dd>
+      </div>
+    </dl>
+  </div>
+</section>
 {{ end }}

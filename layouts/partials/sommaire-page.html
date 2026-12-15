@@ -1,0 +1,20 @@
+{{/*
+  Sommaire d'une page longue, dans la colonne de gauche.
+
+  Il vivait dans la barre latérale du site, présente partout : sur une
+  page sans titres, la colonne restait là, vide. Ici il n'existe que là
+  où la page a au moins 2 sections.
+
+  La classe .sidebar-toc est conservée telle quelle : c'est elle que
+  scrollspy.js interroge pour allumer la section visible. Seul son
+  emplacement a changé, pas son contrat.
+*/}}
+{{ $toc := .TableOfContents }}
+{{ if and $toc (gt (len (findRE "<li" $toc)) 1) }}
+<nav class="colonne-sommaire" aria-label="Sommaire de la page">
+  <details open>
+    <summary>Sur cette page</summary>
+    <div class="sidebar-toc">{{ $toc }}</div>
+  </details>
+</nav>
+{{ end }}

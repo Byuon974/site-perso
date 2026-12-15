@@ -67,10 +67,12 @@
         {{ end }}
 
         {{ with .Params.tags }}
-        {{/* Ligne unique, jamais de retour a la ligne : c'est ce qui garde
-             toutes les cartes a la meme hauteur. */}}
+        {{/* Les étiquettes se séparent par une virgule, pas par un point
+             médian : la liste se lit comme une énumération ordinaire. La
+             ligne passe à la ligne quand il le faut, et les cartes n'ont
+             déjà pas toutes la même hauteur. */}}
         <p class="projet-cell-tags">
-          {{ range $i, $t := . }}{{ if $i }} &middot; {{ end }}{{ $t }}{{ end }}
+          {{ range $i, $t := . }}{{ if $i }}, {{ end }}{{ $t }}{{ end }}
         </p>
         {{ end }}
       </div>

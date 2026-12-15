@@ -19,12 +19,15 @@
     const updateButton = () => {
       const current = docEl.getAttribute("data-theme") || "light";
       const icon = toggleBtn.querySelector("span") || toggleBtn;
-      icon.textContent = current === "dark" ? "☀️" : "🌙";
+      // Un mot en chasse fixe, et non un émoji : le bandeau x2c est
+      // entièrement en chasse fixe, et le rendu d'un émoji dépend d'une
+      // police système sur laquelle le site n'a pas la main.
+      icon.textContent = current === "dark" ? "encre" : "nuit";
       toggleBtn.setAttribute(
         "aria-label",
         current === "dark"
-          ? "Basculer en mode clair"
-          : "Basculer en mode sombre"
+          ? "Basculer sur le thème encre"
+          : "Basculer sur le thème nuit"
       );
       toggleBtn.setAttribute(
         "aria-pressed",

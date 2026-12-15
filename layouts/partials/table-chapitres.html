@@ -1,0 +1,55 @@
+{{/*
+  Table des chapitres du livre des notes, d'après « The x2c Book » :
+  chapitres numérotés, groupés par parties en petites capitales, chapitre
+  courant annoncé par aria-current et non seulement coloré.
+
+  Ce qu'elle corrige de l'état d'avant : la colonne de gauche portait le
+  sommaire de la page qu'on est en train de lire, et elle était présente
+  sur tout le site, y compris là où elle ne contenait que 5 liens. Ici
+  elle ne vit que dans les notes, et elle montre le corpus entier : d'une
+  fiche on voit les 8 autres, leur partie et leur rang.
+
+  Le sommaire de la page courante n'est pas perdu : il se déplie sous le
+  chapitre ouvert, en retrait. Sa classe reste .sidebar-toc, que
+  scrollspy.js interroge pour allumer la section visible.
+
+  Le <details> est ouvert dans le balisage : sans JavaScript la table
+  reste donc lisible. init-pages.js le referme sur écran étroit, où 9
+  chapitres repousseraient le texte hors de l'écran.
+
+  L'ordre vient du champ weight du front matter, les parties de leur
+  première apparition dans cet ordre : aucune liste de parties n'est
+  écrite ici, ajouter une note suffit à l'inscrire au bon endroit.
+*/}}
+{{ $courant := . }}
+{{ $chapitres := sort (where .Site.RegularPages "Section" "notes") "Weight" }}
+{{ $parties := slice }}
+{{ range $chapitres }}
+  {{ $p := .Params.partie | default "Autres" }}
+  {{ if not (in $parties $p) }}{{ $parties = $parties | append $p }}{{ end }}
+{{ end }}
+
+<nav class="table-chapitres" aria-label="Chapitres des notes">
+  <details open>
+    <summary>Le livre des notes</summary>
+    {{ $rang := 0 }}
+    {{ range $parties }}
+      {{ $partie := . }}
+      <h2>{{ $partie }}</h2>
+      <ol>
+        {{ range $chapitres }}
+          {{ if eq (.Params.partie | default "Autres") $partie }}
+            {{ $rang = add $rang 1 }}
+            <li>
+              <a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $courant.RelPermalink }} aria-current="page"{{ end }}><span>{{ $rang }}.</span>{{ .Title }}</a>
+              {{/* Le sommaire de la page, uniquement sous le chapitre ouvert. */}}
+              {{ if and (eq .RelPermalink $courant.RelPermalink) $courant.TableOfContents }}
+                <div class="sidebar-toc">{{ $courant.TableOfContents }}</div>
+              {{ end }}
+            </li>
+          {{ end }}
+        {{ end }}
+      </ol>
+    {{ end }}
+  </details>
+</nav>

@@ -5,88 +5,36 @@
   </head>
   <body>
     <a class="skip-link" href="#content">Aller au contenu</a>
-    <div class="layout">
-      {{/* Sidebar fixe */}}
-      <aside class="sidebar" id="sidebar" aria-label="Navigation">
-        <div class="sidebar-inner">
-          {{/* Section courante */}}
-          {{ if .Title }}
-          <div class="sidebar-current">
-            <span class="sidebar-label">Page courante</span>
-            <span class="sidebar-current-title">{{ .Title }}</span>
-          </div>
-          {{ end }}
 
-          {{/* TOC pour pages single */}}
-          {{ if and .IsPage .TableOfContents }}
-          {{ $toc := .TableOfContents }}
-          {{ if $toc }}
-          <nav class="sidebar-toc" aria-label="Sommaire de la page">
-            <span class="sidebar-label">Sommaire</span>
-            {{ $toc }}
-          </nav>
-          {{ end }}
-          {{ end }}
+    {{ partial "bandeau.html" . }}
 
-          {{/* Navigation */}}
-          <nav class="sidebar-nav" aria-label="Navigation principale">
-            <span class="sidebar-label">Navigation</span>
-            <ul>
-              <li><a href="{{ "" | relURL }}"{{ if .IsHome }} class="active" aria-current="page"{{ end }}>Accueil</a></li>
-              <li><a href="{{ "projets/" | relURL }}"{{ if eq .Section "projets" }} class="active" aria-current="page"{{ end }}>Projets</a></li>
-              <li><a href="{{ "blog/" | relURL }}"{{ if eq .Section "blog" }} class="active" aria-current="page"{{ end }}>Blog</a></li>
-              <li><a href="{{ "notes/" | relURL }}"{{ if eq .Section "notes" }} class="active" aria-current="page"{{ end }}>Notes</a></li>
-              <li><a href="{{ "about/" | relURL }}"{{ if eq .Section "about" }} class="active" aria-current="page"{{ end }}>À propos</a></li>
-            </ul>
-          </nav>
+    <main class="main-content" id="content">
+      {{ block "main" . }}{{ end }}
+    </main>
 
-          {{/* Footer sidebar */}}
-          <div class="sidebar-footer">
-            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Basculer entre mode clair et sombre" aria-pressed="false">
-              <span aria-hidden="true">🌙</span>
-            </button>
-          </div>
-        </div>
-      </aside>
+    {{ partial "footer.html" . }}
 
-      {{/* Overlay pour mobile */}}
-      <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
-
-      {{/* Bouton mobile */}}
-      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sidebar">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
-
-      {{/* Contenu principal */}}
-      <main class="main-content" id="content">
-        {{/* Header avec logo */}}
-        <header class="main-header">
-          <a href="{{ "" | relURL }}" class="main-header-logo">
-            <img src="{{ "favicon-192.png" | relURL }}" alt="Logo" width="32" height="32" decoding="async" />
-            <span>nexus<span class="sep">-</span>tvs</span>
-          </a>
-        </header>
-
-        {{ block "main" . }}{{ end }}
-        {{ partial "footer.html" . }}
-      </main>
-    </div>
-    
     <dialog id="fullscreen" aria-label="Image en plein écran"></dialog>
 
     <script defer src="{{ "vendor/littlefoot/littlefoot.js" | relURL }}"></script>
-    <script>window.addEventListener("DOMContentLoaded", () => { if (window.littlefoot) { window.littlefoot.littlefoot(); } });</script>
-    {{/* Les 4 scripts de toutes les pages partent en un seul fichier, dont le
+    {{/* Les scripts de toutes les pages partent en un seul fichier, dont le
          nom porte l'empreinte SHA-256 du contenu. Un changement dans n'importe
          lequel change l'adresse : le navigateur ne peut pas resservir une
          version périmée depuis son cache, et le fichier inchangé reste en
          cache indéfiniment. Chacun est déjà enfermé dans sa propre fonction,
-         la concaténation ne crée donc aucune collision de nom. */}}
-    {{ $scripts := slice (resources.Get "js/image-viewer.js") (resources.Get "js/theme-toggle.js") (resources.Get "js/sidebar.js") (resources.Get "js/scrollspy.js") | resources.Concat "js/site.js" | minify | fingerprint "sha256" }}
+         la concaténation ne crée donc aucune collision de nom.
+
+         sidebar.js a disparu avec le tiroir mobile : le bandeau passe à la
+         ligne tout seul. init-notes.js porte l'amorce de littlefoot et le
+         filtre des notes, qui étaient écrits en ligne dans les gabarits : les
+         sortir laisse une seule balise script en ligne dans tout le site,
+         celle du thème, dont l'empreinte peut alors être déclarée en CSP. */}}
+    {{ $scripts := slice
+         (resources.Get "js/image-viewer.js")
+         (resources.Get "js/theme-toggle.js")
+         (resources.Get "js/scrollspy.js")
+         (resources.Get "js/init-pages.js")
+       | resources.Concat "js/site.js" | minify | fingerprint "sha256" }}
     <script defer src="{{ $scripts.RelPermalink }}" integrity="{{ $scripts.Data.Integrity }}"></script>
     {{/* Chargé uniquement là où un lecteur différé existe. */}}
     {{ if .HasShortcode "video-lite" }}{{ $vl := resources.Get "js/video-lite.js" | minify | fingerprint "sha256" }}<script defer src="{{ $vl.RelPermalink }}" integrity="{{ $vl.Data.Integrity }}"></script>{{ end }}

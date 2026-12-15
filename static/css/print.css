@@ -11,13 +11,14 @@
    pas, leur chemin relatif n'apprenant rien au lecteur. */
 
 @media print {
-  .sidebar,
-  .sidebar-overlay,
-  .sidebar-toggle,
+  .bandeau,
+  .table-chapitres,
+  .filtre-feuille,
   [data-theme-toggle],
   .breadcrumbs,
   .site-footer-links,
   .blog-nav,
+  .suite,
   .related {
     display: none !important;
   }
@@ -28,10 +29,70 @@
     color: #000 !important;
   }
 
-  .main-content {
+  .main-content,
+  .main-content > *,
+  .livre,
+  .bloc-cadre {
     max-width: none;
     margin: 0;
     padding: 0;
+  }
+
+  /* Le livre perd sa colonne de gauche : la table des chapitres ne sert
+     qu'à naviguer, et sur papier on ne navigue pas. */
+  .livre {
+    display: block;
+  }
+
+  /* Les sections sombres de l'accueil repassent en noir sur blanc :
+     imprimer un aplat sombre vide une cartouche pour rien, et la
+     plupart des navigateurs le retirent de toute façon. */
+  .bloc.sombre {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  /* L'aide-mémoire est fait pour sortir sur une page en paysage. Les 3
+     colonnes sont conservées, les filets restent, le fond alterné passe
+     en gris très clair pour rester lisible en noir et blanc. */
+  @page {
+    size: landscape;
+    margin: 8mm;
+  }
+
+  .tete-feuille,
+  .apres-feuille {
+    display: none !important;
+  }
+
+  .feuille {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .colonnes {
+    columns: 3;
+  }
+
+  .colonnes table {
+    font-size: 7.4pt;
+    margin-bottom: 4pt;
+  }
+
+  .colonnes caption {
+    font-size: 8pt;
+  }
+
+  .colonnes tr:nth-child(even) td {
+    background: #f1f1f1 !important;
+  }
+
+  /* Une ligne masquée par le filtre reparaît à l'impression : on imprime
+     la feuille, pas l'écran filtré. */
+  .colonnes tr[hidden],
+  .colonnes table[hidden] {
+    display: revert !important;
   }
 
   a[href^="http"]::after {

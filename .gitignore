@@ -21,3 +21,7 @@ node_modules/
 
 public/
 docs/
+
+# Cache de Python, produit par les outils de marque/
+__pycache__/
+*.pyc

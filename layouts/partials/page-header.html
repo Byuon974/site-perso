@@ -31,6 +31,10 @@ Usage:
 {{- $dateSource := .dateSource | default "date" -}}
 {{- $updatedLabel := .updatedLabel | default "Mis à jour : " -}}
 {{- $showReadingTime := .showReadingTime | default false -}}
+{{/* La virgule qui sépare la date du temps de lecture est collée à la date,
+     pas posée dans un élément à elle : la ligne est une boîte flexible à
+     gouttière, et une virgule seule y flotterait entre 2 blancs. */}}
+{{- $virgule := cond $showReadingTime "," "" -}}
 
 {{- if $showBreadcrumbs -}}
   {{ partial "breadcrumbs.html" $ctx }}
@@ -40,16 +44,15 @@ Usage:
   <div class="{{ $metaClass }}">
     {{- if eq $dateSource "updated" -}}
       {{- with $ctx.Params.updated -}}
-        <span>{{ $updatedLabel }}<time datetime="{{ (time .).Format "2006-01-02" }}">{{ time.Format $dateFormat . }}</time></span>
+        <span>{{ $updatedLabel }}<time datetime="{{ (time .).Format "2006-01-02" }}">{{ time.Format $dateFormat . }}</time>{{ $virgule }}</span>
       {{- end -}}
     {{- else -}}
       {{- with $ctx.Date -}}
-        <time datetime="{{ .Format "2006-01-02" }}">{{ time.Format $dateFormat . }}</time>
+        <span><time datetime="{{ .Format "2006-01-02" }}">{{ time.Format $dateFormat . }}</time>{{ $virgule }}</span>
       {{- end -}}
     {{- end -}}
 
     {{- if $showReadingTime -}}
-      <span class="meta-sep">·</span>
       {{ partial "reading-time.html" $ctx }}
     {{- end -}}
   </div>

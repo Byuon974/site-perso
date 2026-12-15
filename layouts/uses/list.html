@@ -1,0 +1,66 @@
+{{ define "main" }}
+{{/*
+  Aide-mémoire, d'après la page cheatsheet de x2c : une feuille posée sur
+  le papier crème, des colonnes CSS, chaque rubrique un tableau qui ne se
+  coupe jamais d'une colonne à l'autre.
+
+  Ce qu'il corrige de son modèle : x2c dessine ses rubriques en grilles de
+  div. Ici ce sont de vrais tableaux, avec une légende et des en-têtes de
+  colonne, qu'un lecteur d'écran parcourt ligne à ligne en annonçant
+  « Écrit » et « Sens ». Les en-têtes sont sortis de l'écran, pas
+  supprimés : la feuille se lit sans eux à l'œil, pas à l'oreille.
+
+  La donnée vient de data/aidememoire.yaml : une ligne de plus ne demande
+  pas de toucher à ce gabarit.
+*/}}
+<div class="aidememoire">
+  <header class="tete-feuille">
+    <p class="sur">aide-mémoire</p>
+    <h1>{{ .Title }}</h1>
+    <div class="outils-feuille">
+      {{ with .Params.description }}<p>{{ . }}</p>{{ end }}
+      {{/* Le champ est caché tant que le script n'a pas tourné : sans lui
+           il ne filtrerait rien, et un contrôle qui ne change rien est un
+           défaut. La feuille, elle, reste entière. */}}
+      <label class="filtre-feuille" hidden data-filtre-feuille>
+        <span>filtrer</span>
+        <input type="search" data-filtre-champ placeholder="ex. : tmux, musique…" aria-describedby="compte-lignes" />
+      </label>
+      <span class="visually-hidden" id="compte-lignes" role="status" data-filtre-compte></span>
+    </div>
+  </header>
+
+  <section class="feuille" aria-label="Feuille de l'aide-mémoire">
+    <div class="feuille-tete">
+      <b>Environnement de travail</b>
+      <span>nexus-tvs.xyz, à jour au {{ with .Params.updated }}{{ time.Format "2 January 2006" . }}{{ else }}{{ time.Format "2 January 2006" .Lastmod }}{{ end }}</span>
+    </div>
+
+    <div class="colonnes" data-colonnes>
+      {{ range hugo.Data.aidememoire.rubriques }}
+      <table>
+        <caption>{{ .titre }}</caption>
+        <thead>
+          <tr><th scope="col">Écrit</th><th scope="col">Sens</th></tr>
+        </thead>
+        <tbody>
+          {{ range .lignes }}
+          <tr>
+            {{/* markdownify rend un bloc, donc enveloppe le texte dans un
+                 <p> : dans une cellule de 11 px cela rajoute une marge et
+                 casse l'alignement des 2 colonnes. On retire l'enveloppe,
+                 le balisage en ligne (code, gras) est conservé. */}}
+            <td>{{ replaceRE "</?p>" "" (.ecrit | markdownify) | safeHTML }}</td>
+            <td>{{ replaceRE "</?p>" "" (.sens | markdownify) | safeHTML }}</td>
+          </tr>
+          {{ end }}
+        </tbody>
+      </table>
+      {{ end }}
+      <p class="aucune-ligne" hidden data-aucune>Aucune ligne ne correspond.</p>
+    </div>
+  </section>
+
+  {{ with .Content }}<div class="prose-content apres-feuille">{{ . }}</div>{{ end }}
+</div>
+{{ end }}

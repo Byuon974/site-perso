@@ -17,32 +17,93 @@
      système, sans une ligne de plus. */
   color-scheme: light dark;
   /* ── COULEURS ───────────────────────────────────────────────────────
-     Palette réduite à quatre rôles : surface (fond), texte (encre),
-     accent (unique point d'accroche), bordure. Chaque rôle porte sa
-     variante claire et sombre via light-dark(), qui évite la
-     duplication de blocs sous une règle html[data-theme="dark"].
+     Trois rampes, bâties en OKLCH puis rendues en sRGB. OKLCH plutôt que
+     HSL parce que son L est la clarté perçue : des pas réguliers le
+     restent à l'œil, quelle que soit la teinte. En HSL, 2 teintes de même
+     L n'ont pas la même luminosité, et une rampe s'y creuse au milieu.
 
-     Contrastes WCAG AA vérifiés dans les deux schémas :
-     · texte encre sur fond ivoire      → 12.6:1
-     · texte discret sur fond ivoire    → 6.64:1
-     · accent olive sur fond ivoire     → 5.26:1  (AA)
-     · texte encre clair sur fond nuit  → 12.1:1
-     · texte discret sur fond nuit      → 6.86:1
-     · accent olive clair sur fond nuit → 6.76:1  (AA) */
+     ENCRE, teinte 196, chroma de 0,006 à 0,018. Un gris qui tire au
+     bleu-vert, assez peu pour rester un gris, assez pour que le fond ne
+     soit jamais un noir d'usine. 10 degrés, dont 4 servent de surfaces :
+     la page, la section alternée qui s'enfonce, la carte qui se soulève,
+     le survol.
 
-  --surface:        light-dark(#f8f4e3, #1f2738);
-  --surface-muted:  light-dark(#efe9d3, #26304a);
-  --ink:            light-dark(#1e1e1e, #d5d0cd);
-  --ink-muted:      light-dark(#585747, #b0b19f);
-  --accent:         light-dark(#5e6b30, #a5b756);
-  --accent-hover:   light-dark(#4a5626, #b8ca6a);
-  --accent-bg:      light-dark(rgba(94, 107, 48, 0.10), rgba(165, 183, 86, 0.14));
-  --accent-border:  light-dark(rgba(94, 107, 48, 0.35), rgba(165, 183, 86, 0.40));
-  --border:         light-dark(#d4cdc3, #3a4258);
+     SARCELLE, teinte 194. 7 degrés, employés selon le rôle et non
+     comme une couleur unique : un lien n'a pas la clarté d'un filet, ni
+     un fond de pastille celle d'un texte.
 
-  /* Code : un contraste doux pour ne pas trouer la lecture. */
-  --code-bg:        light-dark(#efe9d3, #232136);
-  --code-ink:       light-dark(#575279, #e0def4);
+     BRAISE, teinte 66. Réservée au soleil, et à lui seul. C'est le
+     seul point chaud de la page, et il est porté par le seul objet qui
+     représente une source de lumière. Aucun autre composant n'y touche.
+
+     Contrastes WCAG mesurés sur la page (encre-200) :
+       texte      encre-900  13,35:1      discret  encre-700   5,79:1
+       lien       sarcelle-700 7,22:1     filet    encre-500
+     Sur la section alternée (encre-100) :
+       texte      14,20:1                 lien     7,69:1                */
+
+  /* Rampe encre */
+  --encre-100:  #040c0c;
+  --encre-200:  #0a1515;
+  --encre-300:  #142121;
+  --encre-400:  #233131;
+  --encre-500:  #3e4b4a;
+  --encre-600:  #606c6b;
+  --encre-700:  #879291;
+  --encre-800:  #b0b9b9;
+  --encre-900:  #d5dcdc;
+  --encre-1000: #edf3f3;
+
+  /* Rampe sarcelle */
+  --sarcelle-300: #003636;
+  --sarcelle-400: #005453;
+  --sarcelle-500: #007372;
+  --sarcelle-600: #219291;
+  --sarcelle-700: #50b0af;
+  --sarcelle-800: #87cccb;
+  --sarcelle-900: #b9e5e3;
+
+  /* Rampe braise, soleil uniquement */
+  --braise-500: #9a6832;
+  --braise-600: #c88944;
+  --braise-700: #ebac6b;
+  --braise-800: #fccea0;
+
+  /* ── RÔLES ──────────────────────────────────────────────────────────
+     Les composants ne nomment jamais un degré de rampe : ils nomment un
+     rôle. Changer la teinte d'un bout à l'autre du site tient alors en
+     quelques lignes, ici. */
+
+  --surface:        light-dark(var(--encre-200), var(--encre-100));
+  --surface-muted:  light-dark(var(--encre-300), var(--encre-200));
+  --ink:            light-dark(var(--encre-900), var(--encre-900));
+  --ink-muted:      light-dark(var(--encre-700), var(--encre-700));
+  --accent:         light-dark(var(--sarcelle-700), var(--sarcelle-700));
+  --accent-hover:   light-dark(var(--sarcelle-800), var(--sarcelle-800));
+  --accent-bg:      light-dark(rgba(80, 176, 175, 0.10), rgba(80, 176, 175, 0.12));
+  --accent-border:  light-dark(rgba(80, 176, 175, 0.38), rgba(80, 176, 175, 0.42));
+  --border:         light-dark(var(--encre-400), var(--encre-400));
+
+  /* Section alternée : elle s'enfonce d'un degré sous la page. */
+  --sombre:         light-dark(var(--encre-100), #000000);
+  --sombre-2:       light-dark(var(--encre-200), var(--encre-100));
+  --sur-sombre:     light-dark(var(--encre-900), var(--encre-900));
+  --sombre-doux:    light-dark(var(--encre-700), var(--encre-700));
+  --rouge-vif:      light-dark(var(--sarcelle-700), var(--sarcelle-700));
+
+  /* Pastille : les 2 degrés les plus sourds de la sarcelle. */
+  --pastille:       light-dark(var(--sarcelle-300), var(--sarcelle-300));
+  --pastille-bord:  light-dark(var(--sarcelle-400), var(--sarcelle-400));
+
+  /* Soleil : la couronne prend 3 degrés de sarcelle, du plus sourd au
+     dehors au plus clair au dedans, pour que les 3 couches se lisent
+     comme une profondeur et non comme 3 traits. */
+  --rayon-1:        light-dark(var(--sarcelle-500), var(--sarcelle-500));
+  --rayon-2:        light-dark(var(--sarcelle-600), var(--sarcelle-600));
+  --rayon-3:        light-dark(var(--sarcelle-700), var(--sarcelle-700));
+
+  --code-bg:        light-dark(var(--encre-300), var(--encre-200));
+  --code-ink:       light-dark(var(--encre-900), var(--encre-900));
 
   /* ── TYPOGRAPHIE ────────────────────────────────────────────────────
      Trois familles, chacune avec un rôle exclusif.
@@ -69,6 +130,14 @@
      qu'à des glyphes employés comme image (initiale, 404). */
   --t-affiche: clamp(2.5rem, 2rem + 2.5vi, 3.5rem);
   --t-geant: clamp(4rem, 3rem + 5vi, 7rem);
+
+  /* Deux tailles propres au motif x2c, hors échelle de lecture elles
+     aussi : le titre d'ouverture de l'accueil et les titres des sections
+     alternées. x2c monte à 138 px et 78 px ; ici le plafond est plus bas,
+     parce que la colonne de lecture du site est plus étroite que la
+     sienne et qu'un titre de 138 px y passerait sur 3 lignes. */
+  --t-manifeste: clamp(2.75rem, 2.2rem + 4.2vi, 5.5rem);
+  --t-geant-section: clamp(2.1rem, 1.75rem + 2.4vi, 3.6rem);
 
   --lh-serre: 1.3;
   --lh-prose: 1.6;
@@ -121,6 +190,14 @@
 
   --duree: 0.2s;
   --courbe: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ── BANDEAU ────────────────────────────────────────────────────────
+     Hauteur du bandeau collant. Une seule valeur, lue par le décalage
+     d'ancre (scroll-padding) et par les colonnes collantes du livre et
+     des sommaires : si le bandeau change de hauteur, rien d'autre n'est
+     à retoucher. */
+  --h-bandeau: 3.5rem;
+  --filet-haut: 4px;
 }
 
 /* Le mouvement d'interface se coupe intégralement quand le système le
@@ -138,5 +215,23 @@
    utilisée dans toutes les variables couleur ci-dessus. */
 html[data-theme="light"] { color-scheme: light; }
 html[data-theme="dark"]  { color-scheme: dark; }
+
+/* Section sombre : elle ne porte aucune couleur en propre, elle réécrit
+   les 4 rôles de la palette pour ce qu'elle contient. Tout composant
+   placé dedans suit sans une règle de plus, et un composant écrit plus
+   tard suivra aussi. */
+.sombre {
+  --surface: var(--sombre);
+  --surface-muted: var(--sombre-2);
+  --ink: var(--sur-sombre);
+  --ink-muted: var(--sombre-doux);
+  --accent: var(--rouge-vif);
+  --accent-hover: var(--rouge-vif);
+  --border: #3a3836;
+  --pastille: #3b1d19;
+  --pastille-bord: #6b2c22;
+  background: var(--surface);
+  color: var(--ink);
+}
 
 }

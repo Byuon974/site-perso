@@ -1,142 +1,58 @@
 {{ define "main" }}
-<div class="archive-container">
-  <header class="archive-header">
-    <h1><span class="path-prefix">~/</span>notes</h1>
-  </header>
+{{/*
+  Page d'entrée du livre des notes, d'après la page d'accueil du livre de
+  x2c : la table des chapitres à gauche, le sommaire développé au centre,
+  groupé par parties.
 
-  {{/*
-    Notes : mélange de fiches courtes (commandes unitaires : cat, chmod, cp, chgrp)
-    et de runbooks longs (tagués "runbook"). Filtre client pour basculer entre les
-    deux ou tout afficher.
-  */}}
+  Ce qui disparaît ici : le classement par année et la barre de filtre.
+  L'année de mise à jour d'une fiche de référence ne dit rien au lecteur
+  qui cherche « comment on arrête un processus ». La barre, elle, se
+  construisait à partir des catégories présentes et ne s'affichait qu'à
+  partir de 2 : les 9 notes portant toutes le tag runbook, elle n'a
+  jamais été rendue. Les 54 lignes de script qui la pilotaient partaient
+  dans chaque page de la rubrique.
+*/}}
+{{ $chapitres := sort (where .Site.RegularPages "Section" "notes") "Weight" }}
+{{ $parties := slice }}
+{{ range $chapitres }}
+  {{ $p := .Params.partie | default "Autres" }}
+  {{ if not (in $parties $p) }}{{ $parties = $parties | append $p }}{{ end }}
+{{ end }}
 
-  {{ $pages := .Pages }}
-  {{ if $pages }}
-    {{/* Les boutons sont déduits des catégories réellement présentes, et la
-         barre n'apparaît qu'à partir de 2 catégories. Elle était écrite en
-         dur avec « Fiches courtes » et « Runbooks » alors que les 9 notes
-         portent toutes le tag runbook : 2 boutons sur 3 ne filtraient rien.
-         Un contrôle qui ne change rien est un défaut, pas un ornement.
-         role="group" et non "tablist" : le motif onglets impose la
-         navigation aux flèches et des panneaux liés par aria-controls, que
-         ces boutons n'ont pas. aria-pressed porte leur état.
-         hidden est retiré par le script : sans JavaScript rien ne filtre,
-         autant ne pas montrer les boutons, la liste restant complète. */}}
-    {{ $cats := slice }}
-    {{ range $pages }}
-      {{ $c := cond (in .Params.tags "runbook") "runbook" "fiche" }}
-      {{ if not (in $cats $c) }}{{ $cats = $cats | append $c }}{{ end }}
+<div class="livre">
+  {{ partial "table-chapitres.html" . }}
+
+  <div class="livre-corps">
+    <header class="archive-header">
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.description }}<p class="livre-chapo">{{ . }}</p>{{ end }}
+    </header>
+
+    {{ with .Content }}<div class="prose-content">{{ . }}</div>{{ end }}
+
+    {{ $rang := 0 }}
+    {{ range $parties }}
+      {{ $partie := . }}
+      <section class="livre-partie">
+        <h2>{{ $partie }}</h2>
+        <ol class="livre-chapitres">
+          {{ range $chapitres }}
+            {{ if eq (.Params.partie | default "Autres") $partie }}
+              {{ $rang = add $rang 1 }}
+              <li>
+                <a href="{{ .RelPermalink }}"><span>{{ $rang }}.</span>{{ .Title }}</a>
+                {{/* La description écrite en front matter, et non un résumé
+                     automatique : sur une fiche technique, les premiers mots
+                     du corps ne décrivent rien. */}}
+                {{ with .Params.description }}<p>{{ . }}</p>{{ end }}
+                {{ $d := .Date }}{{ with .Params.updated }}{{ $d = (time .) }}{{ end }}
+                <time datetime="{{ $d.Format "2006-01-02" }}">mis à jour le {{ time.Format "2 January 2006" $d }}</time>
+              </li>
+            {{ end }}
+          {{ end }}
+        </ol>
+      </section>
     {{ end }}
-    {{ $libelles := dict "fiche" "Fiches courtes" "runbook" "Runbooks" }}
-    {{ if gt (len $cats) 1 }}
-    <div class="notes-filter" role="group" aria-label="Filtrer les notes" hidden data-filtre>
-      <button type="button" class="notes-filter-btn is-active" data-filter="all" aria-pressed="true">Tout</button>
-      {{ range $cats }}
-      <button type="button" class="notes-filter-btn" data-filter="{{ . }}" aria-pressed="false">{{ index $libelles . | default (humanize .) }}</button>
-      {{ end }}
-    </div>
-    {{ end }}
-
-    {{ $sorted := sort $pages ".Params.updated" "desc" }}
-    {{ $scratch := newScratch }}
-    {{ $scratch.Set "year" "" }}
-
-    <div class="notes-list-wrapper">
-    {{ range $sorted }}
-      {{ $d := .Date }}
-      {{ if .Params.updated }}{{ $d = (time .Params.updated) }}{{ end }}
-      {{ $y := $d.Format "2006" }}
-      {{ $cat := "fiche" }}
-      {{ if in .Params.tags "runbook" }}{{ $cat = "runbook" }}{{ end }}
-
-      {{ if ne ($scratch.Get "year") $y }}
-        {{ if ne ($scratch.Get "year") "" }}
-          </ul>
-        </section>
-        {{ end }}
-
-        <section class="archive-year">
-          <h2 class="archive-year-title">{{ $y }}</h2>
-          <ul class="archive-list" role="list">
-        {{ $scratch.Set "year" $y }}
-      {{ end }}
-
-      <li class="archive-item" data-category="{{ $cat }}">
-        <time datetime="{{ $d.Format "2006-01-02" }}">{{ time.Format "2 January" $d }}</time>
-        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-        {{/* Le badge ne distingue rien quand toutes les fiches portent la
-             même catégorie : il n'apparaît qu'à partir de 2. */}}
-        {{ if and (gt (len $cats) 1) (eq $cat "runbook") }}
-          <span class="archive-badge">runbook</span>
-        {{ end }}
-        <span class="archive-arrow">»</span>
-        {{/* La description écrite en front matter, et non un résumé
-             automatique : sur une fiche technique, les premiers mots du
-             corps ne décrivent rien. */}}
-        {{ with .Params.description }}<span class="archive-desc">{{ . }}</span>{{ end }}
-      </li>
-    {{ end }}
-
-          </ul>
-        </section>
-    </div>
-  {{ else }}
-    <p class="archive-empty">Aucune note pour le moment.</p>
-  {{ end }}
+  </div>
 </div>
-
-<script>
-(function () {
-  "use strict";
-  const barre = document.querySelector("[data-filtre]");
-  const buttons = document.querySelectorAll(".notes-filter-btn");
-  const items = document.querySelectorAll(".notes-list-wrapper .archive-item");
-  const sections = document.querySelectorAll(".notes-list-wrapper .archive-year");
-  if (!barre || buttons.length === 0) return;
-
-  // La barre n'existe que si le script tourne.
-  barre.hidden = false;
-
-  const connus = new Set([...buttons].map((b) => b.dataset.filter));
-
-  function appliquer(filtre) {
-    items.forEach((li) => {
-      li.hidden = !(filtre === "all" || filtre === li.dataset.category);
-    });
-    sections.forEach((section) => {
-      section.hidden =
-        section.querySelectorAll(".archive-item:not([hidden])").length === 0;
-    });
-    buttons.forEach((b) => {
-      const actif = b.dataset.filter === filtre;
-      b.classList.toggle("is-active", actif);
-      b.setAttribute("aria-pressed", actif ? "true" : "false");
-    });
-  }
-
-  // L'état du filtre vit dans l'URL : une vue filtrée se partage, se met en
-  // favori, et le bouton Précédent la retrouve. replaceState à l'ouverture
-  // pour ne pas empiler d'entrée, pushState au clic pour que le retour
-  // arrière défasse le filtre.
-  function depuisUrl() {
-    const v = new URLSearchParams(location.search).get("type");
-    return connus.has(v) ? v : "all";
-  }
-
-  appliquer(depuisUrl());
-
-  buttons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const f = btn.dataset.filter;
-      const url = new URL(location.href);
-      if (f === "all") url.searchParams.delete("type");
-      else url.searchParams.set("type", f);
-      history.pushState({ type: f }, "", url);
-      appliquer(f);
-    });
-  });
-
-  window.addEventListener("popstate", () => appliquer(depuisUrl()));
-})();
-</script>
 {{ end }}

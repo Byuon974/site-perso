@@ -17,45 +17,63 @@
   l'attribut transform de la rotation et tous les rayons se
   superposeraient au même angle.
 
-  Les attributs de peinture (stroke, stop-color) restent en dur sur
-  les éléments : le CSS externe ne les applique pas de façon fiable
-  aux <use> ni aux <stop> selon les moteurs de rendu.
+  Les traits prennent currentColor et la couleur est posée en CSS sur
+  la couche : l'instance d'un <use> hérite de l'élément <use> lui-même,
+  donc d'une variable de thème. Les 3 gris étaient écrits en dur, choisis
+  pour l'ancienne palette olive ; ils suivent désormais le thème comme
+  le reste du site.
+
+  Le dégradé du noyau, lui, garde ses stop-color en dur : stop-color
+  résout currentColor contre le <stop>, qui hérite de <defs> et non de
+  la forme qui emploie le dégradé. C'était le vrai cas où le CSS ne
+  suit pas.
+
+  Le décalage de départ de chaque rayon était écrit en attribut style.
+  Il est passé en CSS, par nth-child sur le groupe qui porte la
+  rotation : le site s'interdit les attributs style, et la politique de
+  sécurité du contenu les refuse désormais pour de bon.
 */}}
 <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="sun-avatar" aria-hidden="true">
   <defs>
-    <radialGradient id="sunCore" cx="50%" cy="50%" r="50%">
-      <stop offset="0%"   stop-color="#d4cdc3" />
-      <stop offset="100%" stop-color="#9a998c" />
+    <!-- Noyau : 3 degrés de la rampe braise, du plus clair au centre au
+         plus sourd au bord. Les valeurs sont écrites ici parce que
+         stop-color résout currentColor contre le <stop>, qui hérite de
+         <defs> et non de la forme qui emploie le dégradé. Elles sont les
+         braise-800, braise-700 et braise-500 de tokens.css. -->
+    <radialGradient id="sunCore" cx="42%" cy="38%" r="68%">
+      <stop offset="0%"   stop-color="#fccea0" />
+      <stop offset="52%"  stop-color="#ebac6b" />
+      <stop offset="100%" stop-color="#9a6832" />
     </radialGradient>
 
     {{/* Trois longueurs, du centre vers l'extérieur. Le noyau (r=36,
          qui respire jusqu'à 40) recouvre leur base. */}}
     <line id="ray-outer"  x1="100" y1="100" x2="100" y2="12"
-          stroke="#d4cdc3" stroke-width="2"   stroke-linecap="round" />
+          stroke="currentColor" stroke-width="2"   stroke-linecap="round" />
     <line id="ray-middle" x1="100" y1="100" x2="100" y2="26"
-          stroke="#a2a392" stroke-width="1.5" stroke-linecap="round" />
+          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
     <line id="ray-inner"  x1="100" y1="100" x2="100" y2="42"
-          stroke="#9a998c" stroke-width="1.2" stroke-linecap="round" />
+          stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
   </defs>
 
   {{/* Couche externe : 8 rayons longs et clairs. */}}
   <g class="rays-outer">
-    {{ range $i, $a := seq 0 45 315 }}<g transform="rotate({{ $a }} 100 100)"><use href="#ray-outer" class="ray ray-long" style="animation-delay: {{ printf "%.2f" (mul $i 0.38) }}s" /></g>{{ end }}
+    {{ range $i, $a := seq 0 45 315 }}<g transform="rotate({{ $a }} 100 100)"><use href="#ray-outer" class="ray ray-long" /></g>{{ end }}
   </g>
 
   {{/* Couche médiane : 8 rayons intercalés, gris moyen. */}}
   <g class="rays-middle">
-    {{ range $i, $a := seq 22 45 337 }}<g transform="rotate({{ $a }} 100 100)"><use href="#ray-middle" class="ray ray-med" style="animation-delay: {{ printf "%.2f" (mul $i 0.29) }}s" /></g>{{ end }}
+    {{ range $i, $a := seq 22 45 337 }}<g transform="rotate({{ $a }} 100 100)"><use href="#ray-middle" class="ray ray-med" /></g>{{ end }}
   </g>
 
   {{/* Couche interne : 8 rayons courts et fins, gris foncé. */}}
   <g class="rays-inner">
-    {{ range $i, $a := seq 11 45 326 }}<g transform="rotate({{ $a }} 100 100)"><use href="#ray-inner" class="ray ray-small" style="animation-delay: {{ printf "%.2f" (mul $i 0.22) }}s" /></g>{{ end }}
+    {{ range $i, $a := seq 11 45 326 }}<g transform="rotate({{ $a }} 100 100)"><use href="#ray-inner" class="ray ray-small" /></g>{{ end }}
   </g>
 
   {{/* Anneau qui pulse autour du noyau. */}}
   <circle cx="100" cy="100" r="55" class="pulse-ring"
-          fill="none" stroke="#d4cdc3" stroke-width="1" opacity="0.4" />
+          fill="none" stroke="currentColor" stroke-width="1" opacity="0.4" />
 
   {{/* Le noyau, dessiné en dernier pour recouvrir la base des rayons. */}}
   <circle cx="100" cy="100" r="36" fill="url(#sunCore)" class="sun-core" />

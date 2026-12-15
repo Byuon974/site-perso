@@ -8,8 +8,8 @@
    toute valeur passe par un token.
 
    Table des matières :
-     · Layout de page (sidebar fixe + main)
-     · Sidebar de navigation
+     · Layout de page (bandeau collant + colonne centrée)
+     · Bandeau
      · Skip link
      · Hero (accueil)
      · Sun-avatar
@@ -25,299 +25,146 @@
 
 
 /* ── LAYOUT DE PAGE ──────────────────────────────────────────────────
-   Sidebar fixe à gauche, main à droite. La sidebar repasse en top-bar
-   sur écran étroit via une media query minimale : Every Layout ne peut
-   pas gérer un positionnement fixed.
+   Bandeau collant en haut, contenu en une seule colonne centrée.
 
-   Le baseof injecte 4 enfants dans .layout : sidebar, sidebar-overlay,
-   sidebar-toggle et main-content. Les deux du milieu ne servent qu'en
-   mobile ; on les sort du flux grid pour que la grille reste à 2
-   colonnes propres. */
+   Ce qui remplace quoi : la grille à 2 colonnes « 17rem 1fr » et la
+   barre latérale fixe sont parties. Sur l'accueil, les projets, le blog
+   et les pages isolées, cette colonne ne portait que 5 liens et prenait
+   272 px de large. Les pages qui ont vraiment une colonne de gauche — le
+   livre des notes, les pages longues à sommaire — la déclarent
+   elles-mêmes, avec le contenu qui la justifie.
 
-.layout {
-  display: grid;
-  grid-template-columns: 17rem 1fr;
-  min-block-size: 100svb;
+   Le rembourrage horizontal est porté par les enfants de .main-content
+   et non par .main-content : une section pleine largeur n'a ainsi qu'à
+   le remettre à zéro pour toucher les 2 bords, sans recourir à 100vw,
+   qui déborde dès qu'une barre de défilement est présente. */
+
+html {
+  scroll-padding-block-start: calc(var(--h-bandeau) + var(--e-4));
 }
 
 .main-content {
   min-inline-size: 0;
-  padding: var(--sp-l);
+  padding-block: var(--sp-l) var(--sp-xl);
   display: flex;
   flex-direction: column;
   gap: var(--e-4);
 }
 
-/* Le contenu principal prend la largeur disponible (jusqu'à --w-page)
-   pour les pages liste (projets, blog, notes) et le contenu paginé.
-   Les pages de lecture (blog single, note single, projet single, about)
-   contraignent leur largeur elles-mêmes via leur propre container. */
 .main-content > * {
   inline-size: 100%;
-  max-inline-size: var(--w-page, 68rem);
+  max-inline-size: var(--w-page);
   margin-inline: auto;
+  padding-inline: var(--sp-l);
 }
 
-/* Sidebar-overlay et sidebar-toggle : décoratifs mobile, hors flux. */
-.sidebar-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.4);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--duree) var(--courbe);
-  z-index: 40;
-}
 
-.sidebar-overlay.visible {
-  opacity: 1;
-  pointer-events: auto;
-}
+/* ── BANDEAU ─────────────────────────────────────────────────────────
+   Filet rouge en haut, marque et liens en chasse fixe, fond translucide.
+   C'est la signature de x2c, et le seul endroit du site où le rouge
+   couvre une surface au lieu de marquer un mot.
 
-.sidebar-toggle {
-  position: fixed;
-  top: var(--e-4);
-  right: var(--e-4);
-  z-index: 50;
-  background: var(--surface);
-  border: var(--trait);
-  border-radius: var(--r-md);
-  padding: var(--e-2);
-  cursor: pointer;
-  display: none;
-}
+   color-mix sur le fond plutôt qu'une couleur fixe : le bandeau suit le
+   thème sans règle dupliquée, et laisse deviner le texte qui passe
+   dessous. Là où backdrop-filter manque, le fond reste lisible, il est
+   seulement moins voilé. */
 
-.sidebar-toggle svg {
-  inline-size: 1.5rem;
-  block-size: 1.5rem;
-  color: var(--ink);
-}
-
-/* Header de main : logo en haut à gauche de la zone contenu. */
-.main-header {
-  padding-block-end: var(--e-6);
-  margin-block-end: var(--e-4);
+.bandeau {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+  border-block-start: var(--filet-haut) solid var(--accent);
   border-block-end: var(--trait);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(12px);
 }
 
-.main-header-logo {
+.bandeau-cadre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-2) var(--e-6);
+  min-block-size: var(--h-bandeau);
+  max-inline-size: var(--w-page);
+  margin-inline: auto;
+  padding-inline: var(--sp-l);
+}
+
+.marque {
   display: inline-flex;
   align-items: center;
   gap: var(--e-2);
-  text-decoration: none;
   color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: var(--t-base);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.marque svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  color: var(--accent);
+}
+
+.marque .sep {
+  color: var(--accent);
+}
+
+.marque:hover {
+  color: var(--accent);
+}
+
+.bandeau-liens {
+  margin-inline-start: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-1) var(--e-4);
   font-family: var(--font-mono);
   font-size: var(--t-sm);
-  font-weight: 600;
-  transition: color var(--duree) var(--courbe);
 }
 
-.main-header-logo:hover {
-  color: var(--accent);
-}
-
-.main-header-logo img {
-  inline-size: 1.5rem;
-  block-size: 1.5rem;
-  border-radius: var(--r-sm);
-}
-
-.main-header-logo .sep {
-  color: var(--ink-muted);
-  font-weight: 400;
-}
-
-/* Responsive : la sidebar bascule en drawer à gauche sur mobile. */
-@media (max-width: 48rem) {
-  .layout {
-    grid-template-columns: 1fr;
-  }
-  .sidebar {
-    position: fixed;
-    inset-block-start: 0;
-    inset-inline-start: 0;
-    block-size: 100svb;
-    inline-size: min(85%, 20rem);
-    transform: translateX(-100%);
-    transition: transform var(--duree) var(--courbe);
-    z-index: 45;
-    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.15);
-  }
-  .sidebar.open {
-    transform: translateX(0);
-  }
-  .sidebar-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .main-content {
-    padding: var(--sp-m);
-    padding-block-start: var(--e-16);
-  }
-}
-
-
-/* ── SIDEBAR ─────────────────────────────────────────────────────────
-   Colonne étroite, fixe. Contient : identité, contexte courant, TOC
-   éventuelle, navigation, thème.
-
-   Les liens de navigation sont en mono, comme des chemins de fichiers,
-   pour renforcer la lecture "IDE / terminal". */
-
-.sidebar {
-  position: sticky;
-  top: 0;
-  block-size: 100svb;
-  padding: var(--e-6) var(--e-4);
-  border-inline-end: var(--trait);
-  background: var(--surface);
-  overflow-y: auto;
-}
-
-.sidebar-inner {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-6);
-  block-size: 100%;
-}
-
-/* Étiquettes de section. Le mono et l'interlettrage les distinguent
-   des liens sans recourir aux capitales, qui poseraient la question de
-   l'accentuation des majuscules et alourdiraient la colonne. */
-.sidebar-label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: var(--t-sm);
-  color: var(--ink-muted);
-  letter-spacing: 0.05em;
-  margin-block-end: var(--e-3);
-}
-
-.sidebar-current {
-  padding-block-end: var(--e-4);
-  border-block-end: var(--trait);
-}
-
-.sidebar-current-title {
-  font-family: var(--font-display);
-  font-size: var(--t-lg);
-  color: var(--ink);
-  display: block;
-}
-
-.sidebar-toc {
-  padding-block-end: var(--e-4);
-  border-block-end: var(--trait);
-  font-size: var(--t-base);
-}
-
-.sidebar-toc ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-1);
-}
-
-/* Comme la navigation : cible d'au moins 40px de haut. Le sommaire
-   peut être long, on reste un cran sous les liens principaux. */
-.sidebar-toc a {
-  display: flex;
-  align-items: center;
-  min-block-size: 2.5rem;
-  color: var(--ink-muted);
-  text-decoration: none;
-  padding-inline-start: var(--e-3);
-  padding-block: var(--e-1);
-  border-inline-start: 2px solid transparent;
-  /* Propriétés listées plutôt que « all » : « all » animait aussi
-     outline-width, et l'anneau de focus mettait 400 ms à atteindre
-     ses 2 px, mesuré au clavier. Un indicateur de focus doit être
-     immédiat. Ajouter ici toute propriété qui doit transiter. */
-  transition: color var(--duree) var(--courbe),
-              background-color var(--duree) var(--courbe),
-              border-color var(--duree) var(--courbe),
-              transform var(--duree) var(--courbe),
-              box-shadow var(--duree) var(--courbe);
-}
-
-.sidebar-toc a:hover {
-  color: var(--ink);
-  border-inline-start-color: var(--accent-border);
-}
-
-.sidebar-toc a.active,
-.sidebar-toc li.active > a {
-  color: var(--accent);
-  border-inline-start-color: var(--accent);
-  font-weight: 600;
-}
-
-.sidebar-nav ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-1);
-}
-
-/* Les liens de navigation sont des cibles de pointeur : le padding
-   vertical et la taille de police les portent au-delà des 44px de haut
-   recommandés pour un clic confortable, souris comme doigt.
-
-   Police sans plutôt que mono : la chasse fixe du mono déforme
-   l'espacement des libellés accentués (« À propos ») et fragilise le
-   rendu des capitales accentuées selon les substitutions de police.
-   Le mono reste réservé aux données : dates, chemins, tags. */
-.sidebar-nav a {
-  display: flex;
-  align-items: center;
-  min-block-size: 2.75rem;
-  padding: var(--e-2) var(--e-3);
-  font-size: var(--t-base);
+.bandeau-liens a {
   color: var(--ink);
   text-decoration: none;
-  border-radius: var(--r-sm);
-  transition: background var(--duree) var(--courbe);
+  padding-block: var(--e-2);
 }
 
-.sidebar-nav a:hover {
-  background: var(--accent-bg);
-}
-
-.sidebar-nav a.active,
-.sidebar-nav a[aria-current="page"] {
+.bandeau-liens a:hover {
   color: var(--accent);
-  background: var(--accent-bg);
-  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.sidebar-footer {
-  margin-block-start: auto;
-  padding-block-start: var(--e-4);
-  border-block-start: var(--trait);
+/* Le lien de la rubrique courante porte déjà aria-current : la couleur
+   le double pour qui voit, elle ne le remplace pas. */
+.bandeau-liens a[aria-current="page"] {
+  color: var(--accent);
+}
+
+.bandeau-sep {
+  border-inline-start: var(--trait);
+  align-self: stretch;
+  margin-block: var(--e-2);
 }
 
 .theme-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-inline-size: 2.75rem;
   min-block-size: 2.75rem;
+  display: inline-flex;
+  align-items: center;
   background: transparent;
-  border: var(--trait);
-  border-radius: var(--r-md);
-  padding: var(--e-2) var(--e-3);
-  font-size: var(--t-md);
+  border: 0;
+  padding-inline: 0;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
   cursor: pointer;
-  transition: background var(--duree) var(--courbe);
 }
 
 .theme-toggle:hover {
-  background: var(--accent-bg);
+  color: var(--accent);
 }
 
 
@@ -349,64 +196,99 @@
    largeur fixe, aligné verticalement au centre du bloc texte. Sur
    mobile, tout passe en pile avec le soleil au-dessus, réduit. */
 
-.home-hero {
-  display: flex;
-  align-items: center;
+/* Ouverture en 2 colonnes : le titre à gauche, le soleil à droite, à sa
+   hauteur. La colonne du soleil est dimensionnée en clamp et non en
+   pourcentage : elle ne doit jamais descendre sous 9 rem, taille en
+   dessous de laquelle les 24 rayons se confondent. */
+.une {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--sp-l);
-  padding-block: var(--sp-l);
+  align-items: start;
+  padding-block: var(--sp-l) var(--e-6);
 }
 
-.home-hero-text {
-  flex: 1 1 auto;
-  min-inline-size: 0;
+/* Le soleil remonte d'un cran au-dessus de la ligne du titre : posé à
+   la même hauteur, il paraissait suivre le texte au lieu de l'ouvrir. */
+.une-soleil {
+  margin-block-start: calc(-1 * var(--e-6));
+  inline-size: clamp(9rem, 19vw, 19rem);
+  aspect-ratio: 1;
+  /* Deux lueurs superposées : un cerne chaud serré, qui fait paraître le
+     noyau émetteur, et une nappe sarcelle plus large, qui raccorde la
+     couronne au fond. Peintes une fois, sur un conteneur immobile. */
+  background:
+    radial-gradient(circle at 50% 50%,
+      rgba(235, 172, 107, 0.22) 0%,
+      rgba(235, 172, 107, 0.06) 26%,
+      transparent 42%),
+    radial-gradient(circle at 50% 50%,
+      rgba(33, 146, 145, 0.26) 0%,
+      rgba(33, 146, 145, 0.08) 55%,
+      transparent 72%);
 }
 
-.home-hero h1 {
+@media (max-width: 52rem) {
+  .une {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: var(--e-6);
+  }
+}
+
+/* Le titre d'ouverture. x2c le pousse à 138 px sur une colonne de
+   1180 px ; ici le plafond tient compte d'une colonne plus étroite. */
+.titre-manifeste {
+  margin: 0;
   font-family: var(--font-display);
-  font-size: var(--t-2xl);
+  font-weight: 400;
+  font-size: var(--t-manifeste);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
   color: var(--ink);
-  margin-block-end: var(--e-4);
 }
 
-.home-hero h1 em {
+.titre-manifeste em {
   font-style: italic;
   color: var(--accent);
 }
 
-.tagline {
+.chapo-manifeste {
+  margin: var(--e-6) 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--t-lg);
+  line-height: 1.25;
+  color: var(--accent);
+  max-inline-size: 34ch;
+}
+
+/* Colonne de présentation et encadré en face, comme le manifeste de x2c.
+   Sous 52 rem l'encadré passe dessous : à 2 colonnes sur un téléphone,
+   ni le texte ni l'encadré ne tiennent. */
+.manifeste {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: var(--sp-l) var(--sp-xl);
+  padding-block-end: var(--sp-xl);
+}
+
+.manifeste-texte p {
+  margin: 0 0 var(--e-4);
   font-size: var(--t-md);
-  color: var(--ink-muted);
   line-height: var(--lh-prose);
-  margin-block-end: var(--e-3);
+  max-inline-size: 62ch;
+  color: var(--ink-muted);
 }
 
-.tagline:last-child {
-  margin-block-end: 0;
-}
-
-.tagline strong {
+.manifeste-texte strong {
   color: var(--accent);
   font-weight: 600;
 }
 
-.home-hero-visual {
-  flex: 0 0 auto;
-  inline-size: 14rem;
-  block-size: 14rem;
-  align-self: center;
-}
-
-@media (max-width: 48rem) {
-  .home-hero {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    gap: var(--e-4);
-  }
-  .home-hero-visual {
-    inline-size: 8rem;
-    block-size: 8rem;
-    align-self: flex-end;
-  }
+@media (max-width: 52rem) {
+  .manifeste { grid-template-columns: 1fr; }
 }
 
 
@@ -432,7 +314,6 @@
   display: block;
   inline-size: 100%;
   block-size: 100%;
-  filter: drop-shadow(0 4px 20px rgba(154, 153, 140, 0.3));
   transition: transform 0.5s ease;
 }
 
@@ -440,22 +321,22 @@
   transform: scale(1.05);
 }
 
-html[data-theme="dark"] .sun-avatar {
-  filter: drop-shadow(0 4px 30px rgba(212, 205, 195, 0.25));
-}
 
 /* Trois couches, trois rythmes de rotation. */
 .rays-outer {
+  color: var(--rayon-1);
   transform-origin: 100px 100px;
   animation: rotate-and-breathe 25s linear infinite;
 }
 
 .rays-middle {
+  color: var(--rayon-2);
   transform-origin: 100px 100px;
   animation: rotate-and-breathe-reverse 40s linear infinite;
 }
 
 .rays-inner {
+  color: var(--rayon-3);
   transform-origin: 100px 100px;
   animation: rotate-and-breathe-fast 18s linear infinite;
 }
@@ -470,12 +351,66 @@ html[data-theme="dark"] .sun-avatar {
   transform-origin: 100px 100px;
 }
 
+
+/* Décalage de départ de chaque rayon. Il vivait en attribut style sur
+   les 24 <use> ; la CSP les refuse, et le site se les interdit déjà.
+   L'index vient de la position du groupe qui porte la rotation. */
+.rays-outer g:nth-child(1) .ray { animation-delay: 0.00s; }
+.rays-outer g:nth-child(2) .ray { animation-delay: 0.38s; }
+.rays-outer g:nth-child(3) .ray { animation-delay: 0.76s; }
+.rays-outer g:nth-child(4) .ray { animation-delay: 1.14s; }
+.rays-outer g:nth-child(5) .ray { animation-delay: 1.52s; }
+.rays-outer g:nth-child(6) .ray { animation-delay: 1.90s; }
+.rays-outer g:nth-child(7) .ray { animation-delay: 2.28s; }
+.rays-outer g:nth-child(8) .ray { animation-delay: 2.66s; }
+.rays-middle g:nth-child(1) .ray { animation-delay: 0.00s; }
+.rays-middle g:nth-child(2) .ray { animation-delay: 0.29s; }
+.rays-middle g:nth-child(3) .ray { animation-delay: 0.58s; }
+.rays-middle g:nth-child(4) .ray { animation-delay: 0.87s; }
+.rays-middle g:nth-child(5) .ray { animation-delay: 1.16s; }
+.rays-middle g:nth-child(6) .ray { animation-delay: 1.45s; }
+.rays-middle g:nth-child(7) .ray { animation-delay: 1.74s; }
+.rays-middle g:nth-child(8) .ray { animation-delay: 2.03s; }
+.rays-inner g:nth-child(1) .ray { animation-delay: 0.00s; }
+.rays-inner g:nth-child(2) .ray { animation-delay: 0.22s; }
+.rays-inner g:nth-child(3) .ray { animation-delay: 0.44s; }
+.rays-inner g:nth-child(4) .ray { animation-delay: 0.66s; }
+.rays-inner g:nth-child(5) .ray { animation-delay: 0.88s; }
+.rays-inner g:nth-child(6) .ray { animation-delay: 1.10s; }
+.rays-inner g:nth-child(7) .ray { animation-delay: 1.32s; }
+.rays-inner g:nth-child(8) .ray { animation-delay: 1.54s; }
+
 .ray-long  { animation: ray-extend       3s   ease-in-out infinite; }
 .ray-med   { animation: ray-extend-alt   4s   ease-in-out infinite; }
 .ray-small { animation: ray-extend-small 2.5s ease-in-out infinite; }
 
+/* L'anneau et le noyau respiraient en animant leur rayon. Dans un SVG,
+   r, cx, cy, width et d sont des propriétés de géométrie : chaque image
+   relance la mise en page de la figure, alors que transform et opacity
+   sont les 2 seules propriétés que le compositeur sait traiter seul,
+   sur SVG comme sur HTML. L'échelle rend le même mouvement pour un
+   coût qui ne dépend plus de la surface redessinée.
+
+   transform-box: fill-box est obligatoire ici : sans lui, l'origine
+   d'une transformation SVG est le coin haut-gauche du viewBox, et le
+   cercle grossirait en biais au lieu de respirer sur place.
+
+   Elle n'est posée que sur ces 2 cercles, enfants directs du <svg>.
+   Les rayons gardent une origine exprimée dans le viewBox : ils sont
+   imbriqués dans un groupe lui-même transformé, et fill-box sur un
+   enfant d'un élément déjà transformé déclenche un défaut connu de
+   Firefox (bogue 1612347). */
 .pulse-ring {
-  transform-origin: 100px 100px;
+  color: var(--rayon-1);
+}
+
+.pulse-ring,
+.sun-core {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pulse-ring {
   animation: ring-pulse 6s ease-in-out infinite;
 }
 
@@ -526,14 +461,16 @@ html[data-theme="dark"] .sun-avatar {
   50%      { transform: scaleY(1.25); opacity: 0.7; }
 }
 
+/* 55 → 68 unités de rayon, soit un facteur 1,236. */
 @keyframes ring-pulse {
-  0%, 100% { r: 55; opacity: 0.4;  }
-  50%      { r: 68; opacity: 0.15; }
+  0%, 100% { transform: scale(1);     opacity: 0.4;  }
+  50%      { transform: scale(1.236); opacity: 0.15; }
 }
 
+/* 36 → 40 unités de rayon, soit un facteur 1,111. */
 @keyframes core-breathe {
-  0%, 100% { r: 36; }
-  50%      { r: 40; }
+  0%, 100% { transform: scale(1);     }
+  50%      { transform: scale(1.111); }
 }
 
 
@@ -541,19 +478,11 @@ html[data-theme="dark"] .sun-avatar {
    Compétences et timeline. Chaque section porte un H2 en accent,
    contenu en dessous. Espacement inter-section généreux. */
 
-.home-skills,
-.home-timeline {
-  padding-block: var(--sp-l);
-  border-block-start: var(--trait);
-}
+/* .home-skills et .home-timeline ont disparu du gabarit : les 2
+   sections sont devenues des .bloc, dont .entete porte le titre et le
+   chapeau. Les grilles qu'elles contenaient, elles, sont conservées. */
 
-.home-skills h2,
-.home-timeline h2 {
-  font-family: var(--font-display);
-  font-size: var(--t-lg);
-  color: var(--accent);
-  margin-block-end: var(--e-6);
-}
+
 
 
 /* ── SKILLS ──────────────────────────────────────────────────────────
@@ -1117,11 +1046,6 @@ html[data-theme="dark"] .sun-avatar {
   font-size: var(--t-xs);
   color: var(--ink-muted);
   margin-block-end: var(--e-4);
-}
-
-.meta-sep {
-  color: var(--ink-muted);
-  opacity: 0.5;
 }
 
 .reading-time {
@@ -1897,6 +1821,695 @@ html[data-theme="dark"] .sun-avatar {
   background: transparent;
   cursor: pointer;
 }
+
+
+/* ── SECTIONS ALTERNÉES ──────────────────────────────────────────────
+   Le motif central de la page d'accueil de x2c : des sections claires et
+   sombres qui se succèdent, chacune ouverte par un très grand titre à
+   gauche et un chapeau en italique à droite.
+
+   .bloc annule le rembourrage horizontal posé par .main-content > * et
+   le remet sur son cadre intérieur : la couleur touche les 2 bords de la
+   fenêtre, le texte reste dans la colonne de lecture. Pas de 100vw, qui
+   déborde dès qu'une barre de défilement occupe de la place.
+
+   .sombre ne porte aucune couleur ici : elle réécrit les variables de
+   palette dans tokens.css, et tout ce qu'elle contient suit. */
+
+.bloc {
+  max-inline-size: none;
+  padding-inline: 0;
+  padding-block: var(--sp-xl);
+}
+
+.bloc-cadre {
+  max-inline-size: var(--w-page);
+  margin-inline: auto;
+  padding-inline: var(--sp-l);
+}
+
+/* Titre et chapeau sur une ligne, alignés sur leur base. Le chapeau
+   passe à gauche et sous le titre dès que la place manque : à droite
+   d'un titre de 2 lignes il devient illisible. */
+.entete {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: var(--e-6) var(--e-8);
+  align-items: end;
+  margin-block-end: var(--sp-l);
+}
+
+.entete h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--t-geant-section);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.entete p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--t-md);
+  line-height: 1.35;
+  text-align: end;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 52rem) {
+  .entete { grid-template-columns: 1fr; align-items: start; }
+  .entete p { text-align: start; }
+}
+
+
+/* ── ENCADRÉ À FILET ROUGE ───────────────────────────────────────────
+   L'aparté de x2c : un cadre fin, coiffé d'un filet rouge épais, qui
+   porte un titre et des rubriques séparées par des filets. Il sert à
+   poser à côté du texte ce qui le résume ou l'illustre. */
+
+.encadre {
+  align-self: start;
+  background: var(--surface);
+  border: var(--trait);
+  border-block-start: var(--filet-haut) solid var(--accent);
+}
+
+.encadre > h2,
+.encadre > h3 {
+  margin: 0;
+  padding: var(--e-3) var(--e-4);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--t-md);
+  border-block-end: var(--trait);
+}
+
+.encadre-item {
+  padding: var(--e-4);
+  border-block-end: var(--trait);
+  font-size: var(--t-sm);
+}
+
+.encadre-item:last-child {
+  border-block-end: 0;
+}
+
+.encadre-item h3 {
+  margin: 0 0 var(--e-2);
+  font-family: var(--font-sans);
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.encadre-item h3 em {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink-muted);
+  margin-inline-start: var(--e-1);
+}
+
+.encadre-item h3 b {
+  color: var(--accent);
+}
+
+.encadre-item p {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.encadre-item ul {
+  margin: 0;
+  padding-inline-start: 1.1em;
+}
+
+
+/* ── PASTILLE DE CODE ────────────────────────────────────────────────
+   x2c traite un nom de code en ligne comme une étiquette posée dans la
+   phrase : fond rosé, bord rouge pâle. Cette règle est dans la couche
+   components, qui passe après base : elle remplace la pastille grise
+   sans la supprimer là-bas, où elle reste la valeur de repli. */
+
+:not(pre) > code {
+  background: var(--pastille);
+  border: 1px solid var(--pastille-bord);
+  color: var(--ink);
+  border-radius: 2px;
+}
+
+
+/* ── GRILLE DE CHIFFRES ──────────────────────────────────────────────
+   Le bas de la page d'accueil de x2c : des cases à filets fins, un
+   libellé en chasse fixe rouge, un nombre en serif. Les filets se
+   recouvrent par marge négative pour qu'il n'y ait jamais de double
+   trait entre 2 cases. */
+
+.cases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  border: var(--trait);
+  background: var(--surface);
+  margin: 0;
+}
+
+.cases > div {
+  padding: var(--e-4) var(--e-6);
+  border: var(--trait);
+  margin: -1px 0 0 -1px;
+}
+
+.cases dt {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--accent);
+}
+
+.cases dd {
+  margin: var(--e-1) 0 0;
+  font-family: var(--font-display);
+  font-size: var(--t-xl);
+  line-height: 1.1;
+}
+
+.cases dd small {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: var(--t-sm);
+  color: var(--ink-muted);
+}
+
+
+/* ── LIVRE : TABLE DES CHAPITRES ─────────────────────────────────────
+   Le gabarit du livre de x2c, pour les notes. Table des chapitres à
+   gauche, groupée par parties en petites capitales, texte au centre en
+   colonne étroite.
+
+   Ce que ça corrige : la table était auparavant le sommaire de la page
+   courante, affiché dans une colonne présente sur tout le site. Ici la
+   colonne ne vit que là où un corpus existe, et elle montre le corpus
+   entier, pas la page qu'on a déjà sous les yeux.
+
+   Sur écran étroit elle se replie dans un <details> natif : aucun
+   script, aucun piège à focus, le navigateur fait le travail. */
+
+/* Les 2 colonnes sont bornées ici, et pas seulement par minmax(0, 1fr)
+   sur la piste. Une piste bornée ne borne pas son contenu : les articles
+   portent max-inline-size: 65ch avec margin-inline: auto, ce qui les
+   fait dimensionner au contenu plutôt que s'étirer sur la piste, et un
+   bloc <pre> long emportait alors la page entière. Mesuré sur
+   /projets/tap/ et 2 notes : 378 px de débordement à 320 px de large,
+   48 px à 1024. inline-size: 100% rétablit ce que faisait l'ancienne
+   règle .main-content > *, min-inline-size: 0 laisse le <pre> défiler
+   dans sa propre boîte au lieu de pousser la grille. */
+.livre > * {
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+
+.livre {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  gap: var(--e-8);
+  max-inline-size: var(--w-page);
+  margin-inline: auto;
+  padding-inline: var(--sp-l);
+}
+
+.table-chapitres > details {
+  position: sticky;
+  inset-block-start: calc(var(--h-bandeau) + var(--e-2));
+  max-block-size: calc(100svb - var(--h-bandeau) - var(--e-4));
+  overflow-y: auto;
+}
+
+.table-chapitres summary {
+  list-style: none;
+  padding-block-end: var(--e-2);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.table-chapitres summary::-webkit-details-marker { display: none; }
+
+.table-chapitres h2 {
+  margin: var(--e-6) 0 var(--e-1);
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+}
+
+.table-chapitres ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Enfant direct d'un <ol> : la règle ne doit pas attraper les liens du
+   sommaire de page, qui vit dans un <ul> imbriqué dans le <li> du
+   chapitre ouvert. Sans cette restriction, ses liens héritaient de la
+   grille à 2 colonnes et leur texte se cassait mot à mot dans une
+   colonne de 2,2 em. */
+.table-chapitres ol > li > a {
+  display: grid;
+  grid-template-columns: 2.2em 1fr;
+  padding: 2px 0;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: var(--t-sm);
+  line-height: 1.5;
+}
+
+.table-chapitres ol > li > a span {
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+}
+
+.table-chapitres ol > li > a:hover {
+  color: var(--accent);
+}
+
+/* Le chapitre courant porte aria-current : le style s'accroche à
+   l'attribut, et non à une classe, pour qu'il ne puisse pas être coloré
+   sans être annoncé. */
+.table-chapitres ol > li > a[aria-current] {
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: inset 3px 0 var(--accent);
+  padding-inline-start: var(--e-3);
+}
+
+.table-chapitres ol ol a {
+  padding-inline-start: 2.2em;
+  font-size: var(--t-xs);
+}
+
+/* Sommaire d'une page longue, dans sa propre colonne : même colonne que
+   la table des chapitres, autre contenu. */
+.colonne-sommaire > details {
+  position: sticky;
+  inset-block-start: calc(var(--h-bandeau) + var(--e-2));
+  max-block-size: calc(100svb - var(--h-bandeau) - var(--e-4));
+  overflow-y: auto;
+}
+
+.colonne-sommaire summary {
+  list-style: none;
+  padding-block-end: var(--e-2);
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.colonne-sommaire summary::-webkit-details-marker { display: none; }
+
+.colonne-sommaire .sidebar-toc a {
+  padding-inline-start: 0;
+  font-size: var(--t-sm);
+}
+
+@media (max-width: 60rem) {
+  .colonne-sommaire > details {
+    position: static;
+    max-block-size: none;
+    border: var(--trait);
+    border-block-start: var(--filet-haut) solid var(--accent);
+    padding: var(--e-3) var(--e-4);
+  }
+}
+
+/* Sommaire de la page courante, replié sous le chapitre ouvert. La
+   classe est celle que scrollspy.js interroge : elle ne change pas de
+   nom, seul son emplacement change. */
+.sidebar-toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar-toc a {
+  display: block;
+  padding: 2px 0 2px 2.2em;
+  color: var(--ink-muted);
+  text-decoration: none;
+  font-size: var(--t-xs);
+  line-height: 1.5;
+}
+
+.sidebar-toc a:hover,
+.sidebar-toc a.active,
+.sidebar-toc li.active > a {
+  color: var(--accent);
+}
+
+@media (max-width: 60rem) {
+  .livre { grid-template-columns: minmax(0, 1fr); gap: var(--e-6); }
+  .table-chapitres > details {
+    position: static;
+    max-block-size: none;
+    border: var(--trait);
+    border-block-start: var(--filet-haut) solid var(--accent);
+    padding: var(--e-3) var(--e-4);
+  }
+}
+
+
+/* ── LIVRE : CORPS ET SOMMAIRE DÉVELOPPÉ ────────────────────────────
+   La colonne de lecture du livre, et le sommaire développé de sa page
+   d'entrée : une entrée par chapitre, numérotée, avec sa description et
+   sa date de mise à jour. */
+
+.livre-corps {
+  min-inline-size: 0;
+}
+
+.livre-chapo {
+  margin: var(--e-3) 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--t-md);
+  line-height: 1.35;
+  color: var(--accent);
+  max-inline-size: 52ch;
+}
+
+.livre-partie {
+  margin-block-start: var(--sp-l);
+  padding-block-start: var(--e-6);
+  border-block-start: var(--trait);
+}
+
+.livre-partie h2 {
+  margin: 0 0 var(--e-4);
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+}
+
+.livre-chapitres {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--e-6);
+}
+
+.livre-chapitres > li {
+  max-inline-size: 68ch;
+}
+
+.livre-chapitres a {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--t-lg);
+  line-height: 1.15;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.livre-chapitres a span {
+  color: var(--accent);
+  margin-inline-end: var(--e-2);
+}
+
+.livre-chapitres a:hover {
+  color: var(--accent);
+}
+
+.livre-chapitres p {
+  margin: var(--e-2) 0 var(--e-1);
+  color: var(--ink-muted);
+  font-size: var(--t-sm);
+  line-height: var(--lh-prose);
+}
+
+.livre-chapitres time {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--ink-muted);
+}
+
+
+/* ── CHAPITRE PRÉCÉDENT ET SUIVANT ───────────────────────────────────
+   Les 2 voisins portent leur titre et non une flèche seule : « suivant »
+   ne dit pas vers quoi l'on va. Le rang est rappelé, c'est lui qui situe
+   le chapitre dans le livre. */
+
+.suite {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-6);
+  justify-content: space-between;
+  margin-block-start: var(--sp-l);
+  padding-block-start: var(--e-4);
+  border-block-start: var(--trait);
+}
+
+.suite a {
+  display: block;
+  max-inline-size: 22rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.suite .apres {
+  margin-inline-start: auto;
+  text-align: end;
+}
+
+.suite small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--ink-muted);
+}
+
+.suite b {
+  font-weight: 600;
+  font-size: var(--t-sm);
+}
+
+.suite a:hover b {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+
+/* ── ATTRIBUTS D'UN PROJET ───────────────────────────────────────────
+   Statut, période et rôle en tableau à 2 colonnes plutôt qu'en ligne à
+   points médians : l'œil balaie les valeurs sans relire les libellés, et
+   un lecteur d'écran annonce chaque valeur avec le sien, parce que les
+   libellés sont des <th scope="row">. C'est la forme que l'aide-mémoire
+   de x2c emploie déjà pour ses propres tables. */
+
+.attributs {
+  inline-size: 100%;
+  border-collapse: collapse;
+  margin-block: var(--e-4);
+  font-size: var(--t-sm);
+}
+
+.attributs th,
+.attributs td {
+  padding: var(--e-2) var(--e-3);
+  border-block-end: var(--trait);
+  text-align: start;
+  vertical-align: top;
+}
+
+.attributs th {
+  inline-size: 10rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+  background: var(--surface-muted);
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+}
+
+
+/* ── TÊTE DE L'AIDE-MÉMOIRE ─────────────────────────────────────────
+   Surtitre en chasse fixe rouge, grand titre en serif, puis la ligne
+   d'outils : la phrase de présentation et le champ de filtre. */
+
+.tete-feuille {
+  padding-block: var(--sp-l) var(--e-6);
+}
+
+.tete-feuille .sur {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--accent);
+}
+
+.tete-feuille h1 {
+  margin: var(--e-1) 0 var(--e-3);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--t-geant-section);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.outils-feuille {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-3) var(--e-6);
+}
+
+.outils-feuille p {
+  margin: 0;
+  max-inline-size: 58ch;
+  color: var(--ink-muted);
+}
+
+.filtre-feuille {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--ink-muted);
+}
+
+.filtre-feuille input {
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+  padding: var(--e-2) var(--e-3);
+  border: var(--trait);
+  background: var(--surface);
+  color: var(--ink);
+  inline-size: 13rem;
+}
+
+.aucune-ligne {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--ink-muted);
+}
+
+.apres-feuille {
+  margin-block-start: var(--sp-l);
+}
+
+
+/* ── FEUILLE D'AIDE-MÉMOIRE ──────────────────────────────────────────
+   Tout un sujet sur une feuille, d'après la page cheatsheet de x2c :
+   une feuille posée sur le papier crème, des colonnes CSS, chaque
+   rubrique un tableau qui ne se coupe jamais d'une colonne à l'autre.
+
+   Les en-têtes de colonne existent et sont sortis de l'écran plutôt que
+   supprimés : la feuille se lit à l'œil sans eux, un lecteur d'écran en
+   a besoin pour annoncer « Écrit » et « Sens ». */
+
+/* La feuille se distingue du fond par un ton, un filet et une ombre, et
+   non par un blanc écrit en dur : sur un site à l'encre, un fond blanc
+   garderait le texte pâle de la palette et le rendrait illisible.
+   Mesuré : 82 éléments sous le seuil de contraste avant correction. */
+.feuille {
+  background: var(--surface-muted);
+  border: var(--trait);
+  padding: var(--e-4) var(--e-6) var(--e-6);
+  box-shadow: var(--ombre);
+}
+
+.feuille-tete {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2) var(--e-4);
+  justify-content: space-between;
+  border-block-end: 2px solid var(--ink);
+  padding-block-end: var(--e-2);
+  margin-block-end: var(--e-3);
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--ink-muted);
+}
+
+.feuille-tete b {
+  color: var(--ink);
+  font-size: var(--t-sm);
+}
+
+.colonnes {
+  columns: 3 20rem;
+  column-gap: var(--e-6);
+  column-rule: var(--trait);
+}
+
+.colonnes table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  break-inside: avoid;
+  margin: 0 0 var(--e-4);
+  font-size: var(--t-xs);
+  line-height: 1.4;
+}
+
+.colonnes caption {
+  text-align: start;
+  font-weight: 700;
+  font-size: var(--t-sm);
+  color: var(--accent);
+  padding-block: var(--e-1);
+  border-block-end: 1px solid var(--accent);
+}
+
+.colonnes thead {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.colonnes td {
+  padding-block: 3px;
+  border-block-end: var(--trait);
+  vertical-align: top;
+}
+
+.colonnes td:first-child {
+  font-family: var(--font-mono);
+  padding-inline-end: var(--e-3);
+  inline-size: 48%;
+}
+
+/* La colonne de sens monte d'un degré par rapport au texte secondaire
+   du reste du site : la feuille est dense, à 11 px, et la bande sarcelle
+   une ligne sur 2 relève le fond. Mesuré : encre-700 y tombe à 4,39:1,
+   sous le seuil ; encre-800 remonte à 7,03:1. C'est l'intérêt d'une
+   rampe, on prend le degré au-dessus au lieu d'inventer une couleur. */
+.colonnes td:last-child {
+  color: var(--encre-800);
+}
+
+.colonnes tr:nth-child(even) td {
+  background: var(--accent-bg);
+}
+
+.colonnes td code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 1em;
+}
+
 
 }
 
