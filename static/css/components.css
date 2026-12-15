@@ -1291,6 +1291,20 @@ html {
   font-family: var(--font-mono);
   font-size: var(--t-xs);
   color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+}
+
+/* La marque est du pixel art : un lissage la rendrait floue, et un facteur
+   fractionnaire lui ferait perdre ses angles droits. On la sert donc à sa
+   taille de dessin, et pixelated garde les bords francs quand un écran
+   dense l'agrandit d'un facteur entier. */
+.marque-pied {
+  inline-size: 24px;
+  block-size: 24px;
+  image-rendering: pixelated;
+  border-radius: 2px;
 }
 
 .site-footer-links {

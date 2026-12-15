@@ -4,9 +4,14 @@ Lendormi, le caméléon panthère, refermé en ouroboros. Le dessin d'origine es
 dans `source/`, les fichiers livrables à la racine de ce dossier.
 
 Ce dossier n'est pas publié : il vit à la racine du dépôt et non dans
-`static/`, donc Hugo ne le recopie pas dans le site construit. Les icônes
-effectivement servies sont dans `static/` (`favicon.png`, `favicon-192.png`,
-`apple-touch-icon.png`).
+`static/`, donc Hugo ne le recopie pas dans le site construit.
+
+**Le site ne porte plus la rosace.** Depuis décembre 2026 ses icônes sont
+l'invite d'un terminal, produite par `outils/invite.py` : un chevron et un
+curseur, écrits avec `silkscreen` plutôt que dessinés à la main. Lendormi
+reste la marque personnelle, pour YouTube et le reste. Les fichiers servis
+sont dans `static/` : `favicon.png`, `favicon-192.png`, `apple-touch-icon.png`,
+`logo-pied.png` et `apercu-social.png`.
 
 ## Les fichiers
 
@@ -23,7 +28,7 @@ effectivement servies sont dans `static/` (`favicon.png`, `favicon-192.png`,
 
 **Un agrandissement se fait par un facteur entier.** 800 = 100 × 8 pour le
 mandala, 800 = 50 × 16 pour la rosace. Un facteur fractionnaire fabrique des
-pixels de largeurs inégales, et c'est le défaut le plus visible sur un dessin
+pixels de largeurs inégales : c'est le défaut le plus visible sur un dessin
 en pixels.
 
 **Chaque petite taille est un dessin, pas une réduction.** Le mandala ramené

@@ -88,6 +88,16 @@
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
 <meta property="og:url" content="{{ .Permalink }}" />
 {{ with .Params.description }}<meta property="og:description" content="{{ . }}" />{{ end }}
+{{/* L'aperçu social : sans cette image, un lien collé sur LinkedIn ou dans
+     un salon sort avec une carte vide. Le fichier est servi par le site,
+     jamais par un tiers, et absURL le rend absolu, seule forme que les
+     robots d'aperçu acceptent. */}}
+<meta property="og:image" content="{{ "apercu-social.png" | absURL }}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="L'invite d'un terminal : un chevron et un curseur." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="{{ "apercu-social.png" | absURL }}" />
 
 
 {{/* Article meta pour mode lecture */}}

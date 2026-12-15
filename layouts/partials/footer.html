@@ -1,6 +1,10 @@
 <footer class="site-footer">
   <div class="site-footer-inner">
     <span class="site-footer-copy">
+      {{/* Servi à sa taille de dessin : agrandi d'un facteur entier sur un
+           écran dense, réduit jamais. alt vide, le signe ne dit rien que le
+           texte à côté ne dise déjà. */}}
+      <img src="{{ "logo-pied.png" | relURL }}" width="24" height="24" alt="" class="marque-pied" />
       © {{ now.Year }} {{ .Site.Params.author | default "Thomas" }}
     </span>
     <nav class="site-footer-links" aria-label="Liens de pied de page">
