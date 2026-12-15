@@ -1868,6 +1868,12 @@ html {
   letter-spacing: -0.03em;
 }
 
+.entete:not(:has(p)) {
+  /* Sans chapeau, la grille à 2 colonnes serrerait le titre sur la
+     première et laisserait un vide à droite. */
+  grid-template-columns: 1fr;
+}
+
 .entete p {
   margin: 0;
   font-family: var(--font-display);
@@ -1987,16 +1993,24 @@ html {
 }
 
 .cases dd {
+  /* Un compteur en serif de titrage se lit comme une phrase. En chasse
+     fixe il se lit comme une donnée, ce qu'il est : ces 4 cases sont un
+     relevé de l'état du site, pas une accroche. Les chiffres tabulaires
+     alignent les colonnes d'une case à l'autre. */
   margin: var(--e-1) 0 0;
-  font-family: var(--font-display);
-  font-size: var(--t-xl);
-  line-height: 1.1;
+  font-family: var(--font-mono);
+  font-size: var(--t-lg);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 .cases dd small {
   display: block;
-  font-family: var(--font-sans);
-  font-size: var(--t-sm);
+  margin-block-start: var(--e-1);
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0;
   color: var(--ink-muted);
 }
 
