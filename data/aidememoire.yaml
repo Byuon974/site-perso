@@ -1,97 +1,81 @@
 # Aide-mémoire de l'environnement de travail.
 #
-# La page /uses/ était une suite de listes à puces sur 4 écrans. Elle est
-# devenue une feuille dense, en colonnes, imprimable sur une page : c'est
-# la forme de la page cheatsheet de x2c, et c'est la forme que ce contenu
-# avait déjà sans le dire, puisque chaque ligne y était un couple
-# « outil, ce que j'en fais ».
+# La feuille dit comment je travaille, pas ce que j'ai installé. La
+# différence se mesure : une version antérieure portait 31 lignes dont 19
+# nommaient un outil du moment ; 2 d'entre elles étaient déjà fausses un
+# mois après l'écriture — `yazi` que j'avais quitté pour `lf`,
+# `tsserver` renommé `ts_ls` en septembre 2024. Un inventaire périme, une
+# manière de travailler non.
+#
+# Aucune ligne ne dit ce que je refuse. « Pas d'IDE », « pas de Docker
+# Desktop » annoncent une rigidité que je n'ai pas : ce sont des choix de
+# confort, pas des conditions de travail. Ce qui compte se dit en
+# affirmant — ce que l'outil me donne et ce que j'en fais.
+#
+# Chaque cellule dit pourquoi, jamais comment. « Invite sur 2 lignes »
+# décrit un réglage que personne ne cherche ; « la faute de frappe ne
+# coûte rien » dit ce que l'outil me rend. Un réglage se copie et
+# n'apprend rien, une raison se discute en entretien. La musique est
+# sortie par cette porte : écouter n'est pas travailler.
+#
+# La colonne de gauche porte les noms, celle de droite l'intérêt, en 15
+# mots au plus. La contrainte est le vrai filtre : une ligne qui ne tient
+# pas en 15 mots n'avait pas de raison d'être, seulement une procédure.
 #
 # La donnée vit ici plutôt que dans le gabarit : ajouter une ligne ne
-# demande pas de toucher au HTML, et le gabarit garde la légende, les
-# en-têtes de colonne et les portées, que Markdown ne sait pas produire.
-#
-# Aucun fait de l'ancienne page n'a été retiré.
+# demande pas de toucher au HTML.
 
 rubriques:
   - titre: Machines
     lignes:
-      - ecrit: ThinkPad E14 Gen 6
-        sens: "Portable, Lenovo 21M3002BFR, sous Artix Linux, init OpenRC."
-      - ecrit: Artix Linux
-        sens: "Terrain d'exploration : ce qu'un Linux devient sans systemd, ce que celui-ci prend en charge par défaut, ce qu'il faut remettre à la main."
-      - ecrit: Tour custom
-        sens: "Arch Linux, rolling release, dépôts AUR."
-      - ecrit: "`pacman`"
-        sens: "Gestionnaire de paquets officiel."
-      - ecrit: "`yay`"
-        sens: "Le même, pour l'AUR."
+      - ecrit: "ThinkPad E14 Gen 6, Artix Linux"
+        sens: "Rien ne démarre tout seul : j'apprends ce qu'un service fait avant d'avoir à le réparer."
+      - ecrit: "Tour custom, Arch Linux"
+        sens: "Rolling release : la casse arrive petit à petit, jamais en bloc tous les 2 ans."
 
-  - titre: Environnement graphique
+  - titre: Données
     lignes:
-      - ecrit: "`i3`"
-        sens: "Gestionnaire de fenêtres en tuiles, navigation au clavier exclusivement."
-      - ecrit: "Workspaces I à VIII"
-        sens: "Nommés en chiffres romains. Aucune souris pour manipuler les fenêtres."
-      - ecrit: "`kitty`"
-        sens: "Terminal, police JetBrains Mono, thème sombre proche de Rose Pine."
-      - ecrit: "`tmux`"
-        sens: "Une session par contexte : perso, code, veille. Rechargement par raccourcis maison."
-      - ecrit: "`polybar`"
-        sens: "Barre en modules maison : tension batterie, Wi-Fi, notifications en attente, morceau en cours dans `mpd`."
+      - ecrit: Python
+        sens: "Un traitement qu'on relance rend le même résultat. La manipulation à la main, non."
+      - ecrit: SQLite
+        sens: "Poser une question plutôt que relire : la réponse se vérifie et se refait."
+      - ecrit: "Tableur (`.xlsx`, CSV)"
+        sens: "Le destinataire travaille là. Livrer dans son format, c'est ce qui rend le travail utilisable."
 
-  - titre: Shell et édition
+  - titre: Poste de travail
     lignes:
+      - ecrit: "`i3`, `tmux`"
+        sens: "Une session reprend où je l'ai laissée, après une coupure comme sur une machine distante."
       - ecrit: "`zsh`"
-        sens: "Shell, avec `zsh-autosuggestions` et `zsh-syntax-highlighting`."
-      - ecrit: "Invite sur 2 lignes"
-        sens: "Chemin sur la première, invite sur la seconde : la largeur reste disponible."
+        sens: "La commande se corrige avant d'être lancée : la faute de frappe ne coûte rien."
       - ecrit: "`neovim`"
-        sens: "Éditeur, configuration `lua` maison."
-      - ecrit: "`pyright`, `lua_ls`, `tsserver`"
-        sens: "LSP quand il sert. Sinon `treesitter` et grep."
-      - ecrit: "`yazi`"
-        sens: "Navigation de fichiers, plus rapide que `ranger` et sans ses bogues Unicode."
+        sens: "Je sais ce que chaque touche fait, parce que c'est moi qui l'ai écrite."
+      - ecrit: "`lf`"
+        sens: "Parcourir une arborescence sans quitter le terminal ni rompre le fil du travail."
 
-  - titre: Navigateur
+  - titre: Versions et stockage
     lignes:
-      - ecrit: Zen Browser
-        sens: "Principal, fork de Firefox."
-      - ecrit: LibreWolf
-        sens: "Veille sans traceurs."
-      - ecrit: Chromium
-        sens: "Aucun, sur aucune machine."
+      - ecrit: "`git`"
+        sens: "Rien n'est perdu : je retrouve l'état d'hier et la raison de chaque changement."
+      - ecrit: "`rsync`, Syncthing"
+        sens: "Une copie identique ailleurs, le même état sur chaque machine, sans passer par un nuage."
+      - ecrit: "Stockage direct (DAS)"
+        sens: "Les disques sont attachés à la machine : aucun réseau entre la donnée et moi."
+      - ecrit: "RAID logiciel (`mdadm`)"
+        sens: "Un disque meurt, la grappe tient : je le remplace sans rien perdre."
 
-  - titre: Musique, veille, notifications
+  - titre: Lecture et veille
     lignes:
-      - ecrit: "`mpd`"
-        sens: "Serveur de musique, bibliothèque locale."
-      - ecrit: "`rmpc`"
-        sens: "Client en terminal. Jamais de flux en ligne."
+      - ecrit: "Zen Browser, LibreWolf"
+        sens: "Lire une source sans que la lecture soit profilée ni orientée par la publicité."
       - ecrit: "`newsboat`"
-        sens: "Flux RSS au clavier, signets vers un fichier plat que je grepe."
-      - ecrit: "`dunst`"
-        sens: "Notifications, historique consultable au clavier."
-
-  - titre: Écarté par choix
-    lignes:
-      - ecrit: IDE lourd
-        sens: "Aucun."
-      - ecrit: Docker Desktop
-        sens: "Aucun."
-      - ecrit: Suite bureautique graphique
-        sens: "Aucune par défaut."
-      - ecrit: "`pandoc`"
-        sens: "La sortie `.docx` ou `.pdf`, quand un rendu est demandé."
+        sens: "Je lis ce que j'ai choisi, dans l'ordre que j'ai choisi, sans fil algorithmique."
 
   - titre: Ce site
     lignes:
       - ecrit: Hugo
-        sens: "Construction."
-      - ecrit: GitHub Actions
-        sens: "Publication."
-      - ecrit: GitHub Pages
-        sens: "Hébergement."
-      - ecrit: Instrument Serif, JetBrains Mono
-        sens: "Les 2 seules polices, auto-hébergées."
-      - ecrit: Dépendances JavaScript
-        sens: "Aucune bibliothèque externe, aucune étape de bundling."
+        sens: "Un site statique n'a ni base à maintenir ni surface à attaquer."
+      - ecrit: "Instrument Serif, JetBrains Mono"
+        sens: "Auto-hébergées : la page ne signale aucun visiteur à un tiers."
+      - ecrit: JavaScript
+        sens: "Je peux lire tout ce qui s'exécute : aucune chaîne de construction à croire sur parole."

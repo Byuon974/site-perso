@@ -2,7 +2,7 @@
 baseURL: "https://nexus-tvs.xyz/"
 locale: "fr-FR"
 defaultContentLanguage: "fr"
-title: "Thomas | Développeur en formation"
+title: "Thomas | Développeur et administrateur système"
 publishDir: "docs"
 
 # Désactiver les pages de listes de tags (/tags/, /tags/python/, etc.)

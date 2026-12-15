@@ -1,7 +1,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<title>{{ if .Title }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
+{{/* L'accueil porte le titre du site seul : « Accueil » ne renseigne
+     personne dans un résultat de recherche et mange les premiers
+     caractères, les seuls que Google affiche en entier. */}}
+<title>{{ if and .Title (not .IsHome) }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
 
 {{/* Thème : placé avant les feuilles de style, et non après, pour 2 raisons.
      Il doit s'exécuter avant le premier rendu, sinon la page clignote au
@@ -81,7 +84,7 @@
 <meta name="description" content="{{ $desc | truncate 150 }}" />
 
 {{/* Open Graph */}}
-<meta property="og:title" content="{{ .Title | default .Site.Title }}" />
+<meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title | default .Site.Title }}{{ end }}" />
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
 <meta property="og:url" content="{{ .Permalink }}" />
 {{ with .Params.description }}<meta property="og:description" content="{{ . }}" />{{ end }}
