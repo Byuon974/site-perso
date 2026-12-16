@@ -1,0 +1,23 @@
+{{/* Page de redirection, pour qu'un lien vers l'ancienne adresse d'un projet
+     ne casse pas quand son titre change.
+
+     Le gabarit d'origine de Hugo ne porte aucune politique de sécurité : ces
+     pages sortaient donc du contrôle que toutes les autres passent. Une page
+     qui ne fait que rediriger n'a besoin d'aucune ressource, d'où la
+     politique la plus stricte qui existe.
+
+     noindex : c'est la page d'arrivée qui doit être indexée, pas celle-ci. */}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="refresh" content="0; url={{ .Permalink }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<title>{{ .Permalink }}</title>
+</head>
+<body>
+<p>Cette page a changé d'adresse : <a href="{{ .Permalink }}">{{ .Permalink }}</a></p>
+</body>
+</html>

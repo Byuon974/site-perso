@@ -475,9 +475,9 @@ const answerBlock = a => typeof a === 'string' ? [el('p', { class: 'answer', tex
   : [el('p', { class: 'answer', text: a[0] }), el('ul', { class: 'answer alist' }, ...a[1].map(x => el('li', { text: x }))), a[2] ? el('p', { class: 'answer', text: a[2] }) : null];
 function strip(v, question, answer, kpis, { prov, also = [] } = {}) {
   return el('div', { class: 'strip ' + v.st },
-    el('div', { class: 'q' }, el('p', { class: 'eyebrow', text: v.claim ? 'Claim tested · ' + v.claim : 'Reference' }), el('h2', { class: 'qh', text: question }), verdictLine(v), ...answerBlock(answer),
+    el('div', { class: 'q' }, el('p', { class: 'eyebrow', text: v.claim ? 'Claim tested: ' + v.claim : 'Reference' }), el('h2', { class: 'qh', text: question }), verdictLine(v), ...answerBlock(answer),
       also.filter(k => VER[k]).length ? el('div', { class: 'also' }, el('span', { class: 'note', text: 'Also tested on this page:' }), ...also.filter(k => VER[k]).map(k => el('span', { class: 'chip' }, el('i', { class: 'sw', style: `background:var(--${VER[k].st})` }), `${VER[k].claim} — ${VER[k].word.toLowerCase()}`))) : null,
-      prov ? el('p', { class: 'note prov', text: 'Source · ' + prov }) : null),
+      prov ? el('p', { class: 'note prov', text: 'Source: ' + prov }) : null),
     el('div', { class: 'kpis' }, ...kpis.map(([v, label, kst, rule]) => el('div', { class: 'kpi ' + (kst || '') }, el('b', { text: v }), el('span', { text: label }), rule ? el('small', { text: rule }) : null))));
 }
 const panel = (title, sub, ...kids) => el('div', { class: 'panel' }, el('div', { class: 'panel-h' }, el('h2', { text: title }), sub ? el('p', { text: sub }) : null), ...kids);
@@ -508,7 +508,7 @@ const cov = GAME.mechanics.filter(m => m.in_tutorial).length / GAME.mechanics.le
 const wrong = GAME.checks.filter(c => !c.ok && c.kind === 'statement').length;
 const gaps = GAME.checks.filter(c => !c.ok && c.kind === 'gap').length;
 const vd = new Date(GAME.source.version_date + ' UTC');
-const build = `Client ${GAME.source.client} · ${isNaN(vd) ? GAME.source.version_date : vd.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}`;
+const build = `Client ${GAME.source.client}, ${isNaN(vd) ? GAME.source.version_date : vd.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}`;
 
 // ------------------------------------------------------------ match data (deadlock-api)
 const RAW = {};   // files dropped on the Sources page, kept raw so pages can recompute from them
@@ -728,7 +728,7 @@ function overview() {
   const initials = w => w.replace(/,.*$/, '').split(/\s+/).filter(x => /^[A-Z]/.test(x)).slice(0, 2).map(x => x[0]).join('') || '?';
   const feed = el('div', { class: 'panel' }, el('div', { class: 'ph-row' }, el('div', { class: 'panel-h' }, el('h2', { text: 'Latest voices' }), el('p', { text: 'Critics, players and developers, newest first.' })), el('a', { class: 'btn', href: '#voices', text: 'View all' })),
     el('ul', { class: 'feed' }, ...VO.map(v => el('li', {}, el('span', { class: 'av', style: `background:${v.stance === 'critical' ? 'var(--av-crit)' : v.stance === 'mixed' ? 'var(--av-mixed)' : 'var(--av-pos)'}`, 'aria-hidden': 'true', text: initials(v.who) }),
-      el('div', {}, el('p', {}, el('b', { text: v.who.split(',')[0] }), ` — “${v.quote}”`), el('p', { class: 'when', text: `${v.kind} · ${ago(v.date)}` }))))));
+      el('div', {}, el('p', {}, el('b', { text: v.who.split(',')[0] }), ` — “${v.quote}”`), el('p', { class: 'when', text: `${v.kind}, ${ago(v.date)}` }))))));
   // Claims follow the sidebar: page order, then main claim before secondary ones.
   const BY_PAGE = { principles: ['principles'], critic: ['critic'], reactions: ['reactions'], matchmaking: ['sbmm', 'mixed', 'stomps'], map: ['map'], voices: ['voices'], defenders: ['defenders'], outside: ['outside'], experience: ['learnplay', 'moba'], ranks: ['ranks', 'goofy'], memory: ['memory'], timers: ['timers'], items: ['routine', 'decide'], guns: ['guns'], tutorial: ['tutorial'], death: ['death'] };
   const order = pages.flatMap(p => (BY_PAGE[p.id] || []).map(k => [k, p.id])).filter(([k]) => VER[k]);
@@ -762,7 +762,7 @@ function voicesPage() {
       el('div', { class: 'chips' }, badge(...(v.stance === 'critical' ? ['serious', 'Critical'] : v.stance === 'mixed' ? ['warn', 'Mixed'] : ['info', 'Defends the design'])), v.veteran ? el('span', { class: 'chip', text: 'Long-time player' }) : null),
       el('blockquote', { text: v.quote }), el('p', { class: 'small', text: v.note }),
       el('div', { class: 'chips' }, ...v.themes.map(t => el('span', { class: 'chip' }, el('span', { class: 'sw', style: `background:${COL[t]}` }), TH[t]))),
-      el('p', { class: 'who' }, `${v.who} · ${v.kind} · ${v.date} · `, el('a', { href: v.url, target: '_blank', rel: 'noopener', text: 'source' })))));
+      el('p', { class: 'who' }, `${v.who}, ${v.kind}, ${v.date}, `, el('a', { href: v.url, target: '_blank', rel: 'noopener', text: 'source' })))));
     for (const b of seg.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.themeK === voiceTheme));
   };
   seg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; voiceTheme = b.dataset.themeK; draw(); });
@@ -845,9 +845,9 @@ function defendersPage() {
   ];
   const crit = A.filter(a => a.st === 'crit' || a.st === 'serious').length;
   const games = el('div', { class: 'games' },
-    el('div', { style: '--c:var(--slot-spirit)' }, el('span', { class: 'eyebrow', text: 'Game 1 · the MOBA' }), el('b', { class: 'big', text: nf.format(moba) }), el('span', { class: 'small', text: `numbers on abilities, upgrades and ${ITEMS.length} items` })),
-    el('div', { style: '--c:var(--slot-weapon)' }, el('span', { class: 'eyebrow', text: 'Game 2 · the shooter' }), el('b', { class: 'big', text: `${GAME.weapon_varying.length} × ${H.length}` }), el('span', { class: 'small', text: `gun settings that change per hero: ${nf.format(K.wp)} values` })),
-    el('div', { style: '--c:var(--l2)' }, el('span', { class: 'eyebrow', text: 'Plus · movement tech' }), el('b', { class: 'big', text: `${mvAll - mvIn} / ${mvAll}` }), el('span', { class: 'small', text: `techniques never named in game; ${mvGuides} outside movement guides` })));
+    el('div', { style: '--c:var(--slot-spirit)' }, el('span', { class: 'eyebrow', text: 'Game 1: the MOBA' }), el('b', { class: 'big', text: nf.format(moba) }), el('span', { class: 'small', text: `numbers on abilities, upgrades and ${ITEMS.length} items` })),
+    el('div', { style: '--c:var(--slot-weapon)' }, el('span', { class: 'eyebrow', text: 'Game 2: the shooter' }), el('b', { class: 'big', text: `${GAME.weapon_varying.length} × ${H.length}` }), el('span', { class: 'small', text: `gun settings that change per hero: ${nf.format(K.wp)} values` })),
+    el('div', { style: '--c:var(--l2)' }, el('span', { class: 'eyebrow', text: 'Plus: movement tech' }), el('b', { class: 'big', text: `${mvAll - mvIn} / ${mvAll}` }), el('span', { class: 'small', text: `techniques never named in game; ${mvGuides} outside movement guides` })));
   $('#defenders').replaceChildren(
     strip(VER.defenders, 'Do the game’s defenders say it is easy to learn?',
       [`No. All ${DF.length} defender videos, read in full, concede a long or overwhelming learning curve, and most offer a workaround instead of a fix:`, ['copy a build;', 'watch a guide;', 'play hundreds of hours.'], 'Their arguments are tested one by one, and one of them corrected an error on this dashboard.'],

@@ -34,7 +34,12 @@ Usage:
   {{/* Un lien, et non un bouton : sans JavaScript le bouton ne faisait
        rien du tout, alors qu'un lien ouvre la vidéo directement. Le script
        intercepte le clic pour injecter le lecteur sur place. */}}
-  <a class="video-lite__button" href="{{ $src }}" aria-label="{{ $title }}" data-video-lite-button>
+  {{/* Aucun aria-label : le lien portait pour nom accessible le seul titre,
+       alors que « Lecture » est écrit dessus et bien visible. Un utilisateur
+       qui pilote à la voix dit ce qu'il lit, le nom doit donc le contenir
+       (WCAG 2.5.3). Le nom se calcule maintenant sur le contenu, ce qui le
+       fait coïncider avec le texte affiché par construction. */}}
+  <a class="video-lite__button" href="{{ $src }}" data-video-lite-button>
     {{/* Un seul poster, celui que déclare le front matter. La variante
          WebP a été retirée : elle a coûté 3 défauts successifs, un
          <picture> qui empêchait le <button> de prendre sa hauteur, un
@@ -52,9 +57,10 @@ Usage:
       <span class="video-lite__icon" aria-hidden="true"></span>
     </span>
 
-    <span class="video-lite__title" aria-hidden="true">
+    <span class="video-lite__title">
       <span>{{ $title }}</span>
-      <span class="video-lite__badge">▶︎ Lecture</span>
+      {{/* Le chevron reste décoratif : il se voit, il ne se dit pas. */}}
+      <span class="video-lite__badge"><span aria-hidden="true">▶︎</span> Lecture</span>
     </span>
   </a>
 </div>

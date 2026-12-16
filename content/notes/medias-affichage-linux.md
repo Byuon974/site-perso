@@ -6,7 +6,7 @@ tags: ["linux", "cli", "ffmpeg", "scrcpy", "xrandr", "x11", "runbook", "medias"]
 # chapitres les lit, le classement par année ne voulait rien dire pour
 # des fiches de référence.
 partie: "Système"
-weight: 32
+weight: 33
 updated: 2026-06-18
 validated: 2026-08-18
 owner: "opérateur du système"

@@ -2816,12 +2816,27 @@ html {
    n'existe pas. Une valeur absente rend la déclaration invalide, que le
    navigateur jette en silence, et le cadre se retrouvait collé à son
    contenu. Mesuré : padding 0 px sur les 2 schémas de cette page. */
+/* Un schéma se centre dans la colonne : il illustre le propos, il ne
+   s'aligne pas sur lui. La largeur suit le contenu plutôt que la colonne,
+   sans dépasser celle-ci, et le texte reste calé à gauche à l'intérieur,
+   parce qu'un libellé centré se lit moins vite qu'un libellé aligné. */
 .schema {
   margin-block: var(--e-6);
+  margin-inline: auto;
+  inline-size: fit-content;
+  max-inline-size: 100%;
   padding: var(--e-6);
   border: var(--trait);
   border-radius: var(--r-md);
   background: var(--surface);
+}
+
+/* Les schémas tracés en caractères vivent dans un bloc préformaté : même
+   règle, le bloc se centre et ses lignes restent alignées à l'espace. */
+.prose pre:has(> code:not([class])) {
+  margin-inline: auto;
+  inline-size: fit-content;
+  max-inline-size: 100%;
 }
 
 .schema-titre {
