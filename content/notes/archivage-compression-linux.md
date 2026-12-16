@@ -1,8 +1,8 @@
 ---
 title: "Archivage et compression sous Linux"
-description: "Référence d'exploitation des 5 outils d'archivage et de compression courants sous Linux : création, extraction, inspection, mise à jour, chiffrement, transfert, sauvegarde, dépannage par symptôme, sécurité, urgence et récupération."
+description: "Référence d'exploitation des 5 outils d'archivage et de compression courants sous Linux : création, extraction, inspection, mise à jour, chiffrement, transfert, sauvegarde, dépannage par symptôme, sécurité, urgence et récupération."
 tags: ["linux", "cli", "tar", "zip", "gzip", "7z", "runbook", "archivage"]
-# Partie du livre des notes et rang dans cette partie : la table des
+# Partie du livre des notes et rang dans cette partie : la table des
 # chapitres les lit, le classement par année ne voulait rien dire pour
 # des fiches de référence.
 partie: "Fichiers"
@@ -13,7 +13,7 @@ owner: "opérateur du système"
 target: "Linux (Arch/Artix, Debian, RHEL), GNU tar, InfoZip, 7zip"
 ---
 
-_Référence d'exploitation des 5 outils d'archivage et de compression courants sous Linux : création, extraction, inspection, mise à jour, chiffrement, transfert, sauvegarde, dépannage par symptôme, sécurité, urgence et récupération. Couvre tar (archivage Unix et streaming), zip/unzip (interopérabilité), 7-Zip (compression et chiffrement), rar/unrar (format propriétaire) et gzip (compression de flux et de fichiers individuels). Cible un usage en ligne de commande sur systèmes Linux._
+_Référence d'exploitation des 5 outils d'archivage et de compression courants sous Linux : création, extraction, inspection, mise à jour, chiffrement, transfert, sauvegarde, dépannage par symptôme, sécurité, urgence et récupération. Couvre tar (archivage Unix et streaming), zip/unzip (interopérabilité), 7-Zip (compression et chiffrement), rar/unrar (format propriétaire) et gzip (compression de flux et de fichiers individuels). Cible un usage en ligne de commande sur systèmes Linux._
 
 ## Choisir le bon outil
 
@@ -614,7 +614,7 @@ Archive originale intacte          file archive.xxx, test d'intégrité
 Source de référence disponible     sauvegarde récente, snapshot, paquets distrib
 ```
 
-### Cas 1 : extraction accidentelle au mauvais endroit
+### Cas 1 : extraction accidentelle au mauvais endroit
 
 ```bash
 # Lister ce qui a été écrit, repérer les fichiers écrasés
@@ -627,7 +627,7 @@ dpkg -S /chemin/fichier && apt-get install --reinstall paquet      # Debian
 rpm -qf /chemin/fichier && dnf reinstall paquet                    # RHEL/Fedora
 ```
 
-### Cas 2 : après extraction d'une archive malveillante
+### Cas 2 : après extraction d'une archive malveillante
 
 ```
 1. Éradication : déconnecter du réseau, identifier et supprimer les fichiers
@@ -639,7 +639,7 @@ rpm -qf /chemin/fichier && dnf reinstall paquet                    # RHEL/Fedora
    de passe potentiellement exposés, réanalyser pour confirmer l'éradication.
 ```
 
-### Cas 3 : archive .gz corrompue, original supprimé
+### Cas 3 : archive .gz corrompue, original supprimé
 
 Travailler sur une copie, jamais sur la seule archive restante.
 

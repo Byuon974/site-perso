@@ -1,8 +1,8 @@
 ---
 title: "Affichage et inspection de fichiers"
-description: "Référence d'exploitation des outils d'affichage et d'inspection de fichiers sous Linux : lecture et concaténation de flux (cat, bat), formatage tabulaire (column), identification de type (file), métadonnées (stat), listing enrichi (eza)."
+description: "Référence d'exploitation des outils d'affichage et d'inspection de fichiers sous Linux : lecture et concaténation de flux (cat, bat), formatage tabulaire (column), identification de type (file), métadonnées (stat), listing enrichi (eza)."
 tags: ["linux", "cli", "cat", "bat", "column", "file", "stat", "eza", "runbook", "fichiers"]
-# Partie du livre des notes et rang dans cette partie : la table des
+# Partie du livre des notes et rang dans cette partie : la table des
 # chapitres les lit, le classement par année ne voulait rien dire pour
 # des fiches de référence.
 partie: "Fichiers"
@@ -13,7 +13,7 @@ owner: "opérateur du système"
 target: "Linux, GNU coreutils 9.x, bat 0.24 et suivantes,"
 ---
 
-_Référence d'exploitation des outils d'affichage et d'inspection de fichiers sous Linux : lecture et concaténation de flux (cat, bat), formatage tabulaire (column), identification de type (file), métadonnées (stat), listing enrichi (eza). Couvre les opérations courantes, le choix d'outil, le dépannage par symptôme et les pièges de piping. Cible un usage en ligne de commande sur systèmes Linux._
+_Référence d'exploitation des outils d'affichage et d'inspection de fichiers sous Linux : lecture et concaténation de flux (cat, bat), formatage tabulaire (column), identification de type (file), métadonnées (stat), listing enrichi (eza). Couvre les opérations courantes, le choix d'outil, le dépannage par symptôme et les pièges de piping. Cible un usage en ligne de commande sur systèmes Linux._
 
 ## Choisir le bon outil
 
@@ -259,7 +259,7 @@ find . -type f -size -2c -printf '%s %p\n' | sort -n
 
 Le séparateur de la deuxième forme n'est pas cosmétique. Avec un espace, `awk`
 découpe le nom `fichier avec espace.txt` sur son premier blanc et crée un seau
-`fichier` inexistant, en sous-comptant `txt`. Mesuré sur le banc d'essai :
+`fichier` inexistant, en sous-comptant `txt`. Mesuré sur le banc d'essai :
 `6000 bin, 11 md, 6 txt, 4 fichier` avec l'espace, contre `6000 bin, 11 md,
 10 txt` avec la tabulation, total conforme aux 6021 octets réels.
 

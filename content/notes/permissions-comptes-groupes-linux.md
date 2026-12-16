@@ -1,8 +1,8 @@
 ---
 title: "Permissions, comptes et groupes"
-description: "Référence d'exploitation de la gestion des droits et des identités sous Linux : permissions de fichiers (chmod), propriété (chown, chgrp), comptes utilisateurs (useradd), groupes (groupadd, groupmod, gpasswd) et surveillance des sessions (who, w)."
+description: "Référence d'exploitation de la gestion des droits et des identités sous Linux : permissions de fichiers (chmod), propriété (chown, chgrp), comptes utilisateurs (useradd), groupes (groupadd, groupmod, gpasswd) et surveillance des sessions (who, w)."
 tags: ["linux", "cli", "chmod", "chown", "useradd", "runbook", "permissions", "securite"]
-# Partie du livre des notes et rang dans cette partie : la table des
+# Partie du livre des notes et rang dans cette partie : la table des
 # chapitres les lit, le classement par année ne voulait rien dire pour
 # des fiches de référence.
 partie: "Droits et sécurité"
@@ -13,7 +13,7 @@ owner: "opérateur du système"
 target: "Linux (Arch/Artix, Debian, RHEL), shadow-utils"
 ---
 
-_Référence d'exploitation de la gestion des droits et des identités sous Linux : permissions de fichiers (chmod), propriété (chown, chgrp), comptes utilisateurs (useradd), groupes (groupadd, groupmod, gpasswd) et surveillance des sessions (who, w). Couvre les opérations courantes, le dépannage par symptôme, la sécurité et les pièges classiques. Cible un usage en ligne de commande sur systèmes Linux._
+_Référence d'exploitation de la gestion des droits et des identités sous Linux : permissions de fichiers (chmod), propriété (chown, chgrp), comptes utilisateurs (useradd), groupes (groupadd, groupmod, gpasswd) et surveillance des sessions (who, w). Couvre les opérations courantes, le dépannage par symptôme, la sécurité et les pièges classiques. Cible un usage en ligne de commande sur systèmes Linux._
 
 ## Principes fondamentaux
 
@@ -300,7 +300,7 @@ chmod 600 /home/utilisateur/.ssh/id_* /home/utilisateur/.ssh/authorized_keys
 chmod 644 /home/utilisateur/.ssh/*.pub
 ```
 
-Les droits de `~/.ssh` sont vérifiés par le démon SSH : trop larges, il refuse
+Les droits de `~/.ssh` sont vérifiés par le démon SSH : trop larges, il refuse
 l'authentification par clé sans message explicite côté client.
 
 **4. Rétablir un compte perdu de ses groupes.** Le groupe d'élévation n'a pas le
@@ -311,7 +311,7 @@ getent group wheel sudo
 sudo gpasswd -a utilisateur wheel      # ajoute sans écraser les autres groupes
 ```
 
-L'appartenance ne prend effet qu'à la prochaine ouverture de session : vérifier
+L'appartenance ne prend effet qu'à la prochaine ouverture de session : vérifier
 avec `id` dans un nouveau terminal, pas dans celui en cours.
 
 ### Validation d'état
@@ -324,7 +324,7 @@ ssh -o BatchMode=yes utilisateur@localhost true   # si SSH est en service
 systemctl --failed                       # ou rc-status, selon l'init
 ```
 
-État attendu : les règles sudo répondent, les 3 fichiers critiques ont
+État attendu : les règles sudo répondent, les 3 fichiers critiques ont
 retrouvé leurs modes, aucun service en échec.
 
 ---

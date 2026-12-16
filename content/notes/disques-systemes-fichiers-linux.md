@@ -1,8 +1,8 @@
 ---
 title: "Disques, partitions et systèmes de fichiers"
-description: "Référence d'exploitation des opérations sur les disques sous Linux : écriture sectorielle et imagerie (dd), partitionnement GPT/MBR (parted), création de systèmes de fichiers (mkfs), analyse de l'espace (ncdu, du, df)."
+description: "Référence d'exploitation des opérations sur les disques sous Linux : écriture sectorielle et imagerie (dd), partitionnement GPT/MBR (parted), création de systèmes de fichiers (mkfs), analyse de l'espace (ncdu, du, df)."
 tags: ["linux", "cli", "dd", "parted", "mkfs", "ncdu", "runbook", "disques"]
-# Partie du livre des notes et rang dans cette partie : la table des
+# Partie du livre des notes et rang dans cette partie : la table des
 # chapitres les lit, le classement par année ne voulait rien dire pour
 # des fiches de référence.
 partie: "Système"
@@ -13,7 +13,7 @@ owner: "opérateur du système"
 target: "Linux, util-linux, parted/GNU, e2fsprogs, dosfstools"
 ---
 
-_Référence d'exploitation des opérations sur les disques sous Linux : écriture sectorielle et imagerie (dd), partitionnement GPT/MBR (parted), création de systèmes de fichiers (mkfs), analyse de l'espace (ncdu, du, df). Ces opérations sont parmi les plus destructrices du système : ce runbook insiste sur la vérification de la cible avant action. Cible un usage en ligne de commande sur systèmes Linux._
+_Référence d'exploitation des opérations sur les disques sous Linux : écriture sectorielle et imagerie (dd), partitionnement GPT/MBR (parted), création de systèmes de fichiers (mkfs), analyse de l'espace (ncdu, du, df). Ces opérations sont parmi les plus destructrices du système : ce runbook insiste sur la vérification de la cible avant action. Cible un usage en ligne de commande sur systèmes Linux._
 
 ## Choisir le bon outil
 
@@ -311,7 +311,7 @@ Chaque étape se vérifie avant la suivante.
 sudo ddrescue -d -r3 /dev/sdX /destination/image.img /destination/image.map
 ```
 
-État attendu : `ddrescue` affiche le taux de secteurs récupérés et écrit un
+État attendu : `ddrescue` affiche le taux de secteurs récupérés et écrit un
 fichier de journal. Ce journal permet de reprendre une passe interrompue :
 ne pas le supprimer.
 

@@ -1,7 +1,7 @@
 ---
 title: "Phonothèque"
 slug: "phonotheque"
-# L'ancienne adresse redirige : un lien partagé ne doit pas casser
+# L'ancienne adresse redirige : un lien partagé ne doit pas casser
 # parce qu'un titre a changé.
 aliases: ["/projets/auto-downloader/"]
 description: "Outil en ligne de commande qui récupère une bande originale de jeu sur un site d'archive communautaire. Python lit la page, curl fait les transferts : parallélisme, reprise et réessais ne sont pas réécrits."
@@ -20,7 +20,7 @@ La capture d'écran montre une version antérieure. Le principe tient, les comma
 
 ## Ce que le projet était
 
-C'était mon premier outil complet, écrit en 2024 avant que je me serve d'une IA pour coder. `requests` pour les pages, `BeautifulSoup` pour le HTML, une boucle qui téléchargeait les pistes l'une après l'autre. Il marchait. Il était aussi lent, fragile, plein de code que je n'aurais pas dû écrire.
+C'était mon premier outil complet, écrit en 2024, avant même que je me serve d'une IA pour coder. `requests` pour les pages, `BeautifulSoup` pour le HTML, une boucle qui téléchargeait les pistes l'une après l'autre. Il marchait. Il était aussi lent, fragile, plein de code que je n'aurais pas dû écrire.
 
 Le détail qui résume le reste : j'avais écrit ma propre barre de progression, ma propre logique de reprise, mes propres réessais. Trois fonctionnalités que `curl` possède depuis vingt ans, que je réimplémentais mal, dont chaque cas limite me coûtait une soirée.
 
@@ -30,7 +30,7 @@ La réécriture de 2026 part de là.
 
 La répartition tient en une phrase : **Python lit les pages, curl fait les transferts.**
 
-Lire une page d'album demande du jugement. Il faut trouver la liste des pistes dans un tableau dont les entêtes changent, reconnaître une durée d'une taille, apparier les colonnes aux formats annoncés. C'est du travail sur la structure : Python y gagne.
+Lire une page d'album demande du jugement, car il faut trouver la liste des pistes dans un tableau dont les entêtes changent, reconnaître une durée d'une taille, apparier les colonnes aux formats annoncés. C'est du travail sur la structure : Python y gagne.
 
 Transférer 98 fichiers ne demande aucun jugement, seulement de bien le faire : en parallèle, en reprenant ce qui est tronqué, en réessayant ce qui échoue, en montrant où ça en est. `curl` sait tout cela. Lui écrire une liste d'adresses et de destinations coûte 2 lignes ; la réécrire en Python coûte 200 lignes et des bogues.
 
@@ -46,11 +46,9 @@ Un outil qui sait rendre son travail à un autre outil n'a pas besoin qu'on lui 
 
 ## Une seule requête sur 98 a besoin d'un déguisement
 
-Le site est derrière Cloudflare. La réponse naïve est de faire passer toutes les requêtes par une bibliothèque qui imite l'empreinte TLS d'un navigateur, ce qui est lent et lourd.
+Le site est derrière Cloudflare, d'où la réponse naïve : faire passer toutes les requêtes par une bibliothèque qui imite l'empreinte TLS d'un navigateur, ce qui est lent et lourd.
 
 Mesuré : **la page d'album rend 403 à `curl` nu, les pages de piste rendent 200.** La protection ne garde donc qu'une porte sur 98. Une seule requête passe par `curl_cffi` avec une empreinte de Chrome ; les 97 autres partent en parallèle par `curl` ordinaire.
-
-C'est le genre de constat qu'aucune documentation ne donne. Il a fallu essayer, compter, bâtir dessus.
 
 Deux autres mesures ont changé le code, l'une et l'autre invisibles sans essai :
 
@@ -66,7 +64,7 @@ Ce que je croyais                 Ce que la mesure a donné
 
 ## Reprendre sans poser de question
 
-Relancer la même commande ne reprend que ce qui manque. L'implémentation naïve interroge le serveur pour chaque fichier, par une requête `HEAD`, afin de comparer les tailles : 98 requêtes avant la première piste.
+Relancer la même commande ne reprend que ce qui manque, alors que l'implémentation naïve interroge le serveur pour chaque fichier, par une requête `HEAD`, afin de comparer les tailles : 98 requêtes avant la première piste.
 
 La page d'album annonce déjà la taille de chaque piste. Le programme compare donc à ce qui est sur le disque, avec une tolérance, parce que les étiquettes et la pochette posées ensuite font grossir le fichier. Pour le reste, `curl` et son `-C -` suffisent.
 
@@ -74,25 +72,25 @@ Mesuré : **`-C -` couvre à lui seul le fichier absent, le fichier complet et 
 
 ## Lire une page dont les entêtes changent
 
-La première version repérait les colonnes par leur titre. Le site a changé ses entêtes : l'outil a rendu des durées à la place des tailles sans rien signaler.
+La première version repérait les colonnes par leur titre. Le site a depuis changé ses entêtes : l'outil a rendu des durées à la place des tailles sans rien signaler.
 
 La version actuelle ne lit plus les entêtes : elle regarde le contenu des cellules. Une colonne dont la moitié des valeurs ressemble à `3:42` est la colonne des durées ; une colonne dont la moitié ressemble à `4.63 MB` est une colonne de tailles. Les entêtes servent encore, mais seulement à nommer le format d'une colonne déjà identifiée.
 
 > Les entêtes d'un site changent, le contenu de ses cellules non. Quand les deux peuvent servir d'indice, prendre celui qui ne bouge pas.
 
-La taille elle-même a demandé une mesure. `4.63 MB` vaut 4 854 906 octets sur ce site, donc des mébioctets, pas des mégaoctets décimaux : 4,63 % d'écart, assez pour qu'une reprise retélécharge un fichier déjà complet.
+La taille elle-même a demandé une mesure, puisque `4.63 MB` vaut 4 854 906 octets sur ce site, donc des mébioctets, pas des mégaoctets décimaux : 4,63 % d'écart, assez pour qu'une reprise retélécharge un fichier déjà complet.
 
 ## Ce que l'affichage a coûté
 
-Le programme aligne les titres en colonnes. Une troncature naïve à 46 caractères fonctionne jusqu'au premier album japonais : mesuré, **14 caractères y occupent 24 colonnes** : la ligne passe à la suivante.
+Le programme aligne les titres en colonnes, où une troncature naïve à 46 caractères fonctionne jusqu'au premier album japonais : mesuré, **14 caractères y occupent 24 colonnes** : la ligne passe à la suivante.
 
 La troncature compte donc en colonnes et non en caractères, un signe large valant double. C'est 10 lignes de code pour un détail que personne ne remarque quand il marche.
 
-Dans le même esprit, les pistes sont numérotées sur le nombre de chiffres de l'album : au-delà de 99 pistes, `100` se trierait avant `11`. Et les albums récupérés par une version antérieure, numérotés sur 2 chiffres, sont renommés au passage plutôt que retéléchargés.
+Dans le même esprit, les pistes sont numérotées sur le nombre de chiffres de l'album : au-delà de 99 pistes, `100` se trierait avant `11`. Les albums récupérés par une version antérieure, numérotés sur 2 chiffres, sont renommés au passage plutôt que retéléchargés.
 
 ## Un aperçu qui se rappelle lui-même
 
-La recherche ouvre `fzf`, où une touche affiche les pistes de l'album survolé. Cet aperçu relance le programme en mode liste : il n'y a qu'un endroit qui sache lire une page d'album ; il est déjà écrit.
+La recherche ouvre `fzf`, où une touche affiche les pistes de l'album survolé : cet aperçu relance alors le programme en mode liste : il n'y a qu'un endroit qui sache lire une page d'album ; il est déjà écrit.
 
 Ce raccourci a un coût de sécurité qu'il faut voir. **`fzf` substitue la valeur dans une commande shell** : une adresse hostile s'y exécuterait. Elle est donc réduite aux caractères d'une URL avant tout usage ; le chemin du programme est protégé par `shlex.quote`.
 
@@ -140,4 +138,4 @@ Ce qu'elle n'a pas apporté : la décision de déléguer les transferts à `cur
 
 **Un indice stable bat un indice lisible.** Les entêtes d'un tableau se lisent mieux que ses cellules ; ce sont pourtant les cellules qu'il faut croire, parce qu'elles ne changent pas.
 
-**Le cas limite qui compte est toujours celui qu'on n'a pas.** Les titres japonais, les albums de plus de 99 pistes, le fichier tronqué par une coupure : aucun n'était dans ma tête au départ, tous ont coûté une correction qui tient en quelques lignes et qu'il fallait avoir vue.
+Cette répartition est devenue ma manière de bâtir un outil, que les 2 suivants reprennent. [Bibliothèque de guides](/projets/bibliotheque-de-guides/) laisse `curl` prendre les pages et `pandoc` produire les formats ; [Archivage automatisé](/projets/archivage-automatise/) laisse `wget` écrire le WARC et ne garde que le jugement. À chaque fois, la question posée en premier est la même : qu'est-ce qui existe déjà et fait mieux que ce que j'écrirais ?

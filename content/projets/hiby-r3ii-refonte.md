@@ -60,13 +60,13 @@ La troisième méthode, en revanche, a tenu. Un petit script remplace le lecteur
 
 Au jour 2, la barre de lettres est devenue le premier vrai chantier. Ma première hypothèse était visuelle : les lettres semblaient décalées sur l'image. J'ai corrigé ce décalage. A et B se sont mis à fonctionner. Le reste de l'alphabet non. J'ai arrêté d'empiler les retouches pour relever, lettre par lettre, où la liste s'ouvrait réellement.
 
-Ce relevé a tout changé. L'erreur ne variait pas d'une lettre à l'autre. Elle restait constante : environ 510 morceaux à chaque fois. Une erreur de calcul sur la lettre aurait varié ; celle-ci tenait forcément à la façon dont la liste était lue. Le défaut relevait donc du lecteur : la seule couche qui demande de toucher au code. Celui-ci a confirmé l'hypothèse : au-delà de 5 000 morceaux, le lecteur prend un raccourci pour aller plus vite ; ce raccourci rend le mauvais morceau de liste. Sous ce seuil, A et B passaient entre les gouttes, ce qui expliquait le faux succès de la première correction.
+Ce relevé a tout changé : l'erreur restait constante d'une lettre à l'autre, environ 510 morceaux à chaque fois. Une erreur de calcul sur la lettre aurait varié ; celle-ci tenait forcément à la façon dont la liste était lue. Le défaut relevait donc du lecteur : la seule couche qui demande de toucher au code. Celui-ci a confirmé l'hypothèse : au-delà de 5 000 morceaux, le lecteur prend un raccourci pour aller plus vite ; ce raccourci rend le mauvais morceau de liste. Sous ce seuil, A et B passaient entre les gouttes, ce qui expliquait le faux succès de la première correction.
 
 Avant de corriger, j'ai simulé le comportement du lecteur sur sa propre base : le défaut y retombait exactement sur les mêmes titres. L'explication cessait d'être une hypothèse. Une fois le raccourci réparé, la barre est tombée juste du premier coup. Elle a gagné au passage un signe # pour les titres qui commencent par un symbole, tout en répondant 3 fois plus vite.
 
 Lire un programme entier finit par montrer ce que personne ne cherchait. Le firmware d'origine a l'allure d'un produit livré dès qu'il a fonctionné. Une base sans protection contre les coupures. Des opérations répétées à chaque démarrage alors qu'elles échouent depuis longtemps. Des fichiers destinés à un autre modèle, laissés en place.
 
-La journée a servi à reprendre ce qui pouvait l'être sans risque. La liste de tous les morceaux relisait tous les morceaux précédents à chaque page : elle va désormais droit à la bonne ligne ; le défilement reste égal jusqu'au dernier titre. La base a gagné le filet de sécurité qui lui manquait. Le système s'est allégé de 18,4 Mo : des polices, des outils de développement oubliés, des services réseau que je n'utilise pas. L'interface est passée entièrement en français, avec un accès direct à l'égaliseur depuis l'écran d'accueil.
+La journée a donc servi à reprendre ce qui pouvait l'être sans risque. La liste de tous les morceaux relisait par exemple tous les morceaux précédents à chaque page : elle va désormais droit à la bonne ligne ; le défilement reste égal jusqu'au dernier titre. La base a gagné le filet de sécurité qui lui manquait. Le système s'est allégé de 18,4 Mo : des polices, des outils de développement oubliés, des services réseau que je n'utilise pas. L'interface est passée entièrement en français, avec un accès direct à l'égaliseur depuis l'écran d'accueil.
 
 ## La boucle de démarrage
 
@@ -80,7 +80,7 @@ Ce coupable, c'était moi. J'avais ajouté une opération de nettoyage de la bas
 
 Au jour 3, l'appareil était stable : la version suivante pouvait viser le confort. Les vignettes de pochettes, dans une liste, étaient décodées puis gardées en mémoire par paquets de 16 : au-delà, revenir en arrière obligeait à tout redécoder. Le code montrait où se trouvait ce plafond et comment le lecteur recyclait la plus ancienne vignette une fois ce plafond atteint. Le porter à 48 tenait en 2 octets.
 
-Encore fallait-il que la mémoire suive, sur un appareil qui n'en compte que 58 Mo. Un relevé pendant un défilement soutenu a montré une consommation stable, voire en légère baisse : 18 Mo restaient disponibles. La même version a fermé un risque repéré plus tôt dans le code. À chaque connexion réseau, le baladeur interrogeait le serveur du fabricant, sans vérifier à qui il parlait vraiment. Une mise à jour acceptée aurait effacé tout ce travail. Cette fonction rend désormais la main aussitôt, sans requête. Le menu Réseau, pour finir, n'affiche plus que le Wi-Fi et le Bluetooth, puisque les autres services avaient déjà quitté le système.
+Encore fallait-il que la mémoire suive, sur un appareil qui n'en compte que 58 Mo. Or un relevé pendant un défilement soutenu a montré une consommation stable, voire en légère baisse : 18 Mo restaient disponibles. La même version a fermé un risque repéré plus tôt dans le code. À chaque connexion réseau, le baladeur interrogeait le serveur du fabricant, sans vérifier à qui il parlait vraiment. Une mise à jour acceptée aurait effacé tout ce travail. Cette fonction rend désormais la main aussitôt, sans requête. Le menu Réseau, pour finir, n'affiche plus que le Wi-Fi et le Bluetooth, puisque les autres services avaient déjà quitté le système.
 
 ## Refaire l'interface
 
@@ -126,7 +126,7 @@ Le premier essai n'a rien donné. La décompilation a dit pourquoi en quelques m
 
 ## Le halo et ce que le mode clair a imposé
 
-Il manquait encore un élément de la maquette : un halo de couleur derrière la pochette, sur l'écran de lecture. Dans la nuit du jour 3 au jour 4, une image plein écran posée derrière tous les autres éléments a donné le résultat attendu en mode sombre. Le halo suit même la couleur d'accent réglée dans les menus. Sans une ligne de code.
+Il manquait encore un élément de la maquette : un halo de couleur derrière la pochette, sur l'écran de lecture. Dans la nuit du jour 3 au jour 4, une image plein écran posée derrière tous les autres éléments a donné le résultat attendu en mode sombre. Le halo suit même la couleur d'accent réglée dans les menus. Sans une ligne de code.
 
 <figure>
   <picture>
@@ -177,7 +177,7 @@ Une refonte se juge aussi à ce qu'elle refuse. En cours de route, 4 pistes ont
 - **le cache de pochettes sur la carte**, qui demandait du code neuf pour un gain que la bibliothèque obtient autrement, avec des images de taille raisonnable : agrandir le cache en mémoire, déjà présent, a suffi ;
 - **les briques internes du système**, qui datent de plusieurs années : les moderniser risquerait tout pour ne rien rapporter d'utile, elles restent en l'état.
 
-Restait une dernière tentation : remplacer tout le logiciel par Rockbox, un lecteur libre qui tourne déjà sur des modèles voisins. Le port était faisable, le lecteur HiBy restant disponible au démarrage. Il aurait toutefois fallu partir d'un portage encore instable, conçu pour d'autres appareils. Chacune de ces décisions est notée avec sa raison. Aucune piste ne se rouvrira par oubli.
+Restait une dernière tentation : remplacer tout le logiciel par Rockbox, un lecteur libre qui tourne déjà sur des modèles voisins. Le port était faisable, le lecteur HiBy restant disponible au démarrage. Il aurait toutefois fallu partir d'un portage encore instable, conçu pour d'autres appareils. Chacune de ces décisions est notée avec sa raison. Aucune piste ne se rouvrira par oubli.
 
 Le projet s'arrête à la version 7, au petit matin du jour 4. D'autres idées restent ouvertes : une liseuse qui adapte la taille du texte à l'écran, une entrée blanche dans le sélecteur de couleur. Chacune demanderait du code neuf pour un confort marginal. Le gain ne justifie plus l'effort : c'est le bon moment pour s'arrêter.
 

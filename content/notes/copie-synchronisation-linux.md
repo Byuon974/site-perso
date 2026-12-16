@@ -1,8 +1,8 @@
 ---
 title: "Copie, déplacement et synchronisation"
-description: "Référence d'exploitation des outils de copie et de transfert d'arborescences sous Linux : duplication (cp), déplacement et renommage (mv), synchronisation incrémentale (rsync), transfert d'arborescence en flux (tar)."
+description: "Référence d'exploitation des outils de copie et de transfert d'arborescences sous Linux : duplication (cp), déplacement et renommage (mv), synchronisation incrémentale (rsync), transfert d'arborescence en flux (tar)."
 tags: ["linux", "cli", "cp", "mv", "rsync", "tar", "runbook", "fichiers"]
-# Partie du livre des notes et rang dans cette partie : la table des
+# Partie du livre des notes et rang dans cette partie : la table des
 # chapitres les lit, le classement par année ne voulait rien dire pour
 # des fiches de référence.
 partie: "Fichiers"
@@ -13,7 +13,7 @@ owner: "opérateur du système"
 target: "Linux, GNU coreutils, rsync 3.x"
 ---
 
-_Référence d'exploitation des outils de copie et de transfert d'arborescences sous Linux : duplication (cp), déplacement et renommage (mv), synchronisation incrémentale (rsync), transfert d'arborescence en flux (tar). Couvre les opérations courantes, le choix d'outil, le dépannage par symptôme et les pièges de préservation des métadonnées. Pour l'archivage et la compression détaillés, voir le runbook archivage. Cible un usage en ligne de commande sur systèmes Linux._
+_Référence d'exploitation des outils de copie et de transfert d'arborescences sous Linux : duplication (cp), déplacement et renommage (mv), synchronisation incrémentale (rsync), transfert d'arborescence en flux (tar). Couvre les opérations courantes, le choix d'outil, le dépannage par symptôme et les pièges de préservation des métadonnées. Pour l'archivage et la compression détaillés, voir le runbook archivage. Cible un usage en ligne de commande sur systèmes Linux._
 
 ## Choisir le bon outil
 
@@ -46,7 +46,7 @@ Copier vers exFAT, FAT32 ou NTFS          rsync -rt           -a échoue en
                                                               code 23
 ```
 
-> En une phrase :  cp -a pour copier en local, mv  pour déplacer/renommer, rsync
+> En une phrase :  cp -a pour copier en local, mv  pour déplacer/renommer, rsync
 > pour  synchroniser  et  sauvegarder (local  ou  distant),  tar  en  pipe  pour
 > transférer  une   arborescence  en  préservant  tout.   Détail   archivage  et
 > compression dans le runbook dédié.
@@ -177,7 +177,7 @@ cp --reflink=auto gros dest
 cp -v source dest                  # verbeux
 ```
 
-État attendu :  la copie existe à  destination. `cp -a` est la  copie fidèle par
+État attendu :  la copie existe à  destination. `cp -a` est la  copie fidèle par
 défaut. Sur un  système de fichiers CoW (Btrfs, XFS),  `--reflink=auto` crée une
 copie instantanée partageant les blocs jusqu'à modification.
 
@@ -191,7 +191,7 @@ mv -n source dest                  # n'écrase jamais
 mv -v *.txt /archives/             # verbeux, plusieurs fichiers
 ```
 
-État attendu : le fichier  est à sa nouvelle place ou sous  son nouveau nom. Sur
+État attendu : le fichier  est à sa nouvelle place ou sous  son nouveau nom. Sur
 le même FS,  l'opération est atomique.  Entre 2 FS (par exemple  vers une clé
 USB), mv  copie puis supprime :  une interruption peut laisser  les 2 copies,
 vérifier avant de considérer l'original comme parti.
@@ -213,7 +213,7 @@ rsync -av --partial --append-verify gros user@hôte:/dest/
 rsync -rtv --info=progress2 /mnt/usb/OST /mnt/stockage
 ```
 
-État attendu :  la destination  reflète la source,  seuls les  changements étant
+État attendu :  la destination  reflète la source,  seuls les  changements étant
 transférés. Toujours  lancer `--delete` en  `--dry-run` d'abord : combiné  à une
 mauvaise barre oblique, il peut effacer la mauvaise arborescence. `-z` est utile
 sur réseau lent, inutile en local rapide.
@@ -365,7 +365,7 @@ rsync -r  --stats /tmp/src/ /tmp/dst/ | grep 'files transferred'   # attendu : 1
 rsync -rt --stats /tmp/src/ /tmp/dst/ | grep 'files transferred'   # attendu : 0
 ```
 
-État attendu : la troisième ligne renvoie 1, la quatrième 0. Une troisième ligne
+État attendu : la troisième ligne renvoie 1, la quatrième 0. Une troisième ligne
 à 0 signifierait que la version installée compare autrement : réviser ce
 paragraphe dans ce cas.
 
@@ -461,7 +461,7 @@ for f in *.csv; do
 done
 ```
 
-Une boucle de copie ne remplace pas `rsync -a` sur une arborescence : elle sert
+Une boucle de copie ne remplace pas `rsync -a` sur une arborescence : elle sert
 quand la destination change d'un fichier à l'autre.
 
 ---
@@ -533,7 +533,7 @@ rsync --version | head -1
 # 3.5.0, ou un rétroportage 3.4.1 / 3.2.7 portant les correctifs
 ```
 
-Les 4 entrées qui changent une pratique :
+Les 4 entrées qui changent une pratique :
 
 ```
 Effet                                   Conséquence pratique
@@ -579,7 +579,7 @@ pour le cas de la tâche planifiée en root.
 Une copie privilégiée suit les liens qu'on lui donne : aucun composant du chemin
 source ou destination ne doit être inscriptible par autrui.
 
-`rsync --version` avant de reprogrammer une tâche en root : 3.5.0 corrige 33
+`rsync --version` avant de reprogrammer une tâche en root : 3.5.0 corrige 33
 failles, dont une quinzaine de cette forme.
 
 

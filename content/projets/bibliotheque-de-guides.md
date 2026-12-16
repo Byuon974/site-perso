@@ -22,7 +22,7 @@ Ce qui suit décrit ce que le script fait d'une URL, dans l'ordre où il le fait
 {{< video-lite
     src="/videos/gamefaqs-scraper.webm"
     poster="/videos/gamefaqs-scraper.jpg"
-    title="guide-dl : d'une URL de guide à un export DOCX" >}}
+    title="D'une URL de guide à un export DOCX" >}}
 
 Une session complète, de la résolution de l'URL au fichier ouvrable. La vidéo montre une version antérieure, en paquet Python : le principe tient, les commandes ont changé.
 
@@ -30,9 +30,9 @@ Une session complète, de la résolution de l'URL au fichier ouvrable. La vidéo
 
 ## Ce que le script résout
 
-Un guide de jeu publié sur GameFAQs ou LP Archive représente parfois des semaines de travail d'un joueur, offertes à d'autres joueurs. Ces pages sont précieuses et fragiles : un site ferme, une page change, un lien casse.
+Un guide de jeu publié sur GameFAQs ou LP Archive représente parfois des semaines de travail d'un joueur, offertes à d'autres joueurs sans contrepartie. Ces pages sont précieuses et fragiles : un site ferme, une page change, un lien casse.
 
-Les aspirer n'est pourtant pas le problème intéressant. Le problème, c'est qu'une page de guide arrive noyée dans le site qui l'héberge : menus, bandeaux, tables de mise en page, scripts, cadres YouTube, sommaire maison. Ce qu'on veut lire tient dans une fraction du HTML reçu. Le reste est du décor.
+Les aspirer reste pourtant la partie facile, car une page de guide arrive noyée dans le site qui l'héberge : menus, bandeaux, tables de mise en page, scripts, cadres YouTube, sommaire maison. Ce qu'on veut lire tient dans une fraction du HTML reçu. Le reste est du décor.
 
 `guide` sépare donc 2 gestes qui n'ont pas le même coût. Prendre les pages sollicite le site : cela se fait une fois. Les rendre lisibles ne sollicite personne : cela se refait autant qu'on veut, à partir de ce qui est déjà sur le disque.
 
@@ -68,16 +68,16 @@ Une fois `brut/guide.html` écrit, `guide -R ./guides/un-titre` rejoue la second
 
 ## Ce qu'un site sert, ce qu'on en garde
 
-Le nettoyeur fait une seule passe sur le DOM de chaque page avant de les recoller. Il retire les débris par une expression XPath unique : scripts, styles, `nav`, `header`, `footer`, `aside`, formulaires, blocs de pagination, sommaires du site, blocs publicitaires. Le sommaire maison part aussi, Pandoc en reconstruisant un avec `--toc`.
+Le nettoyeur fait une seule passe sur le DOM de chaque page avant de les recoller, retirant les débris par une expression XPath unique : scripts, styles, `nav`, `header`, `footer`, `aside`, formulaires, blocs de pagination, sommaires du site, blocs publicitaires. Le sommaire maison part aussi, Pandoc en reconstruisant un avec `--toc`.
 
-Les tableaux demandent plus qu'un filtre. Un guide de 2003 se met en page avec des `<table>` : l'outil doit distinguer une grille de données d'un échafaudage. La décision se prend sur la seule structure, sans regarder le texte :
+Les tableaux demandent davantage qu'un filtre, puisqu'un guide de 2003 se met en page avec des `<table>` : l'outil doit distinguer une grille de données d'un échafaudage. La décision se prend sur la seule structure, sans regarder le texte :
 
 - aucune cellule, ou aucun contenu ni image : le tableau est **vide**, il part ;
 - une cellule unique contenant 2 liens ou plus : c'est un **menu**, il devient une liste ;
 - aucune ligne n'a plus d'une cellule : c'est une **colonne** de mise en page, son contenu redevient des paragraphes ;
 - tout le reste est un vrai tableau, laissé intact.
 
-Le script compte ces 3 catégories et les annonce en fin de course. Un guide typique en retire une dizaine. Aucun lecteur ne les regrette.
+Le script compte ces 3 catégories et les annonce en fin de course, soit une dizaine pour un guide typique. Aucun lecteur ne les regrette.
 
 Un cadre YouTube devient un lien en clair plutôt que de disparaître : hors ligne, l'adresse reste utile. Les autres `iframe`, `embed` et `object` partent sans remplacement. Les attributs `class`, `style` et `id` sont effacés partout, puisque plus rien en aval ne les lit.
 
@@ -87,7 +87,7 @@ Un cadre YouTube devient un lien en clair plutôt que de disparaître : hors li
 
 ## Prendre les pages sans se faire fermer la porte
 
-Le script parle à des sites qui filtrent. 3 réglages de curl viennent de là. Chacun a été payé par un échec.
+Le script parle à des sites qui filtrent, d'où 3 réglages de curl. Chacun a été payé par un échec.
 
 - **`--http1.1`** : le HTTP/2 fait refuser la requête, le protocole fixant aussi
   les suites TLS et la négociation ALPN, qui trahissent le client ;
@@ -99,14 +99,14 @@ Le script parle à des sites qui filtrent. 3 réglages de curl viennent de là. 
 
 2 réserves de parallélisme séparent les 2 natures de requête. Les pages du guide arrivent en série, les images par 4 au plus. Les sites bridant ce parallélisme, les images manquantes sont reprises une par une : elles passent alors presque toutes. Celles qui résistent sont nommées en fin de course.
 
-L'énumération des pages dépend du site. GameFAQs publie ses guides sous 2 formes, que le script distingue :
+L'énumération des pages dépend en revanche du site. GameFAQs publie ses guides sous 2 formes, que le script distingue :
 
 - **paginée** : il lit les numéros de la barre de pagination, plus le total
   annoncé par « Page 1 of N » ;
 - **découpée en sections** : il remonte la table des matières et tous les liens
   vers le même identifiant de guide.
 
-LP Archive se contente d'un motif de lien. Un plafond à 400 pages empêche un
+LP Archive se contente en comparaison d'un motif de lien. Un plafond à 400 pages empêche un
 énumérateur parti en boucle de remplir le disque.
 
 ---
@@ -115,9 +115,9 @@ LP Archive se contente d'un motif de lien. Un plafond à 400 pages empêche un
 
 Le cache est la pièce qui protège le mieux le site d'en face. Chaque dossier garde dans `brut/cache.yaml` l'adresse d'origine et ses validateurs, ce qui permet de retrouver le dossier d'un guide à partir de son URL.
 
-La première page part donc avec `--etag-compare` et une date de dernière modification. Un `304` met fin à la conversation. Rien n'est retéléchargé. Si le rendu manque, il se refait sur le cache ; sinon le script sort en annonçant que rien n'a changé.
+La première page part donc avec `--etag-compare` et une date de dernière modification. Un `304` met fin à la conversation, si bien que rien n'est retéléchargé. Si le rendu manque, il se refait sur le cache ; sinon le script sort en annonçant que rien n'a changé.
 
-Le nommage du dossier a demandé 2 corrections successives, toutes deux venues de collisions réelles. Un même `<title>` couvre parfois 4 guides du même jeu, quand la troncature à 48 caractères effaçait ce qui les distinguait. Le nom de l'auteur passe donc devant et complète le slug. Reste le cas de 2 guides de même titre et de même auteur. Le script refuse alors d'écrire dans un dossier dont le `cache.yaml` porte une autre source : il suffixe `-2`, `-3`.
+Le nommage du dossier a pour sa part demandé 2 corrections successives, toutes deux venues de collisions réelles. Un même `<title>` couvre parfois 4 guides du même jeu, quand la troncature à 48 caractères effaçait ce qui les distinguait. Le nom de l'auteur passe donc devant et complète le slug. Reste le cas de 2 guides de même titre et de même auteur. Le script refuse alors d'écrire dans un dossier dont le `cache.yaml` porte une autre source : il suffixe `-2`, `-3`.
 
 La plomberie est groupée sous `brut/` pour que le livrable reste seul en surface :
 
@@ -144,7 +144,7 @@ La plomberie est groupée sous `brut/` pour que le livrable reste seul en surfac
   <figcaption>Seul <code>un-titre.txt</code> et le dossier <code>images/</code> intéressent le lecteur. Le reste sert à ne pas redemander au site ce qu’il a déjà donné.</figcaption>
 </figure>
 
-Cette séparation entre `meta.yaml` et `cache.yaml` n'est pas cosmétique : le premier décrit l'œuvre, le second décrit la copie. Une date de parution introuvable ne se remplace jamais par la date du jour : la fausseté serait invisible. Le script la cherche dans les métadonnées déclarées, à défaut dans une étiquette du texte du type «Updated : 03/15/23». Faute de la trouver, il renonce et le dit.
+Cette séparation entre `meta.yaml` et `cache.yaml` tient à ce que le premier décrit l'œuvre quand le second décrit la copie. Une date de parution introuvable ne se remplace jamais par la date du jour : la fausseté serait invisible. Le script la cherche dans les métadonnées déclarées, à défaut dans une étiquette du texte du type «Updated : 03/15/23». Faute de la trouver, il renonce et le dit.
 
 ---
 
@@ -164,13 +164,13 @@ Pandoc convertit presque tout vers presque tout. À une condition : lui mâcher
 - **un `<br>` dans une cellule gonfle la grille markdown** jusqu'à la rendre
   illisible : il devient un point-virgule.
 
-Le gabarit docx se fabrique au lancement, à partir de celui de Pandoc lui-même. Le script l'extrait avec `--print-default-data-file` avant de patcher `styles.xml` : bordures de tableau, en-tête répété, fond alterné, police à chasse fixe. Les marges passent enfin à 2 cm. Ce dernier point vient d'une mesure : à 9 points, la largeur par défaut donne 89 colonnes là où un guide en demande 79. Le gabarit n'est jamais mis en cache, sinon il figerait une base Pandoc périmée.
+Le gabarit docx se fabrique au lancement à partir de celui de Pandoc lui-même, que le script extrait avec `--print-default-data-file` avant de patcher `styles.xml` : bordures de tableau, en-tête répété, fond alterné, police à chasse fixe. Les marges passent enfin à 2 cm. Ce dernier point vient d'une mesure : à 9 points, la largeur par défaut donne 89 colonnes là où un guide en demande 79. Le gabarit n'est jamais mis en cache, sinon il figerait une base Pandoc périmée.
 
 ---
 
 ## Les limites et leur coût
 
-Un garde-fou décide seul si l'extraction a réussi : sous 200 caractères utiles, le script considère qu'il a attrapé un bandeau plutôt qu'un guide. Il s'arrête alors en affichant ce qu'il a reçu et la taille de la page, parce que la cause est presque toujours un sélecteur de corps devenu faux.
+Un garde-fou décide enfin seul si l'extraction a réussi : sous 200 caractères utiles, le script considère qu'il a attrapé un bandeau plutôt qu'un guide. Il s'arrête alors en affichant ce qu'il a reçu et la taille de la page, parce que la cause est presque toujours un sélecteur de corps devenu faux.
 
 Les cas qui résistent encore :
 
@@ -184,7 +184,7 @@ Les cas qui résistent encore :
 
 ## Ce que le refactor a séparé
 
-La version de 2025 voulait tout faire : parler aux sites, nettoyer, convertir. Ajouter un site demandait un jeu de sélecteurs, donc une connaissance de sa mise en page, donc une dette envers une équipe que je ne connais pas. Le profil générique, censé couvrir le reste du web, ne prenait qu'une page et le disait : il n'a jamais été autre chose qu'un aveu poli.
+La version de 2025 voulait tout faire : parler aux sites, nettoyer, convertir. Ajouter un site y demandait donc un jeu de sélecteurs, donc une connaissance de sa mise en page, donc une dette envers une équipe que je ne connais pas. Le profil générique, censé couvrir le reste du web, ne prenait qu'une page et le disait : il n'a jamais été autre chose qu'un aveu poli.
 
 Le découpage de 2026 pose la question autrement. Au lieu de demander « comment lire ce site ? », il demande « que faut-il savoir du site, à quel moment ? ». La réponse sépare 3 outils :
 
@@ -210,7 +210,7 @@ Le détail de cette famille et le coût du format WARC sont dans l'étude de cas
 
 ## Le rôle de l'IA
 
-J'ai utilisé Claude Code sur ce projet. La frontière s'est révélée nette.
+J'ai utilisé Claude Code sur ce projet, où la frontière s'est révélée nette.
 
 L'IA a servi sur ce que je connaissais mal : la coordination des requêtes, la forme des XPath, la structure du filtre Lua. Elle m'a fait gagner les heures de documentation que coûte un domaine qu'on aborde.
 
@@ -260,3 +260,5 @@ Stdout ne porte que les chemins des dossiers produits, le récit passe par stder
 **Le travail est dans les cas particuliers.** Les en-têtes qui passent, les tableaux de 2003, les encodages non déclarés, le gabarit docx reconstruit à chaque lancement : aucune de ces corrections ne se déduisait d'une lecture de la documentation. Elles viennent d'un guide sorti de travers.
 
 **Une dépendance envers un site qu'on ne contrôle pas se borne, elle ne se supprime pas.** Les sélecteurs casseront, c'est entendu. Le plafond de pages, le garde-fou de taille et le profil générique ne l'empêchent pas : ils rendent la panne lisible et la réparation locale.
+
+C'est cette borne qui a produit la suite. Puisqu'un sélecteur ne vaut que pour un site, autant le réserver à ce qu'aucune heuristique ne devine, la pagination d'un guide ; le reste va à un outil qui ne connaît aucun site. Ce qu'il reste à faire tient dans cette répartition : chaque site que j'ajouterai ici devra justifier ce qu'il apporte de plus qu'[Archivage automatisé](/projets/archivage-automatise/).

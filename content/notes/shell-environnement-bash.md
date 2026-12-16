@@ -1,8 +1,8 @@
 ---
 title: "Shell interactif et environnement Bash"
-description: "Référence d'exploitation des shells interactifs Bash et Zsh sous Linux : édition de ligne et historique, résolution des noms de commandes, expansions, alias et fonctions, variables et PATH, élévation de privilèges."
+description: "Référence d'exploitation des shells interactifs Bash et Zsh sous Linux : édition de ligne et historique, résolution des noms de commandes, expansions, alias et fonctions, variables et PATH, élévation de privilèges."
 tags: ["linux", "cli", "bash", "sudo", "shell", "runbook"]
-# Partie du livre des notes et rang dans cette partie : la table des
+# Partie du livre des notes et rang dans cette partie : la table des
 # chapitres les lit, le classement par année ne voulait rien dire pour
 # des fiches de référence.
 partie: "Pour commencer"
@@ -13,7 +13,7 @@ owner: "opérateur du système"
 target: "Linux (Arch, Debian, RHEL), Bash 5.2/5.3, Zsh 5.9,"
 ---
 
-_Référence d'exploitation des shells interactifs Bash et Zsh sous Linux : édition de ligne et historique, résolution des noms de commandes, expansions, alias et fonctions, variables et PATH, élévation de privilèges. Couvre les opérations courantes dans les 2 shells, leurs divergences de comportement, le dépannage par symptôme et la réparation d'une configuration cassée._
+_Référence d'exploitation des shells interactifs Bash et Zsh sous Linux : édition de ligne et historique, résolution des noms de commandes, expansions, alias et fonctions, variables et PATH, élévation de privilèges. Couvre les opérations courantes dans les 2 shells, leurs divergences de comportement, le dépannage par symptôme et la réparation d'une configuration cassée._
 
 ---
 
@@ -116,7 +116,7 @@ alias dans un script             non développé sauf      développé
    Il ne peut être posé que dans /etc/zshenv ou ~/.zshenv, lus avant tout.
 ```
 
-> **Le shell suit un ordre d'expansion fixe.** Pour chaque commande : accolades,
+> **Le shell suit un ordre d'expansion fixe.** Pour chaque commande : accolades,
 > tilde, paramètres et variables, substitution de commande, expansion
 > arithmétique, découpage en mots selon IFS, expansion des chemins, suppression
 > des guillemets. Cet ordre explique la plupart des surprises de quotation : le
@@ -179,7 +179,7 @@ whence -p git                    # le chemin du PATH, en ignorant tout le reste
 print -l -- ${(ok)functions}     # toutes les fonctions définies
 ```
 
-État attendu : `type -a` liste chaque définition du plus prioritaire au moins
+État attendu : `type -a` liste chaque définition du plus prioritaire au moins
 prioritaire. 3 lignes signifient 3 candidats, dont un seul s'exécute.
 
 Contournements ponctuels, à connaître exactement pour ne pas viser à côté :
@@ -214,7 +214,7 @@ Ctrl-r                           # recherche incrémentale arrière
 Alt-.                            # insère le dernier argument (répétable)
 ```
 
-Configuration, où tout diffère :
+Configuration, où tout diffère :
 
 ```bash
 # bash
@@ -315,7 +315,7 @@ type -a extract                  # « is /home/user/.local/bin/extract » : pris
 whence -a extract                # zsh
 ```
 
-Zsh ajoute 2 formes d'alias sans équivalent sous bash :
+Zsh ajoute 2 formes d'alias sans équivalent sous bash :
 
 ```zsh
 alias -g G='| grep -i'           # global : substitué N'IMPORTE OÙ dans la ligne
@@ -334,7 +334,7 @@ exec bash                        # remplace le processus : état neuf
 exec zsh                         # idem sous zsh
 ```
 
-État attendu : même terminal, même répertoire courant, aucune trace de la
+État attendu : même terminal, même répertoire courant, aucune trace de la
 session précédente. Les tâches en arrière-plan survivent au remplacement mais
 sortent de la table des jobs : vérifier avec `jobs` avant.
 
@@ -353,7 +353,7 @@ export VAR=valeur                # exportée aux enfants
 VAR=valeur commande              # uniquement pour cette commande
 ```
 
-Ajout au PATH sans doublon, rechargeable sans gonfler la variable :
+Ajout au PATH sans doublon, rechargeable sans gonfler la variable :
 
 ```bash
 path_prepend() {
@@ -377,7 +377,7 @@ typeset -U path
 path=("$HOME/.local/bin" /usr/local/bin $path)
 ```
 
-État attendu : le répertoire apparaît une seule fois en tête de `$PATH`, même
+État attendu : le répertoire apparaît une seule fois en tête de `$PATH`, même
 après plusieurs rechargements. Toujours réinclure `$PATH` dans une affectation
 directe, sous peine de perdre l'accès aux commandes système. Pour une unité
 systemd, utiliser `Environment=` ; pour cron, définir les variables en tête de
@@ -396,7 +396,7 @@ x=${ ls | wc -l; }                      # 5.3+ : sans fork, shell courant
 ${| read -r ligne < fichier; }          # 5.3+ : résultat dans REPLY
 ```
 
-État attendu : `$(...)` capture du texte, `<(...)` fournit un chemin de fichier
+État attendu : `$(...)` capture du texte, `<(...)` fournit un chemin de fichier
 virtuel, `${ ...; }` fait la même chose que `$(...)` sans créer de sous-shell.
 Sous Bash 5.2, cette dernière forme échoue avec « bad substitution » : vérifier
 `bash --version` avant de l'employer dans un fichier partagé.
@@ -434,7 +434,7 @@ sudo visudo -f /etc/sudoers.d/deploy    # fichier modulaire dédié
 # deploy ALL=(ALL) NOPASSWD: /usr/bin/systemctl restart nginx
 ```
 
-État attendu : la commande s'exécute avec les privilèges voulus et l'appel est
+État attendu : la commande s'exécute avec les privilèges voulus et l'appel est
 journalisé. `visudo` refuse d'enregistrer un fichier dont la syntaxe est
 invalide, ce qui évite de verrouiller l'accès root.
 
@@ -483,7 +483,7 @@ commande interne               enable -n nom            disable nom
 chemin, mais le mauvais        homonyme dans le PATH : lire l'ordre complet
 ```
 
-Dans les 2 cas, retirer aussi la ligne du fichier de configuration : sans
+Dans les 2 cas, retirer aussi la ligne du fichier de configuration : sans
 cela, le masquage revient au prochain terminal.
 
 Si la commande est correcte mais introuvable : vérifier que le répertoire est
@@ -519,7 +519,7 @@ add-zsh-hook precmd ma_fonction  # idempotent : n'ajoute pas deux fois
 print -l -- $precmd_functions    # état réel des hooks
 ```
 
-Correction durable dans le fichier de configuration bash : nommer la fonction et
+Correction durable dans le fichier de configuration bash : nommer la fonction et
 tester son appartenance avant d'ajouter.
 
 ```bash
@@ -582,7 +582,7 @@ shopt -s expand_aliases          # en tête du script, AVANT de sourcer les alia
 # Mieux : remplacer l'alias par une fonction, développée partout
 ```
 
-Vérifié : le même script affiche « ALIAS » sous zsh et « command not found »
+Vérifié : le même script affiche « ALIAS » sous zsh et « command not found »
 sous bash.
 
 ### Variables perdues après une boucle « while read » dans un pipe
@@ -646,7 +646,7 @@ apt changelog sudo | head -20            # Debian et Ubuntu
 rpm -q --changelog sudo | head -20       # RHEL et Fedora
 ```
 
-État attendu : le journal mentionne la CVE-2026-35535 ou le correctif du mailer.
+État attendu : le journal mentionne la CVE-2026-35535 ou le correctif du mailer.
 Contournement tant que le paquet n'est pas à jour, en désactivant le mailer :
 
 ```bash
@@ -739,7 +739,7 @@ sudo -l                          # « syntax error » : sudoers est cassé
 echo "$PATH"                     # vide ou sans /usr/bin : PATH cassé
 ```
 
-**4. Isoler.** Si l'élévation est perdue, ne pas se déconnecter : la session
+**4. Isoler.** Si l'élévation est perdue, ne pas se déconnecter : la session
 authentifiée en cours est la dernière voie d'accès.
 
 **5. Escalader.** Sans accès root et sans session de secours, passer au
@@ -757,7 +757,7 @@ zsh -n ~/.zshrc                  # valide la syntaxe sans exécuter
 bash -n ~/.bashrc                # idem
 ```
 
-Depuis un autre shell, si le shell de connexion lui-même est cassé :
+Depuis un autre shell, si le shell de connexion lui-même est cassé :
 `chsh -s /bin/bash` rétablit un shell fonctionnel sans toucher aux fichiers.
 
 ### Cas : PATH cassé, plus aucune commande ne répond
@@ -771,7 +771,7 @@ hash -r                          # bash
 rehash                           # zsh
 ```
 
-### Cas : sudoers invalide, sudo refuse de fonctionner
+### Cas : sudoers invalide, sudo refuse de fonctionner
 
 `visudo` empêche ce cas à l'écriture. Il survient après une édition directe.
 Ordre de tentative, du moins destructeur au plus lourd :
@@ -840,7 +840,7 @@ whence -a sudo                   # équivalent zsh
 echo "$PATH"                     # les répertoires système sont présents
 ```
 
-État attendu : les 4 commandes répondent sans erreur, `sudo -l` liste les
+État attendu : les 4 commandes répondent sans erreur, `sudo -l` liste les
 autorisations, `$PATH` contient `/usr/bin`.
 
 ---
@@ -866,7 +866,7 @@ for f in ~/.bashrc ~/.zshrc ~/.config/zsh/aliases.zsh; do
 done
 ```
 
-Un contrôle de syntaxe avant `exec zsh` évite le shell qui refuse de démarrer :
+Un contrôle de syntaxe avant `exec zsh` évite le shell qui refuse de démarrer :
 c'est la précaution la moins chère du corpus.
 
 ---

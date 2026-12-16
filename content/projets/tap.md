@@ -14,9 +14,9 @@ draft: false
 
 TAP est une plateforme de régulation de transport pour les sociétés de taxis conventionnés CGSS à La Réunion.
 
-TAP remplace des tableaux Excel et une gestion papier par un outil web. Une régulatrice y organise les trajets médicaux de ses patients, suit la facturation, reste conforme à la réglementation sur les données de santé. Le projet est aujourd'hui fonctionnel et sécurisé ; sa mise en production dépend d'une décision commerciale de l'entreprise, pas d'un point technique restant à finir.
+TAP remplace des tableaux Excel et une gestion papier par un outil web, où une régulatrice organise les trajets médicaux de ses patients, suit la facturation, reste conforme à la réglementation sur les données de santé. Le projet est aujourd'hui fonctionnel et sécurisé ; sa mise en production dépend d'une décision commerciale de l'entreprise, pas d'un point technique restant à finir.
 
-Un même fait commande tout ce qui suit : j'ai porté ce projet comme unique informaticien du service. Chaque arbitrage d'architecture, chaque politique de sécurité, chaque renoncement de périmètre m'est revenu. J'ai tranché avant d'écrire mes décisions pour qu'elles tiennent au-delà de ma mémoire et qu'un successeur puisse reprendre sans moi.
+Un même fait commande tout ce qui suit : j'ai porté ce projet comme unique informaticien du service. Chaque arbitrage d'architecture, chaque politique de sécurité, chaque renoncement de périmètre m'est revenu. J'ai tranché avant d'écrire mes décisions pour qu'elles tiennent au-delà de ma mémoire et qu'un successeur puisse reprendre sans moi.
 
 ---
 
@@ -24,7 +24,7 @@ Un même fait commande tout ce qui suit : j'ai porté ce projet comme unique inf
 
 À La Réunion, les sociétés de transport conventionnées CGSS assurent des trajets médico-sociaux pour des milliers de patients. Ce quotidien s'accompagne de contraintes fortes. Une régulatrice y passe 8 heures par jour, 220 jours par an, à gérer les appels, les affectations et les tournées, sur un terrain qui ne pardonne rien : routes sinueuses, temps de trajet imprévisibles, zones sans réseau. S'y ajoute la sensibilité des données manipulées : patients, prescriptions, traçabilité des transports. Les outils à disposition, eux, se limitent le plus souvent à des tableaux Excel, à des carnets et à une logistique tenue à la main.
 
-Pendant des années, ces sociétés ont fonctionné ainsi : la productivité en a pâti. Mon chef m'a confié le sujet dans ce contexte, avec un **cahier des charges** qui en posait les bases : périmètre fonctionnel, exigences réglementaires, contraintes techniques, hébergement envisagé. Le choix de m'y atteler ne m'appartenait pas. Ce qui relevait de moi, c'était la manière de le mener : la démarche, les décisions d'architecture, la méthode de travail avec l'IA. C'est ce processus, du cahier des charges jusqu'à l'hébergement, que je détaille ici.
+Pendant des années, ces sociétés ont fonctionné ainsi, au point que la productivité en a pâti. Mon chef m'a confié le sujet dans ce contexte, avec un **cahier des charges** qui en posait les bases : périmètre fonctionnel, exigences réglementaires, contraintes techniques, hébergement envisagé. Le choix de m'y atteler ne m'appartenait pas, tandis que la manière de le mener relevait entièrement de moi : la démarche, les décisions d'architecture, la méthode de travail avec l'IA. C'est ce processus, du cahier des charges jusqu'à l'hébergement, que je détaille ici.
 
 ---
 
@@ -68,7 +68,7 @@ Les patients, les courses et les montants affichés sont fictifs, générés pou
 
 ## Le choix de la stack
 
-Le premier arbitrage portait sur les outils. J'ai retenu un critère unique : ne rien choisir dont je serais incapable de diagnostiquer une panne.
+Le premier arbitrage portait sur les outils, où j'ai retenu un critère unique : ne rien choisir dont je serais incapable de diagnostiquer une panne.
 
 | Couche | Détail |
 |---|---|
@@ -93,11 +93,11 @@ Le projet a démarré avec un **cahier des charges** qui définissait :
 
 Le CLAUDE.md a été ma boussole. À chaque choix technique, à chaque compromis, je revenais au cahier des charges pour vérifier que je restais dans le cadre défini.
 
-Ce cahier des charges n'était pas de moi. Il avait été rédigé avec l'aide de l'IA par une personne solide sur le fond métier, réglementaire, opérationnel, mais sans formation technique. Le dimensionnement d'infrastructure qui en ressortait visait large, pensé pour une échelle que le projet n'a pas vocation à atteindre avant longtemps. Une partie de mon travail a consisté à reprendre ce cadrage à mesure que je découvrais le besoin. Il s'agissait d'aligner l'infrastructure sur l'usage effectif plutôt que sur ce qu'un outil de génération suggère sans le filtre d'une expertise technique. Le cahier des charges a posé le cap ; l'ajuster à la réalité du terrain a fait partie du travail.
+Ce cahier des charges venait d'ailleurs : il avait été rédigé avec l'aide de l'IA par une personne solide sur le fond métier, réglementaire, opérationnel, mais sans formation technique. Le dimensionnement d'infrastructure qui en ressortait visait donc large, pensé pour une échelle que le projet n'a pas vocation à atteindre avant longtemps. Une partie de mon travail a consisté à reprendre ce cadrage à mesure que je découvrais le besoin. Il s'agissait d'aligner l'infrastructure sur l'usage effectif plutôt que sur ce qu'un outil de génération suggère sans le filtre d'une expertise technique. Le cahier des charges a posé le cap ; l'ajuster à la réalité du terrain a fait partie du travail.
 
 ### Les ADR : documenter la pensée
 
-J'ai documenté chaque décision d'architecture dans des ADR (*Architecture Decision Records*). La structure est toujours la même : **Contexte → Décision → Conséquences**.
+J'ai documenté chaque décision d'architecture dans des ADR (*Architecture Decision Records*), dont la structure est toujours la même : **Contexte → Décision → Conséquences**.
 
 - **ADR-001** : Monorepo avec Turborepo.
 - **ADR-002** : Multi-tenant via Supabase RLS et `organization_id`.
@@ -106,13 +106,13 @@ J'ai documenté chaque décision d'architecture dans des ADR (*Architecture Deci
 - **ADR-010** : Solveur de tournées, d'un microservice Python à une heuristique TypeScript native.
 - **ADR-012** : MapLibre + PMTiles pour le rendu carte.
 
-Les ADR ne sont pas là pour faire joli. Quand je suis revenu sur un choix 3 mois plus tard, ils m'ont rappelé pourquoi j'avais pris telle direction, quelles alternatives j'avais écartées, quelles conséquences j'avais anticipées. C'est un outil que je ne pensais pas utile. Je ne peux plus l'ignorer aujourd'hui.
+Ces fiches ont servi dès que je suis revenu sur un choix 3 mois plus tard : elles m'ont rappelé pourquoi j'avais pris telle direction, quelles alternatives j'avais écartées, quelles conséquences j'avais anticipées. C'est un outil que je ne croyais pas utile ; je ne m'en passe plus.
 
 ### ADR-010 : du microservice Python à l'heuristique maison
 
 La première version du solveur de tournées était un microservice Python utilisant **OR-Tools**, la bibliothèque d'optimisation combinatoire de Google, capable de résoudre des problèmes de type PDPTW (*Pickup & Delivery with Time Windows*). Sur le papier, l'outil était le bon choix technique.
 
-Le déployer en serverless sur Vercel a posé un problème. 2 facteurs se sont combinés. Le binaire OR-Tools pèse environ 75 Mo, d'où des démarrages à froid trop lents pour le temps de réponse qu'attend une régulatrice. S'y ajoutait un problème de routage entre les 2 runtimes du même projet. Next.js renvoyait sa propre erreur 404 avant même que Vercel aiguille la requête vers la fonction Python. L'endpoint de santé `/api/solver/health` ne répondait jamais, comme si la fonction n'existait pas. J'ai tenté 5 corrections, chacune plausible et chacune sans effet sur le symptôme.
+Le déployer en serverless sur Vercel a posé un problème où 2 facteurs se sont combinés. Le binaire OR-Tools pèse environ 75 Mo, d'où des démarrages à froid trop lents pour le temps de réponse qu'attend une régulatrice. S'y ajoutait un problème de routage entre les 2 runtimes du même projet. Next.js renvoyait sa propre erreur 404 avant même que Vercel aiguille la requête vers la fonction Python. L'endpoint de santé `/api/solver/health` ne répondait jamais, comme si la fonction n'existait pas. J'ai tenté 5 corrections, chacune plausible et chacune sans effet sur le symptôme.
 
 - Exclure la route dans le middleware.
 - Retirer un préfixe dupliqué du routeur FastAPI.
@@ -120,33 +120,33 @@ Le déployer en serverless sur Vercel a posé un problème. 2 facteurs se sont c
 - Ajouter des règles de réécriture Next.js.
 - Reprendre l'ordre des couches d'authentification.
 
-La cause est le diagnostic à distance : sans accès aux journaux du tableau de bord Vercel, je ne voyais pas où la requête se perdait.
+Aucune ne pouvait aboutir, faute de pouvoir observer : sans accès aux journaux du tableau de bord Vercel, je ne voyais pas où la requête se perdait.
 
-J'ai alors regardé comment VROOM et KaRRi, 2 projets libres de référence en optimisation de tournées, hébergent leur solveur. Aucun ne tourne en serverless. Tous emploient un conteneur qui reste actif en permanence, ce qui déplaçait le problème de la configuration vers l'architecture. J'allais à contre-courant d'un pattern que la communauté avait déjà écarté pour de bonnes raisons.
+J'ai ensuite regardé comment VROOM et KaRRi, 2 projets libres de référence en optimisation de tournées, hébergent leur solveur. Aucun ne tourne en serverless. Tous emploient un conteneur qui reste actif en permanence, ce qui déplaçait le problème de la configuration vers l'architecture. J'allais à contre-courant d'un pattern que la communauté avait déjà écarté pour de bonnes raisons.
 
-En reprenant le problème à froid, un fait a changé la donne : le volume réel de courses à optimiser est de quelques dizaines par jour, très loin de l'échelle pour laquelle OR-Tools est pensé. Le besoin se prêtait à plus simple. Des horaires de dialyse reviennent plusieurs fois par semaine et ne bougent presque pas. Une heuristique en 2 temps suffit : regrouper par compatibilité d'horaires avant d'appliquer le plus proche voisin sur une distance à vol d'oiseau corrigée. Le résultat reste très proche de l'optimum, sans les contraintes d'hébergement d'un binaire lourd.
+En reprenant le problème à froid, un fait a changé la donne : le volume réel de courses à optimiser est de quelques dizaines par jour, très loin de l'échelle pour laquelle OR-Tools est pensé. Des horaires de dialyse reviennent par ailleurs plusieurs fois par semaine et ne bougent presque pas, si bien qu'une heuristique en 2 temps suffit : regrouper par compatibilité d'horaires avant d'appliquer le plus proche voisin sur une distance à vol d'oiseau corrigée. Le résultat reste très proche de l'optimum, sans les contraintes d'hébergement d'un binaire lourd.
 
 J'ai donc supprimé le microservice Python et réimplémenté le solveur en TypeScript natif, directement dans l'application. Résultat : un calcul qui prenait 1 à 3 secondes de cold start (avec un plafond de 30 secondes en cas d'échec) se fait désormais en quelques millisecondes, sans service à héberger ni facturer séparément. Le compromis assumé, c'est un plan légèrement moins optimal qu'un vrai solveur combinatoire sur des cas de figure complexes ; à l'échelle réelle du projet, l'écart est marginal. L'interface expose d'ailleurs ces indicateurs comme des estimations, pas comme des valeurs garanties.
 
 ### Position des chauffeurs : pointage plutôt que suivi continu
 
-La carte des chauffeurs n'affiche pas de flux GPS animé, pour une raison technique dure. La capture de position continue n'est pas fiable dans une application web installable : elle s'interrompt dès que le chauffeur ouvre une application de navigation ou éteint son écran. Le système capture donc la position aux évènements qui comptent (prise en charge, dépose) et l'affiche avec son âge. Simuler un direct qu'il ne peut pas garantir serait pire.
+La carte des chauffeurs n'affiche pas de flux GPS animé, pour une raison technique dure. La capture de position continue n'est pas fiable dans une application web installable, puisqu'elle s'interrompt dès que le chauffeur ouvre une application de navigation ou éteint son écran. Le système capture donc la position aux évènements qui comptent (prise en charge, dépose) et l'affiche avec son âge. Simuler un direct qu'il ne peut pas garantir serait pire.
 
-C'est un principe assumé dans la conception : ne jamais afficher une position comme « en direct » si elle ne l'est pas. Le badge « DÉMO » et la mention « vu il y a X min » sont dans l'interface elle-même, visibles sur les captures.
+C'est un principe assumé dans la conception : ne jamais afficher une position comme « en direct » si elle ne l'est pas. Le badge « DÉMO » et la mention « vu il y a X min » sont dans l'interface elle-même, visibles sur les captures.
 
 ### La discipline du périmètre : savoir différer
 
 2 autres ADR illustrent le même réflexe : ne pas construire ce qui n'est pas encore nécessaire.
 
-Le fournisseur SMS retenu au départ, Twilio, posait un problème de conformité. Société américaine soumise au CLOUD Act, pour des messages qui relèvent indirectement de la donnée de santé par leur contenu. Changer de prestataire dans l'urgence aurait immobilisé le reste : l'intégration est donc passée derrière un adaptateur remplaçable. La bascule vers un fournisseur européen se fera sans toucher à la logique métier.
+Le fournisseur SMS retenu au départ, Twilio, posait en revanche un problème de conformité. Société américaine soumise au CLOUD Act, pour des messages qui relèvent indirectement de la donnée de santé par leur contenu. Changer de prestataire dans l'urgence aurait immobilisé le reste, d'où l'intégration derrière un adaptateur remplaçable. La bascule vers un fournisseur européen se fera sans toucher à la logique métier.
 
-Le portail B2B multi-tenant prévu pour les donneurs d'ordres (hôpitaux, cliniques) a été purement différé. Le construire avant d'avoir validé le produit avec un premier client réel immobilisait du temps sur une brique qu'aucun parcours métier actuel ne requiert.
+Le portail B2B multi-tenant prévu pour les donneurs d'ordres (hôpitaux, cliniques) a été purement différé. Le construire avant d'avoir validé le produit avec un premier client réel aurait en effet immobilisé du temps sur une brique qu'aucun parcours métier actuel ne requiert.
 
 ---
 
 ## La sécurité : une exigence qui structure tout
 
-Je signe seul les politiques de sécurité, alors je les écris comme si quelqu'un devait les auditer. TAP manipule des données de santé. L'article 9 du RGPD interdit leur traitement sauf fondement juridique spécifique. Cette contrainte a guidé chaque choix d'architecture, chaque ligne de code, chaque décision d'infrastructure.
+Je signe seul les politiques de sécurité, alors je les écris comme si quelqu'un devait les auditer. TAP manipule des données de santé, or l'article 9 du RGPD en interdit le traitement sauf fondement juridique spécifique. Cette contrainte a guidé chaque choix d'architecture, chaque ligne de code, chaque décision d'infrastructure.
 
 J'ai adopté une approche de **sécurité par la conception** (*security by design*), en superposant plusieurs couches de protection.
 
@@ -164,7 +164,7 @@ Pas de `NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY`. Pas de clé dure. Pas de comprom
 
 ### Row Level Security (RLS) : la porte d'entrée obligatoire
 
-Supabase expose la base de données directement via l'API. Sans RLS, n'importe qui avec la clé `anon` peut lire ou modifier toutes les tables. J'ai donc **activé RLS sur chaque table**.
+Supabase expose la base de données directement via l'API, de sorte que sans RLS, n'importe qui disposant de la clé `anon` peut lire ou modifier toutes les tables. J'ai donc **activé RLS sur chaque table**.
 
 ```sql
 alter table public.organizations enable row level security;
@@ -174,7 +174,7 @@ alter table public.rides enable row level security;
 alter table public.rides force row level security;
 ```
 
-Avec RLS activé et sans politiques définies, une table est complètement inaccessible. C'est le comportement par défaut que j'ai choisi : rien n'est accessible tant que je n'ai pas explicitement défini qui peut accéder à quoi. Sur les tables métier, je force en plus la sécurité au niveau des lignes avec `FORCE ROW LEVEL SECURITY`. Une requête qui passerait par le propriétaire de la table reste alors soumise aux politiques. Cela ferme la porte à un bug applicatif qui emploierait `service_role` par erreur côté client.
+Avec RLS activé et sans politiques définies, une table est complètement inaccessible : c'est bien le comportement par défaut que j'ai choisi : rien n'est accessible tant que je n'ai pas explicitement défini qui peut accéder à quoi. Sur les tables métier, je force en plus la sécurité au niveau des lignes avec `FORCE ROW LEVEL SECURITY`. Une requête qui passerait par le propriétaire de la table reste alors soumise aux politiques, ce qui ferme la porte à un bug applicatif qui emploierait `service_role` par erreur côté client.
 
 ### Politiques RLS : des règles granulaires
 
@@ -214,7 +214,7 @@ if new.role is distinct from old.role then
 end if;
 ```
 
-Les politiques RLS ajoutent implicitement des clauses `WHERE` à chaque requête. C'est la base de données qui applique les règles d'accès, pas le code applicatif. Un bug dans l'application ne peut pas contourner ces contrôles.
+Les politiques RLS ajoutent implicitement des clauses `WHERE` à chaque requête. C'est la base de données qui applique les règles d'accès, pas le code applicatif, si bien qu'un bug dans l'application ne peut pas contourner ces contrôles.
 
 ### Authentification et sessions
 
@@ -247,7 +247,7 @@ OVHCloud héberge les serveurs en France, ce qui évite tout transfert de donné
 
 ## Construire le contexte : la vraie valeur ajoutée
 
-Le code généré par l'IA est la partie la plus rapide du travail. Le temps est passé ailleurs : à construire le contexte qui l'entoure.
+Le code généré par l'IA est la partie la plus rapide du travail, tandis que le temps passe ailleurs : à construire le contexte qui l'entoure.
 
 ### Le CLAUDE.md : le cerveau partagé
 
@@ -259,7 +259,7 @@ Le fichier `CLAUDE.md` a été un travail considérable. Il décrit :
 - Les bonnes pratiques du projet (TypeScript, Tailwind, sécurité).
 - Les décisions clés et leur justification.
 
-Son importance tient à ce qu'il **donne le contexte à Claude**. Quand je demande une nouvelle fonctionnalité, l'architecture du projet est déjà en mémoire : rien ne repart de zéro.
+Son importance tient à ce qu'il **donne le contexte à Claude** : quand je demande une nouvelle fonctionnalité, l'architecture du projet est déjà en mémoire, donc rien ne repart de zéro.
 
 C'est la différence entre « avoir un assistant qui code » et « avoir un outil qui comprend le projet ». Le CLAUDE.md transforme l'IA d'un générateur de code en un outil de conception.
 
@@ -279,7 +279,7 @@ Décider seul demande un contradicteur : je m'en suis fabriqué un. J'ai utilis
 6. Je relis : chaque ligne, chaque fonction, chaque structure.
 7. Je reconduis : je reprends ce qui est bon, je modifie ce qui ne l'est pas.
 
-Ce cycle m'a permis d'avancer à un rythme que je n'aurais jamais atteint seul, même si c'est toujours moi qui garde la main sur les décisions.
+Ce cycle m'a permis d'avancer à un rythme que je n'aurais jamais atteint seul, bien que la main sur les décisions me revienne du début à la fin.
 
 ### Trouver les points de friction
 
@@ -289,11 +289,11 @@ Mon vrai travail a consisté à **découvrir les points de friction** :
 - Elle propose une logique d'affectation. Tient-elle la route dans tous les cas ?
 - Elle suggère un pattern d'authentification. Est-il compatible avec la RLS ?
 
-Je suis seul à pouvoir poser ces questions. Le projet, son contexte et son cahier des charges, je les connais mieux que ce que l'IA peut en déduire : elle ne les voit pas venir.
+Je suis seul à pouvoir poser ces questions, puisque je connais le projet, son contexte et son cahier des charges mieux que ce que l'IA peut en déduire : elle ne les voit pas venir.
 
 ### S'appuyer sur les patterns connus plutôt que réinventer
 
-Le socle technique de TAP (Next.js 15, React, Supabase) est largement documenté, avec des patterns éprouvés pour la plupart des situations courantes. Je ne les invente pas. Ma part est de les reconnaître, de vérifier qu'ils s'appliquent à TAP et de les intégrer sans les déformer. L'IA générative est particulièrement utile pour dérouler un pattern connu et en proposer un squelette de code ; mon travail consiste à :
+Le socle technique de TAP (Next.js 15, React, Supabase) est largement documenté, avec des patterns éprouvés pour la plupart des situations courantes. Je ne les invente donc pas : ma part est de les reconnaître, de vérifier qu'ils s'appliquent à TAP et de les intégrer sans les déformer. L'IA générative est particulièrement utile pour dérouler un pattern connu et en proposer un squelette de code ; mon travail consiste à :
 
 - Comprendre ce que le pattern proposé fait, avant de l'accepter.
 - Vérifier qu'il correspond au contexte de TAP (temporalité, données de santé, RGPD).
@@ -303,15 +303,15 @@ L'IA propose le squelette ; à moi ensuite d'en juger la pertinence et d'assemb
 
 ### Le skill pour la documentation
 
-J'ai développé un **skill Claude** pour produire de la documentation au format DOCX. Il prend le code, les ADR, le contexte et génère une documentation structurée, prête à être partagée avec l'équipe ou le chef de projet.
+J'ai développé un **skill Claude** pour produire de la documentation au format DOCX. Il prend le code, les ADR et le contexte pour en tirer une documentation structurée, prête à être partagée avec l'équipe ou le chef de projet.
 
-La documentation est le ciment du projet. Sans elle, le code devient vite incompréhensible.
+La documentation est le ciment du projet, sans quoi le code devient vite incompréhensible.
 
 ---
 
 ## L'observation terrain : la dernière pièce
 
-J'ai gardé une décision pour la fin, celle du moment où regarder le terrain. Contrairement au « design thinking », je n'ai pas commencé par observer les régulatrices. Le projet a été construit à partir du cahier des charges, des spécifications recueillies, de la documentation réglementaire, de ma connaissance des systèmes de régulation.
+J'ai gardé une décision pour la fin, celle du moment où regarder le terrain. Contrairement au « design thinking », je n'ai pas commencé par observer les régulatrices : le projet a d'abord été construit à partir du cahier des charges, des spécifications recueillies, de la documentation réglementaire, de ma connaissance des systèmes de régulation.
 
 L'observation terrain est **la dernière pièce**. Elle viendra après le déploiement :
 
@@ -362,7 +362,7 @@ L'enseignement tient en une ligne. Il aurait fallu consigner l'avancement au fil
 
 Un dossier de planification est versionné avec le reste du code, tenu à jour au fil des sessions avec Claude Code, en complément du `CLAUDE.md` et des ADR. Il n'a rien d'un journal de bord parfait. Il m'évite de reconstruire l'état du projet de mémoire à chaque point d'étape.
 
-Une raison plus terre-à-terre a pesé sur le choix de Vercel. Mon chef n'est pas développeur : il ne peut pas juger l'avancement en lisant du code. À chaque changement poussé sur le dépôt, Vercel déploie une préversion accessible par simple lien. Il voit l'état réel de l'application sans rien installer ni comprendre la stack technique. Bien qu'absent des ADR, ce mécanisme est devenu de fait mon principal outil de reporting visuel au quotidien.
+Une raison plus terre-à-terre a pesé sur le choix de Vercel. Mon chef n'est pas développeur : il ne peut pas juger l'avancement en lisant du code. À chaque changement poussé sur le dépôt, Vercel déploie une préversion accessible par simple lien. Il voit l'état réel de l'application sans rien installer ni comprendre la stack technique. Bien qu'absent des ADR, ce mécanisme est devenu de fait mon principal outil de reporting visuel au quotidien.
 
 ---
 
@@ -374,7 +374,7 @@ Le socle technique de TAP est posé : sécurité, architecture, cœur fonctionn
 
 ## En résumé
 
-TAP est un projet livrable : le cahier des charges vient d'une entreprise, les utilisateurs cibles sont identifiés et les contraintes ne se négocient pas. Ce sont des données de santé, soumises au RGPD et rattachées à une géographie précise. La sécurité est donc une donnée de départ, pas une finition. L'IA génère, je relis et je reconduis. Ce qui fait la différence tient dans le contexte qu'elle reçoit, documenté dans le CLAUDE.md et les ADR.
+TAP est un projet livrable : le cahier des charges vient d'une entreprise, les utilisateurs cibles sont identifiés et les contraintes ne se négocient pas. Ce sont des données de santé, soumises au RGPD et rattachées à une géographie précise. La sécurité est donc une donnée de départ, pas une finition. L'IA génère, je relis et je reconduis. Ce qui fait la différence tient dans le contexte qu'elle reçoit, documenté dans le CLAUDE.md et les ADR.
 
 ---
 

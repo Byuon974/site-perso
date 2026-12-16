@@ -34,7 +34,7 @@ aspirer URL                    rendre capture.warc.gz
 
 `aspirer URL | rendre` enchaîne les 2 : le premier écrit le chemin de l'archive sur sa sortie standard, le second le lit sur son entrée. Rien d'autre ne les relie.
 
-Ce contrat a une conséquence pratique qui vaut l'effort. Quand un rendu sort mal, on corrige `rendre` et on rejoue, sans toucher au site. Une page capturée en 2026 se rendra encore dans 5 ans, avec un meilleur outil, sans que le site ait besoin d'exister.
+Ce contrat a une conséquence pratique qui vaut l'effort : quand un rendu sort mal, on corrige `rendre` et on rejoue, sans toucher au site. Une page capturée en 2026 se rendra encore dans 5 ans, avec un meilleur outil, sans que le site ait besoin d'exister.
 
 ---
 
@@ -42,7 +42,7 @@ Ce contrat a une conséquence pratique qui vaut l'effort. Quand un rendu sort ma
 
 Un dossier de fichiers garde ce que le serveur a envoyé. Un WARC garde aussi **comment il l'a envoyé** : la requête, les en-têtes de réponse, le code HTTP, l'empreinte sha1 de chaque ressource, l'adresse IP qui a répondu, l'horodatage.
 
-Cette différence paraît théorique jusqu'au premier échec. Une page qui rend 200 avec un corps de 12 kilo-octets et 14 scripts n'est pas une page vide : c'est une page de défi qui attend un navigateur. Sans les en-têtes, les 2 cas se ressemblent et l'on soupçonne son propre lecteur.
+Cette différence paraît théorique jusqu'au premier échec, où une page qui rend 200 avec un corps de 12 kilo-octets et 14 scripts n'est pas une page vide : c'est une page de défi qui attend un navigateur. Sans les en-têtes, les 2 cas se ressemblent et l'on soupçonne son propre lecteur.
 
 Le format a aussi un coût, que la mesure a imposé de traiter. **Un WARC garde la réponse telle quelle, compression comprise.** Un site peut servir en gzip sans qu'on le demande ; le document reste alors illisible dans l'archive tant qu'on ne décompresse pas à la lecture. `rendre` lit donc l'en-tête `Content-Encoding` de chaque enregistrement avant de décoder.
 
@@ -54,7 +54,7 @@ Un détail d'interopérabilité du même ordre : **wget écrit l'adresse cible 
 
 `aspirer` s'appuie sur wget, qui sait écrire du WARC. Une seconde passe lui donne ce qu'il ne voit pas.
 
-wget suit les attributs qu'une page déclare normalement : `src`, `href`, `srcset`. Le web moderne cache ses adresses ailleurs :
+wget suit les attributs qu'une page déclare normalement : `src`, `href`, `srcset`. Or le web moderne cache ses adresses ailleurs :
 
 - dans des attributs `data-*`, pour les images chargées à la demande ;
 - dans un `srcset` dont wget ne prend qu'un candidat, pas tous ;
@@ -73,7 +73,7 @@ Trois réglages viennent d'échecs, chacun payé une fois :
   rend 403 ne regarde pas que l'agent utilisateur, il attend les `Sec-Fetch-*`
   qu'un navigateur envoie toujours.
 
-Ce dernier réglage n'est pas le défaut. Se présenter comme un navigateur quand on n'en est pas un relève du contournement : l'option existe, elle se demande, l'en-tête `warcinfo` de l'archive consigne qu'elle a servi.
+Ce dernier réglage reste désactivé par défaut, car se présenter comme un navigateur quand on n'en est pas un relève du contournement : l'option existe, elle se demande, l'en-tête `warcinfo` de l'archive consigne qu'elle a servi.
 
 ---
 
@@ -81,11 +81,11 @@ Ce dernier réglage n'est pas le défaut. Se présenter comme un navigateur quan
 
 C'est le cœur de `rendre`, la raison pour laquelle il n'a aucun sélecteur à maintenir.
 
-Le bloc à garder est **celui qui porte presque tout le texte**. L'outil mesure la longueur du texte de chaque conteneur, prend le plus gros, descend tant qu'un enfant en porte au moins 90 % sans perdre de tableau ni d'image. La descente s'arrête dès qu'elle coûterait un élément : un `<div>` qui contient 95 % du texte mais pas le tableau de données n'est pas le bon bloc.
+Le bloc à garder est **celui qui porte presque tout le texte**, d'où la méthode : l'outil mesure la longueur du texte de chaque conteneur, prend le plus gros, descend tant qu'un enfant en porte au moins 90 % sans perdre de tableau ni d'image. La descente s'arrête dès qu'elle coûterait un élément : un `<div>` qui contient 95 % du texte mais pas le tableau de données n'est pas le bon bloc.
 
 Avant cette mesure, le chrome du site part. Retirer `<nav>`, `<header>`, `<footer>` et `<aside>` ne suffit pas : **les sites bâtissent leur chrome en div nommées** : un `<div class="commentthread_area">` survit à tous les retraits sémantiques. L'outil retire donc aussi les blocs dont la classe ou l'identifiant contient un mot de chrome, avec un garde-fou : un bloc qui porte plus du quart du texte de la page n'est pas du chrome, quel que soit son nom.
 
-Les images paresseuses demandent le même genre de recherche. Une `<img>` moderne n'a souvent pas de `src` utile : l'adresse est dans un `data-src`, un `data-srcset`, ou dans le `<source>` du `<picture>` qui l'entoure. Quand plusieurs tailles sont proposées, `rendre` prend la plus grande : c'est une archive, pas un affichage.
+Les images paresseuses demandent le même genre de recherche, puisqu'une `<img>` moderne n'a souvent pas de `src` utile : l'adresse est dans un `data-src`, un `data-srcset`, ou dans le `<source>` du `<picture>` qui l'entoure. Quand plusieurs tailles sont proposées, `rendre` prend la plus grande : c'est une archive, pas un affichage.
 
 ---
 
@@ -95,7 +95,7 @@ Un tableau de données écrit en `<div>` est fréquent et il résiste à toute c
 
 `rendre` les rétablit avant extraction, par 2 indices : le rôle ARIA déclaré (`role="table"`, `role="row"`, `role="cell"`), à défaut le dernier mot de la classe (`data-table`, `grid-row`, `col-cell`). Un conteneur qui porte le rôle de tableau et dont les descendants portent des rôles de ligne et de cellule redevient un vrai tableau.
 
-Les tableaux que le site sert lui-même passent par le même nettoyage, parce que rien ne dit qu'ils sont mieux formés. Et c'est là qu'une mesure a changé le code.
+Les tableaux que le site sert lui-même passent par le même nettoyage, parce que rien ne dit qu'ils sont mieux formés. C'est sur eux qu'une mesure a changé le code.
 
 ---
 
@@ -117,7 +117,7 @@ Un document tronqué qui sort avec un code de sortie zéro est le pire cas possi
 
 ## Échouer en nommant ce qu'on a reçu
 
-Quand l'extraction rend moins de 200 caractères, `rendre` ne livre pas un fichier vide. Il dit ce qu'il a lu :
+Quand l'extraction rend moins de 200 caractères, `rendre` dit plutôt ce qu'il a lu :
 
 ```
 ✗ https://exemple.invalid/page : moins de 200 caractères à rendre
@@ -145,7 +145,7 @@ Et quand une capture est interrompue, le dossier part avec elle. Un dossier sans
 
 ## lire, pour le cas où rien de tout cela n'est nécessaire
 
-Une documentation technique sert souvent déjà du markdown, à qui le demande. Mobiliser une capture WARC pour l'obtenir serait absurde.
+Une documentation technique sert souvent déjà du markdown, à qui le demande, si bien que mobiliser une capture WARC pour l'obtenir serait absurde.
 
 `lire` essaie donc 3 portes avant de convertir quoi que ce soit : l'adresse suffixée en `.md`, un en-tête `Accept: text/markdown`, enfin un `<link type="text/markdown">` déclaré par la page. Faute des 3, il convertit l'article par Pandoc.
 
@@ -189,3 +189,5 @@ Elle n'a rien pu faire sur ce qui s'observe. Que Pandoc 3.8 tronque là où 3.1 
 **Séparer selon ce qui coûte, pas selon les étapes.** Le réseau coûte, au site d'en face autant qu'à soi. Le disque ne coûte rien. Tout ce qui demande du jugement est passé du côté qui ne coûte rien, ce qui le rend reprenable à volonté.
 
 **Un échec muet coûte plus cher qu'un arrêt net.** Un document tronqué par Pandoc sans message, une capture vide prise pour une page vide, une image jamais demandée faute d'avoir lu le bon attribut : ces 3 défauts ont en commun de ne rien signaler. Le travail a consisté autant à les faire parler qu'à les corriger.
+
+Reste ce que le découpage rend possible et que je n'ai pas encore fait. Une archive prise aujourd'hui porte les octets, les en-têtes et les empreintes : elle se rendra dans 5 ans avec un meilleur extracteur, sur une page dont le site aura fermé. Le format a été choisi pour ça, la question ouverte est de savoir ce que je capture pendant qu'il en est encore temps.

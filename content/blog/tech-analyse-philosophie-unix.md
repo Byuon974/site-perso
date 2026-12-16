@@ -7,7 +7,7 @@ tags: ["unix", "linux", "philosophie", "scripts", "systemd"]
 categories: ["système"]
 ---
 
-Je me suis donné une règle, il y a quelques années : avant d'ajouter une dépendance, écrire ce qu'elle m'évite d'écrire. La plupart du temps, la réponse tient en quelques dizaines de lignes : la dépendance ne passe pas.
+Je me suis donné une règle, il y a quelques années : avant d'ajouter une dépendance, écrire ce qu'elle m'évite d'écrire. La plupart du temps, la réponse tient en quelques dizaines de lignes : la dépendance ne passe pas.
 
 Cette règle vient de la philosophie Unix. Elle a un coût que je paie à chaque projet et un rendement que je ne mesure que des mois plus tard. Ce qui suit est le relevé des 2, sur des outils que j'ai écrits.
 
@@ -15,23 +15,23 @@ Cette règle vient de la philosophie Unix. Elle a un coût que je paie à chaque
 
 ## Le bazar plutôt que la cathédrale
 
-Avant Unix, les systèmes d'exploitation ressemblaient à des cathédrales : monolithiques, propriétaires, coûteux et à peu près impossibles à bidouiller pour qui n'était pas dans le sérail.
+Avant Unix, les systèmes d'exploitation ressemblaient à des cathédrales : monolithiques, propriétaires, coûteux et à peu près impossibles à bidouiller pour qui n'était pas dans le sérail.
 
 Ken Thompson et Dennis Ritchie, les 2 ingénieurs à l'origine d'Unix, ont fait le pari inverse avec leurs collègues des Bell Labs : préférer le bazar à la cathédrale. Plutôt qu'un seul programme géant, un ensemble de petits outils. Chacun bon dans une seule tâche, tous pensés pour collaborer. Une idée simple, qui a tenu cinquante ans.
 
-La version qu'on cite partout tient en 3 règles, attribuées à Doug McIlroy : faire une chose et la faire bien, travailler ensemble, manipuler des flux textuels. Ce résumé est tardif : Peter Salus l'a formulé en 1994, Eric Raymond l'a repris en 2003.
+La version qu'on cite partout tient en 3 règles, attribuées à Doug McIlroy : faire une chose et la faire bien, travailler ensemble, manipuler des flux textuels. Ce résumé est tardif : Peter Salus l'a formulé en 1994, Eric Raymond l'a repris en 2003.
 
-L'original est de 1978, signé McIlroy, Pinson et Tague en avant-propos d'un numéro du *Bell System Technical Journal*. Il compte 4 points. Le deuxième est celui qu'on cite le moins alors qu'il porte tout le reste :
+L'original est de 1978, signé McIlroy, Pinson et Tague en avant-propos d'un numéro du *Bell System Technical Journal*. Il compte 4 points. Le deuxième est celui qu'on cite le moins alors qu'il porte tout le reste :
 
 > Partez du principe que la sortie de votre programme deviendra l'entrée d'un autre, encore inconnu. Ne l'encombrez pas d'informations parasites. Évitez les formats colonnaires rigides et les formats binaires. N'exigez pas de saisie interactive.
 
-4 phrases, écrites avant que la question se pose. Elles ne décrivent pas un style, elles décrivent un contrat.
+4 phrases, écrites avant même que la question se pose, qui décrivent un contrat plutôt qu'un style.
 
 ---
 
 ## Le contrat qui rend 2 programmes composables
 
-Écrire 2 programmes au lieu d'un ne suffit pas à les rendre composables. Il faut qu'ils respectent un contrat, tenu en 4 clauses qu'Unix a fixées il y a cinquante ans.
+Écrire 2 programmes au lieu d'un ne suffit pas à les rendre composables, car il faut encore qu'ils respectent un contrat, tenu en 4 clauses qu'Unix a fixées il y a cinquante ans.
 
 **La sortie standard porte la donnée et rien d'autre.** Un seul résultat, dans
 un format que le programme suivant sait lire. Dès qu'un message de confort s'y
@@ -47,9 +47,9 @@ if sys.stderr.isatty():
     pale, fin = "\033[2m", "\033[m"
 ```
 
-Sans ce test, les codes d'échappement partent dans le tube et salissent la donnée du suivant.
+Sans ce test, les codes d'échappement partent dans le tube, au point de salir la donnée du suivant.
 
-**Le code de retour porte le verdict.** 0 quand c'est fait, une valeur non nulle sinon, stable d'un outil à l'autre : 2 pour un mauvais usage, 127 pour une dépendance absente. Un appelant décide alors avec `&&` et `||`, sans lire un seul message.
+**Le code de retour porte le verdict.** 0 quand c'est fait, une valeur non nulle sinon, stable d'un outil à l'autre : 2 pour un mauvais usage, 127 pour une dépendance absente. Un appelant décide alors avec `&&` et `||`, sans lire un seul message.
 
 **Ce qui circule est un format documenté.** Un chemin, du texte, un fichier dont la spécification est publique. Jamais une structure interne, jamais un protocole maison.
 
@@ -67,19 +67,19 @@ C'est là que se trouve le vrai rendement. Le jour où je veux filtrer les captu
 
 ## Ce que la règle coûte
 
-Elle coûte du code que je n'aurais pas eu à écrire.
+Elle coûte d'abord du code que je n'aurais pas eu à écrire.
 
-Tenir la clause du format documenté m'a valu un parseur HTML de 80 lignes embarqué dans un script bash, là où une bibliothèque d'extraction aurait fait le travail en 3 lignes. Tenir celle de la sortie standard m'oblige à séparer ce que j'affiche de ce que je rends, alors qu'un seul `print` suffirait à me satisfaire sur le moment.
+Tenir la clause du format documenté m'a ainsi valu un parseur HTML de 80 lignes embarqué dans un script bash, là où une bibliothèque d'extraction aurait fait le travail en 3 lignes. Tenir celle de la sortie standard m'oblige à séparer ce que j'affiche de ce que je rends, alors qu'un seul `print` suffirait à me satisfaire sur le moment.
 
 Elle coûte aussi des fonctionnalités que je refuse. Une base de données qui me dispenserait de penser au format, un parallélisme dont le volume ne me donne pas besoin, une interface graphique pour un outil qui tourne une fois par semaine. Ces renoncements ne se voient pas. Ils se paient en temps, au moment précis où il aurait été plus rapide d'installer quelque chose.
 
-Elle coûte enfin une forme d'inconfort. Un outil qui fait une chose vous laisse faire le reste.
+Elle coûte enfin une forme d'inconfort, puisqu'un outil qui fait une chose vous laisse faire le reste.
 
 ---
 
 ## Ce qu'elle rend
 
-Le rendement arrive plus tard, sous 3 formes.
+Le rendement arrive en revanche plus tard, sous 3 formes.
 
 **La durée.** Mes plus vieux scripts ont 2 ans et tournent encore, à quelques retouches près, malgré les changements des sites qu'ils interrogent. Rien dans leur pile n'a eu besoin d'être migré, parce qu'il n'y a rien à migrer.
 
@@ -91,11 +91,11 @@ Le rendement arrive plus tard, sous 3 formes.
 
 ## Mesurer avant de construire
 
-La règle a une contrepartie, sans quoi elle devient un dogme : chercher ce qui existe déjà et le mesurer sur le cas réel.
+La règle a une contrepartie, sans quoi elle devient un dogme : chercher ce qui existe déjà et le mesurer sur le cas réel.
 
 Avant d'écrire l'extraction de `rendre`, j'ai passé la même page à trafilatura et à readability. Trafilatura en gardait 17 % du texte, readability 1 %. Ma méthode, qui retient le bloc le plus dense après avoir rétabli les `div` qui jouent le rôle de tableau, en garde 99 %.
 
-Sans ces 3 chiffres, je n'aurais eu qu'une préférence. Avec eux, j'ai une raison. Le jour où une bibliothèque fera mieux, le chiffre me le dira et je la prendrai.
+Sans ces 3 chiffres, je n'aurais eu qu'une préférence ; avec eux, j'ai une raison. Le jour où une bibliothèque fera mieux, le chiffre me le dira et je la prendrai.
 
 ---
 
@@ -106,19 +106,19 @@ En 1989, Richard Gabriel a formulé une thèse qui dérange, **« Worse is Bett
 - **« The Right Thing »** : la perfection théorique, la complétude à tout prix, l'idéal académique.
 - **« Worse is Better »** : la simplicité d'implémentation et la portabilité, quitte à laisser filer quelques cas non gérés.
 
-J'aurais parié que la première l'emporterait à long terme. C'est l'inverse qui s'est produit. Les machines Lisp, ces ordinateurs des années 1980 conçus pour exécuter Lisp jusque dans leur silicium, étaient supérieures à presque tous les égards. Ça n'a pas suffi.
+J'aurais parié que la première l'emporterait à long terme, alors que c'est l'inverse qui s'est produit. Les machines Lisp, ces ordinateurs des années 1980 conçus pour exécuter Lisp jusque dans leur silicium, étaient supérieures à presque tous les égards. Ça n'a pas suffi.
 
 L'explication tient en un mot : la diffusion. Un système suffisamment bon, facile à porter et à comprendre, se répand plus vite, atteint une masse critique et finit par s'imposer. Linux n'a pas gagné par une perfection d'architecture, son noyau monolithique ayant été critiqué par les puristes, mais par cette même capacité à être partout.
 
 Gabriel lui-même a fini par se contredire. En 2000, il a écrit la réfutation de son propre texte, « Worse Is Better Is Worse », sous un pseudonyme. Celui qui a nommé l'idée est aussi celui qui l'a attaquée le plus sérieusement, ce qui en dit long sur son statut : une observation, pas une loi.
 
-Je m'applique la thèse à moi-même. `aspirer` n'a pas de moteur JavaScript, donc il rate les pages qui construisent leur contenu au chargement. Il le déclare dans l'en-tête du WARC qu'il écrit, plutôt que de prétendre le contraire. Un script bash avec un trou documenté m'a rendu plus de service qu'un navigateur sans tête que je n'aurais jamais fini de configurer.
+Je m'applique d'ailleurs la thèse à moi-même : `aspirer` n'a pas de moteur JavaScript, donc il rate les pages qui construisent leur contenu au chargement. Il le déclare dans l'en-tête du WARC qu'il écrit, plutôt que de prétendre le contraire. Un script bash avec un trou documenté m'a rendu plus de service qu'un navigateur sans tête que je n'aurais jamais fini de configurer.
 
 ---
 
 ## L'IA n'a pas supprimé la chaîne
 
-Je code avec Claude Code au quotidien. L'objection est évidente : défendre les outils qui font une chose, en s'appuyant sur un outil généraliste qui prétend tout faire.
+Je code avec Claude Code au quotidien, d'où une objection évidente : défendre les outils qui font une chose, en s'appuyant sur un outil généraliste qui prétend tout faire.
 
 Elle ne tient pas, pour une raison qui est elle-même une règle d'Unix. L'IA
 produit du texte. Elle s'insère donc dans une chaîne, elle ne la remplace pas.
@@ -128,7 +128,7 @@ l'architecture.
 
 `aspirer` et `rendre` sont 2 programmes séparés parce que j'ai décidé qu'archiver et rendre lisible étaient 2 gestes de coût différent. Aucun assistant ne prend cette décision à ma place : il écrit très bien le programme unique que je ne veux pas.
 
-Ce que j'écris avant de générer, les contraintes et les décisions d'architecture consignées, sert exactement à ça : obtenir d'un outil non déterministe un résultat que je peux relire et reconduire. L'IA génère, je relis, je reconduis. La séparation du mécanisme et de la politique, vieille de cinquante ans, décrit assez bien la répartition.
+Ce que j'écris avant de générer, les contraintes et les décisions d'architecture consignées, sert exactement à ça : obtenir d'un outil non déterministe un résultat que je peux relire et reconduire. L'IA génère, je relis, je reconduis. La séparation du mécanisme et de la politique, vieille de cinquante ans, décrit assez bien la répartition.
 
 ---
 
@@ -144,7 +144,7 @@ Ce qui me pose question, c'est leur *manière* d'exister. Un composant peut deve
 - Ses journaux passent en format binaire, `journald` notamment.
 - Ses dépendances forment un labyrinthe que je peine à cartographier.
 
-Le deuxième signe est celui que je touche du doigt le plus souvent. Mes runbooks se cherchent sur le message d'erreur brut, celui que l'utilisateur voit à l'écran. Un journal binaire interdit ce geste : il faut un outil pour le lire, qui décide de ce que je vois. La troisième règle de McIlroy est ce qui rend un système inspectable par quelqu'un qui ne l'a pas écrit.
+Le deuxième signe est celui que je touche du doigt le plus souvent. Mes runbooks se cherchent sur le message d'erreur brut, celui que l'utilisateur voit à l'écran. Un journal binaire interdit ce geste : il faut un outil pour le lire, qui décide de ce que je vois. La troisième règle de McIlroy est ce qui rend un système inspectable par quelqu'un qui ne l'a pas écrit.
 
 Je ne suis pas le premier à le relever ; les noms qui l'ont fait avant moi
 valent mieux que mon avis. Patrick Volkerding reproche à systemd de piloter

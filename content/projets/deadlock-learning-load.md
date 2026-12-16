@@ -21,21 +21,21 @@ Le sujet est un jeu, la matière est de la donnée publique. Ce qui suit décrit
 
 ## D'où vient cette page
 
-Un jeu en accès restreint suscite beaucoup de commentaires et presque aucune mesure. Les joueurs parlent d'une courbe d'apprentissage brutale, les défenseurs répondent «skill issue» ; les 2 camps avancent sans chiffre. Le désaccord porte pourtant sur des choses qui se comptent. Combien de nombres le jeu affiche. Combien de mécaniques le tutoriel nomme. Combien de temps dure une partie selon le rang.
+Un jeu en accès restreint suscite beaucoup de commentaires, mais presque aucune mesure. Les joueurs parlent d'une courbe d'apprentissage brutale, les défenseurs répondent «skill issue» ; les 2 camps avancent sans chiffre. Le désaccord porte pourtant sur des choses qui se comptent. Combien de nombres le jeu affiche. Combien de mécaniques le tutoriel nomme. Combien de temps dure une partie selon le rang.
 
-La question de départ tient en une ligne : est-ce que les reproches tiennent quand on va chercher la donnée ? Elle a produit une soirée de recoupement et cette page.
+La question de départ tient en une ligne : est-ce que les reproches tiennent quand on va chercher la donnée ? Elle a produit une soirée de recoupement et cette page.
 
-Elle ne juge pas si le jeu est bon. Elle demande s'il est difficile à apprendre. À quel endroit, exactement.
+Elle ne juge pas si le jeu est bon : elle demande s'il est difficile à apprendre, à quel endroit exactement.
 
 ## Les fichiers du jeu contre les parties jouées
 
-Une source unique ne se corrige jamais. Croiser 2 sources indépendantes évite qu'une erreur d'un côté passe pour un résultat.
+Une source unique ne se corrige jamais, tandis que croiser 2 sources indépendantes évite qu'une erreur d'un côté passe pour un résultat.
 
 Les **règles** viennent des fichiers du client, lus dans le dépôt public GameTracking-Deadlock. Elles donnent ce que le jeu contient : les capacités, leurs paliers, les minuteurs, les réglages d'armes, le contenu du tutoriel. Ces fichiers ne bougent qu'à la publication d'une version.
 
 Les **parties** viennent de deadlock-api.com, une API ouverte, en 11 fichiers. Statistiques d'objets, statistiques par héros selon l'expérience, statistiques de partie par rang. S'y ajoutent 2 lots de 10 000 parties récentes, avec le rang des équipes, le vainqueur, la durée et les âmes finales.
 
-L'intérêt du croisement se voit sur le tutoriel. Les fichiers disent que le tutoriel nomme 62 % des 50 mécaniques recensées. Les statistiques de parties disent ce que les joueurs font des 38 % restants. Seule, aucune des 2 ne répond.
+L'intérêt du croisement se voit sur le tutoriel, dont les fichiers disent qu'il nomme 62 % des 50 mécaniques recensées. Les statistiques de parties disent ce que les joueurs font des 38 % restants. Seule, aucune des 2 ne répond.
 
 ## Ce que la page montre
 
@@ -47,7 +47,7 @@ L'intérêt du croisement se voit sur le tutoriel. Les fichiers disent que le tu
   <figcaption>La vue d’ensemble. Chaque affirmation porte son verdict, le chiffre qui le décide et la limite de ce que ce chiffre prouve.</figcaption>
 </figure>
 
-Chaque page répond à une question et une seule. Elle s'ouvre sur le verdict, pose le chiffre qui le porte et déroule les preuves. Quelques résultats parmi les 21 :
+Chaque page répond à une question et une seule : elle s'ouvre sur le verdict, pose le chiffre qui le porte, déroule enfin les preuves. Quelques résultats parmi les 21 :
 
 - le jeu affiche **3 722 nombres**, dont 1 750 pour les seules capacités de
 héros ; - **953 mots** de texte dans le jeu servent à recopier un build, contre
@@ -59,7 +59,7 @@ abandonnent 3,4 fois plus souvent ; - les nombres de couloirs ou d'objectifs on
 
 ## Les 3 affirmations que les chiffres contredisent
 
-Une analyse qui confirme tout n'a rien examiné. Celle-ci retourne 3 reproches populaires.
+Une analyse qui confirme tout n'a rien examiné ; celle-ci retourne 3 reproches populaires.
 
 « Les builds farfelus qu'on comprend gagnent à bas rang » : l'écart de taux de victoire est plus petit en bas qu'en haut, +0,6 point contre +1,9.
 
@@ -69,19 +69,19 @@ Une analyse qui confirme tout n'a rien examiné. Celle-ci retourne 3 reproches p
 pas davantage par minute jouée ; mourir leur coûte même moins d'âmes qu'aux
 joueurs expérimentés. Leurs parties durent simplement plus longtemps.
 
-Ces 3 verdicts sont les plus utiles de la page. Ils coupent contre le sens commun du sujet : c'est ce qui donne du poids aux 18 autres.
+Ces 3 verdicts sont les plus utiles de la page, précisément parce qu'ils coupent contre le sens commun du sujet : c'est ce qui donne du poids aux 18 autres.
 
 ## Ce qu'on jette et pourquoi
 
-Une moyenne cache une décision sur ce qu'on garde. Celles-ci sont écrites dans le code, à côté du calcul.
+Une moyenne cache toujours une décision sur ce qu'on garde, d'où le choix d'écrire celles-ci dans le code, à côté du calcul.
 
 Les moyennes par rang sont pondérées par le nombre de parties : un palier qui pèse 5 000 parties ne vaut pas un palier qui en pèse 80 000. Les paliers sous 1 000 parties sortent du calcul, leur bruit dépassant leur signal. Le palier 0, celui des joueurs sans rang attribué, est traité à part. Il mélange des comptes neufs et des comptes inactifs : le fondre dans le premier palier le salirait.
 
-Le lien entre le taux de victoire d'un objet et le moment où on l'achète est mesuré sur le classement des objets plutôt que sur leurs valeurs brutes, ce qu'on appelle une corrélation de Spearman. La raison tient en une phrase. On s'attend à ce que l'un monte quand l'autre monte, sans que ce soit une droite ; quelques objets extrêmes suffiraient à fausser la mesure classique.
+Le lien entre le taux de victoire d'un objet et le moment où on l'achète est mesuré sur le classement des objets plutôt que sur leurs valeurs brutes, ce qu'on appelle une corrélation de Spearman. La raison tient en une phrase. On s'attend à ce que l'un monte quand l'autre monte, sans que ce soit une droite ; quelques objets extrêmes suffiraient à fausser la mesure classique.
 
 ## Ce que la page refuse de conclure
 
-La vue d'ensemble s'ouvre sur un encadré qui dit ce que la donnée ne montre pas. C'est la partie que je considère comme la plus importante.
+La vue d'ensemble s'ouvre sur un encadré qui dit ce que la donnée ne montre pas : c'est la partie que je considère comme la plus importante.
 
 Aucun chiffre ici n'établit une cause : ce sont des corrélations sur données agrégées, pas une expérience. Les joueurs qui restent n'apparaissent nulle part. Le jeu a pourtant atteint 262 145 joueurs simultanés le 9 octobre 2026 : beaucoup franchissent le début. Les « novices », enfin, sont nouveaux sur un héros sans être nouveaux dans le jeu. Les écarts mesurés sont donc plus petits que les écarts réels.
 
@@ -108,7 +108,7 @@ Reste un dernier maillon. Un dépôt ne change les chiffres que dans l'onglet ou
 
 ## Les choix techniques
 
-Une seule page, qui ne dépend de rien et ne se compile pas. Les données voyagent avec elle et tous les calculs se font sur la machine du lecteur. Rien n'est envoyé nulle part ; aucun service extérieur n'est appelé au passage.
+Une seule page, qui ne dépend de rien et ne se compile pas. Les données voyagent avec elle et tous les calculs se font sur la machine du lecteur. Rien n'est envoyé nulle part ; aucun service extérieur n'est appelé au passage.
 
 L'accessibilité a été décidée en amont plutôt qu'ajoutée à la fin. La couleur ne porte jamais seule une information : un statut arrive toujours avec un mot et un pictogramme, lisible par quelqu'un qui distingue mal le rouge du vert. Sous chaque graphique, un tableau se déplie avec les mêmes chiffres, pour que ce qui se lit à l'œil se lise aussi à voix haute. Les polices accompagnent la page, qui garde donc son allure même ouverte sans connexion.
 

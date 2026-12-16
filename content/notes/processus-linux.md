@@ -1,8 +1,8 @@
 ---
-title: "Processus : observer, cibler, arrêter, contraindre"
-description: "Référence d'exploitation des processus sous Linux : lire l'état du système (ps, top, uptime, /proc), retrouver le bon PID avant d'agir, arrêter avec la bonne commande de la famille kill, régler priorité et limites, diagnostiquer une charge ou une fuite de mémoire."
+title: "Processus : observer, cibler, arrêter, contraindre"
+description: "Référence d'exploitation des processus sous Linux : lire l'état du système (ps, top, uptime, /proc), retrouver le bon PID avant d'agir, arrêter avec la bonne commande de la famille kill, régler priorité et limites, diagnostiquer une charge ou une fuite de mémoire."
 tags: ["linux", "cli", "ps", "top", "kill", "runbook", "processus"]
-# Partie du livre des notes et rang dans cette partie : la table des
+# Partie du livre des notes et rang dans cette partie : la table des
 # chapitres les lit, le classement par année ne voulait rien dire pour
 # des fiches de référence.
 partie: "Système"
@@ -13,7 +13,7 @@ owner: "opérateur du système"
 target: "Linux, procps-ng, util-linux"
 ---
 
-_Référence d'exploitation des processus sous Linux : lire l'état du système (ps, top, uptime, /proc), retrouver le bon PID avant d'agir, arrêter avec la bonne commande de la famille kill, régler priorité et limites, diagnostiquer une charge, une fuite de mémoire ou un processus qui refuse de mourir. La sémantique des signaux et des codes de sortie est dans le runbook signaux ; les services et leur init dans le runbook artix-init._
+_Référence d'exploitation des processus sous Linux : lire l'état du système (ps, top, uptime, /proc), retrouver le bon PID avant d'agir, arrêter avec la bonne commande de la famille kill, régler priorité et limites, diagnostiquer une charge, une fuite de mémoire ou un processus qui refuse de mourir. La sémantique des signaux et des codes de sortie est dans le runbook signaux ; les services et leur init dans le runbook artix-init._
 
 ---
 
@@ -36,7 +36,7 @@ Charge dans la durée                  uptime, vmstat     tendance, pas
                                                          instantané
 ```
 
-En une phrase : `ps` pour scripter, `top` pour regarder, `pgrep` pour cibler,
+En une phrase : `ps` pour scripter, `top` pour regarder, `pgrep` pour cibler,
 `pkill` pour agir, `lsof` pour la question inverse.
 
 ---
@@ -116,7 +116,7 @@ ps -eLf | head                                     # threads compris
 pstree -ps 1234                                    # ascendance et descendance
 ```
 
-`ps aux` est une habitude, `ps -eo` est un outil : il rend exactement les
+`ps aux` est une habitude, `ps -eo` est un outil : il rend exactement les
 colonnes voulues, dans un ordre stable, ce qui le rend utilisable en pipeline.
 
 ### Retrouver le bon PID avant d'agir
@@ -130,7 +130,7 @@ pgrep -c chrome                  # combien
 pidof nginx                      # équivalent simple, nom exact
 ```
 
-État attendu : la liste des PID visés, avec leur ligne de commande, avant toute
+État attendu : la liste des PID visés, avec leur ligne de commande, avant toute
 action destructrice. `pgrep -f` puis `pkill -f` avec le même motif : la
 vérification et l'action emploient la même sélection, c'est la seule discipline
 qui évite de tuer le mauvais processus.
@@ -157,7 +157,7 @@ killall nginx                    # par nom EXACT d'exécutable
 killall -i nginx                 # avec confirmation pour chacun
 ```
 
-Séquence recommandée, avec fenêtre de politesse :
+Séquence recommandée, avec fenêtre de politesse :
 
 ```bash
 pgrep -f 'motif' -a              # 1. vérifier la sélection
@@ -187,7 +187,7 @@ systemd-run --scope -p MemoryMax=1G commande     # plafond mémoire, si systemd
 ulimit -v 2000000                # limite d'espace virtuel, shell courant
 ```
 
-État attendu : la commande s'exécute plus lentement mais laisse la machine
+État attendu : la commande s'exécute plus lentement mais laisse la machine
 réactive. `nice` n'améliore jamais les performances de la commande, il protège
 le reste du système : c'est un outil de courtoisie, pas d'accélération.
 
@@ -206,7 +206,7 @@ fuser -k /mnt/disque             # ET tuer ces processus, à manier avec soin
 ss -tulpn                        # ports en écoute, avec les processus
 ```
 
-État attendu : la liste des processus concernés. C'est la commande qui débloque
+État attendu : la liste des processus concernés. C'est la commande qui débloque
 un démontage impossible, un port déjà pris, ou un espace disque qui ne revient
 pas après suppression.
 
@@ -222,7 +222,7 @@ ls -l /proc/1234/fd | head           # ses descripteurs ouverts
 cat /proc/1234/wchan; echo           # dans quel appel noyau il attend
 ```
 
-C'est la source de vérité : quand un outil et `/proc` divergent, `/proc` a
+C'est la source de vérité : quand un outil et `/proc` divergent, `/proc` a
 raison. L'environnement hérité y est particulièrement utile pour comprendre un
 service qui se comporte autrement qu'en interactif.
 
@@ -237,7 +237,7 @@ Ctrl-Z                           # suspendre la tâche du premier plan
 wait %1                          # attendre la fin, et lire son code
 ```
 
-Les tâches appartiennent au shell : un autre terminal ne les voit pas dans
+Les tâches appartiennent au shell : un autre terminal ne les voit pas dans
 `jobs`, seulement dans `ps`. Pour qu'un travail survive à la fermeture, voir
 `nohup`, `disown` et `setsid` dans le runbook signaux.
 
@@ -297,7 +297,7 @@ charge élevée, tout inoccupé     processus en état D, disque ou réseau
 ps -o pid,stat,wchan,comm -p "$pid"
 ```
 
-État `D` : attente non interruptible, aucun signal ne passe, KILL compris.
+État `D` : attente non interruptible, aucun signal ne passe, KILL compris.
 Traiter la cause, disque en panne ou montage réseau perdu, pas le processus.
 État `Z` : ce n'est plus un processus, il attend que son parent lise son code de
 sortie ; agir sur le parent.
@@ -381,7 +381,7 @@ opération irréversible pour un utilisateur ordinaire.
 
 ### La colonne mémoire de `ps` compte 2 fois
 
-`RSS` inclut les pages partagées entre processus : additionner les `RSS` d'une
+`RSS` inclut les pages partagées entre processus : additionner les `RSS` d'une
 famille de processus surestime la consommation réelle. Pour une mesure honnête,
 lire `PSS` dans `/proc/PID/smaps_rollup`.
 
@@ -449,7 +449,7 @@ Cibler avant d'agir : `pgrep -a` avec le motif exact, `pkill` ensuite avec le
 même motif. L'erreur coûteuse est de viser le mauvais processus, pas de choisir
 le mauvais signal.
 
-`pkill python` tue tous les scripts Python de la machine ; `pkill -f` sur la
+`pkill python` tue tous les scripts Python de la machine ; `pkill -f` sur la
 ligne complète vise le bon.
 
 TERM, fenêtre de 5 secondes, contrôle, KILL seulement si nécessaire.
@@ -459,7 +459,7 @@ se reprend avec `fg` ou SIGCONT.
 
 Comparer la charge au nombre de cœurs et lire `available` plutôt que `free`.
 
-`lsof` et `fuser` répondent à la question inverse : qui tient ce fichier, ce
+`lsof` et `fuser` répondent à la question inverse : qui tient ce fichier, ce
 point de montage, ce port.
 
 `/proc/PID/` est la source de vérité, environnement hérité compris, quand un

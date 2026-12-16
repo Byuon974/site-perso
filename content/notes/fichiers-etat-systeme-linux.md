@@ -1,8 +1,8 @@
 ---
 title: "Fichiers d'état du système sous /etc"
-description: "Référence d'exploitation des fichiers que les commandes d'administration écrivent : bases de comptes (passwd, shadow, group, gshadow), outils d'édition et de validation dédiés, résolution par NSS, et la règle qui associe à chaque fichier de `/etc` son éditeur sûr."
+description: "Référence d'exploitation des fichiers que les commandes d'administration écrivent : bases de comptes (passwd, shadow, group, gshadow), outils d'édition et de validation dédiés, résolution par NSS, et la règle qui associe à chaque fichier de `/etc` son éditeur sûr."
 tags: ["linux", "cli", "passwd", "shadow", "nss", "runbook", "etc", "securite"]
-# Partie du livre des notes et rang dans cette partie : la table des
+# Partie du livre des notes et rang dans cette partie : la table des
 # chapitres les lit, le classement par année ne voulait rien dire pour
 # des fiches de référence.
 partie: "Droits et sécurité"
@@ -13,7 +13,7 @@ owner: "opérateur du système"
 target: "Linux, shadow-utils, Arch, Artix, Debian"
 ---
 
-_Référence d'exploitation des fichiers que les commandes d'administration écrivent : bases de comptes (passwd, shadow, group, gshadow), outils d'édition et de validation dédiés, résolution par NSS et la règle générale qui associe à chaque fichier de `/etc` son éditeur sûr et son validateur. Se lit surtout en réparation, quand la commande n'est plus disponible et qu'il ne reste que le fichier._
+_Référence d'exploitation des fichiers que les commandes d'administration écrivent : bases de comptes (passwd, shadow, group, gshadow), outils d'édition et de validation dédiés, résolution par NSS et la règle générale qui associe à chaque fichier de `/etc` son éditeur sûr et son validateur. Se lit surtout en réparation, quand la commande n'est plus disponible et qu'il ne reste que le fichier._
 
 ---
 
@@ -110,7 +110,7 @@ sudo chage -l utilisateur              # péremption détaillée
 sudo getent shadow utilisateur         # ligne brute, root seulement
 ```
 
-État attendu : `passwd -S` rend `P` pour un mot de passe utilisable, `L` pour un
+État attendu : `passwd -S` rend `P` pour un mot de passe utilisable, `L` pour un
 compte verrouillé, `NP` pour aucun mot de passe. C'est la lecture la plus rapide
 et elle évite d'ouvrir `/etc/shadow`.
 
@@ -136,7 +136,7 @@ sudo grpck -r
 sudo pwck                              # interactif, propose les corrections
 ```
 
-État attendu : aucune sortie, ou une liste d'anomalies nommées, du type dossier
+État attendu : aucune sortie, ou une liste d'anomalies nommées, du type dossier
 personnel absent, groupe primaire inexistant, doublon d'UID. À exécuter
 systématiquement avant de refermer un chroot de réparation.
 
@@ -179,7 +179,7 @@ sudo gpasswd -d utilisateur groupe     # retire
 newgrp groupe                          # session temporaire avec ce groupe
 ```
 
-L'appartenance ne prend effet qu'à la prochaine ouverture de session : les
+L'appartenance ne prend effet qu'à la prochaine ouverture de session : les
 processus en cours gardent les groupes hérités à leur démarrage. `newgrp` ou
 `sg` donnent un shell avec le nouveau groupe sans se déconnecter.
 
@@ -202,7 +202,7 @@ règles udev                 éditeur            udevadm test
 ```
 
 Avant tout redémarrage suivant une modification de `/etc/fstab` ou de
-`/etc/crypttab`, exécuter le validateur : ce sont les 2 fichiers qui
+`/etc/crypttab`, exécuter le validateur : ce sont les 2 fichiers qui
 empêchent le système de démarrer.
 
 ### Fichiers .pacnew et .pacsave
@@ -260,7 +260,7 @@ getent passwd utilisateur | cut -d: -f7   # shell valide et dans /etc/shells ?
 sudo grep utilisateur /var/log/auth.log | tail
 ```
 
-4 causes couvrent presque tout : compte verrouillé, mot de passe périmé,
+4 causes couvrent presque tout : compte verrouillé, mot de passe périmé,
 shell invalide ou absent de `/etc/shells`, dossier personnel manquant.
 
 ### `usermod -aG` semble sans effet
@@ -304,7 +304,7 @@ sudo chmod 640 /etc/shadow                 # selon la distribution
 sudo pwck -r
 ```
 
-Vérifier également après toute restauration de sauvegarde : `tar` sans
+Vérifier également après toute restauration de sauvegarde : `tar` sans
 `--same-owner` rend les fichiers au mauvais propriétaire.
 
 ### Après une modification manuelle, plus rien ne fonctionne
@@ -329,7 +329,7 @@ plutôt que recopier.
 
 ### Un éditeur direct perd les modifications concurrentes
 
-`vipw` et `vigr` existent pour cela : ils posent un verrou. Éditer `/etc/passwd`
+`vipw` et `vigr` existent pour cela : ils posent un verrou. Éditer `/etc/passwd`
 avec un éditeur ordinaire pendant qu'un `passwd` s'exécute produit une perte
 silencieuse.
 
@@ -562,7 +562,7 @@ passe, `!` verrouillé, `!!` jamais défini, `$y$` ou `$6$` empreinte réelle.
 Les copies à tiret final, `/etc/shadow-` et ses voisines, sont le premier
 recours d'une récupération ; elles se restaurent ensemble.
 
-`vipw`, `vigr`, `visudo` posent un verrou et valident : un éditeur ordinaire ne
+`vipw`, `vigr`, `visudo` posent un verrou et valident : un éditeur ordinaire ne
 fait ni l'un ni l'autre.
 
 `pwck -r` et `grpck -r` avant de refermer un chroot de réparation, toujours.
@@ -570,7 +570,7 @@ fait ni l'un ni l'autre.
 Un `/etc/shadow` en 644 est un incident de sécurité, à traiter comme une fuite
 d'empreintes.
 
-`getent` interroge NSS, pas seulement le fichier : un compte absent de
+`getent` interroge NSS, pas seulement le fichier : un compte absent de
 `/etc/passwd` peut être parfaitement valide.
 
 `usermod -aG` sans le `-a` remplace tous les groupes secondaires ;

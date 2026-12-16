@@ -1,8 +1,8 @@
 ---
 title: "Médias et affichage graphique sous Linux"
-description: "Référence d'exploitation des outils multimédias et d'affichage sous Linux/X11 : transcodage et filtrage audio-vidéo (ffmpeg), visionneuse d'images légère (feh), miroir et contrôle d'appareils Android (scrcpy), configuration dynamique des écrans (xrandr)."
+description: "Référence d'exploitation des outils multimédias et d'affichage sous Linux/X11 : transcodage et filtrage audio-vidéo (ffmpeg), visionneuse d'images légère (feh), miroir et contrôle d'appareils Android (scrcpy), configuration dynamique des écrans (xrandr)."
 tags: ["linux", "cli", "ffmpeg", "scrcpy", "xrandr", "x11", "runbook", "medias"]
-# Partie du livre des notes et rang dans cette partie : la table des
+# Partie du livre des notes et rang dans cette partie : la table des
 # chapitres les lit, le classement par année ne voulait rien dire pour
 # des fiches de référence.
 partie: "Système"
@@ -13,7 +13,7 @@ owner: "opérateur du système"
 target: "Linux X11, ffmpeg 6.x/7.x, scrcpy 2.x/3.x, xrandr"
 ---
 
-_Référence d'exploitation des outils multimédias et d'affichage sous Linux/X11 : transcodage et filtrage audio-vidéo (ffmpeg), visionneuse d'images légère (feh), miroir et contrôle d'appareils Android (scrcpy), configuration dynamique des écrans (xrandr). Couvre les opérations courantes, le choix d'outil, le dépannage par symptôme et les pièges classiques. Cible un usage en ligne de commande sur systèmes Linux avec X11._
+_Référence d'exploitation des outils multimédias et d'affichage sous Linux/X11 : transcodage et filtrage audio-vidéo (ffmpeg), visionneuse d'images légère (feh), miroir et contrôle d'appareils Android (scrcpy), configuration dynamique des écrans (xrandr). Couvre les opérations courantes, le choix d'outil, le dépannage par symptôme et les pièges classiques. Cible un usage en ligne de commande sur systèmes Linux avec X11._
 
 ## Choisir le bon outil
 
@@ -173,7 +173,7 @@ ffmpeg -ss 00:01:00 -i entree.mp4 -t 30 \
   -c:v libx264 -crf 20 -c:a aac extrait.mp4
 ```
 
-### ffmpeg : la concaténation échoue ou désynchronise
+### ffmpeg : la concaténation échoue ou désynchronise
 
 Symptôme :  la  fusion  par  concat  produit  des  artefacts  ou  échoue.  Cause
 probable :   les  fichiers  n'ont  pas  les  mêmes  codec/résolution/paramètres.
@@ -186,7 +186,7 @@ ffmpeg -i a.mp4 -i b.mp4 \
   -map "[v]" -map "[a]" sortie.mp4
 ```
 
-### feh : « Can't open X display »
+### feh : « Can't open X display »
 
 Symptôme :  feh refuse de  démarrer en  l'absence d'affichage.  Cause probable :
 variable DISPLAY non  définie (session non graphique, SSH  sans X). Correction :
@@ -197,7 +197,7 @@ echo $DISPLAY                         # doit être défini (ex. :0)
 # En SSH, activer le transfert X : ssh -X user@hôte
 ```
 
-### scrcpy : « ERROR: Could not find any ADB device »
+### scrcpy : « ERROR: Could not find any ADB device »
 
 Symptôme : scrcpy ne détecte pas le téléphone. Cause probable : débogage USB non
 autorisé, câble de  charge seule, ou adb non démarré.  Correction : autoriser le
@@ -209,7 +209,7 @@ adb kill-server && adb start-server   # réinitialiser le pont
 # Sur le téléphone : autoriser le débogage USB quand la fenêtre s'affiche
 ```
 
-### xrandr : un écran branché n'apparaît pas
+### xrandr : un écran branché n'apparaît pas
 
 Symptôme : un écran  connecté n'est pas listé ou reste  éteint. Cause probable :
 sortie  non activée,  ou  mode non  détecté.  Correction :  forcer la  détection
@@ -243,7 +243,7 @@ for f in *.mp4; do
 done | column -t
 ```
 
-Le transcodage est coûteux : sur un gros lot, préférer `xargs -P "$(nproc)"` au
+Le transcodage est coûteux : sur un gros lot, préférer `xargs -P "$(nproc)"` au
 tour par tour, en surveillant la charge.
 
 ---
@@ -281,7 +281,7 @@ Le traitement d'un dossier entier, images comprises, suit la boucle sûre du
 runbook conversion-lots.
 
 `ffprobe` avec `-of csv=p=0` rend les valeurs sans étiquette, dans l'ordre des
-`-show_entries`. Vérifié : une demande combinée de `format` et de `stream` rend
+`-show_entries`. Vérifié : une demande combinée de `format` et de `stream` rend
 2 lignes distinctes, la ligne de flux d'abord. Grouper les 2 sur une ligne
 demande 2 appels, ce que fait la première forme.
 
