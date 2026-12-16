@@ -20,8 +20,11 @@ La police n'est pas versionnée ici. Pour refaire les fichiers :
 """
 from PIL import Image, ImageFont, ImageDraw
 
-ENCRE_100 = (0x04,0x0c,0x0c); ENCRE_1000=(0xed,0xf3,0xf3)
-SARC_700  = (0x50,0xb0,0xaf); BRAISE_700=(0xeb,0xac,0x6b)
+# Les 4 teintes viennent de static/css/tokens.css : l'icône et la page
+# doivent dire la même chose. Mises au bleu en décembre 2026.
+ENCRE_100 = (0x09,0x15,0x22); ENCRE_1000=(0xeb,0xf3,0xfb)
+BLEUET_500 = (0x3e,0x67,0x94); BLEUET_700=(0x75,0xa2,0xd5)
+BRAISE_700 = (0xeb,0xac,0x6b)
 TTF = 'polices/ttf/%s-latin-%s-normal.ttf'
 
 def rnd(x): return max(1, int(round(x)))

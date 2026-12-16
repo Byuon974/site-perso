@@ -22,46 +22,52 @@
      restent à l'œil, quelle que soit la teinte. En HSL, 2 teintes de même
      L n'ont pas la même luminosité ; une rampe s'y creuse au milieu.
 
-     ENCRE, teinte 196, chroma de 0,006 à 0,018. Un gris qui tire au
-     bleu-vert, assez peu pour rester un gris, assez pour que le fond ne
-     soit jamais un noir d'usine. 10 degrés, dont 4 servent de surfaces :
+     ENCRE, teinte 252, chroma de 0,006 à 0,018. Un gris qui tire au
+     bleu, assez peu pour rester un gris, assez pour que le fond ne soit
+     jamais un noir d'usine. La teinte est passée du sarcelle au bleu en
+     décembre 2026 : mesuré sur la référence visée, le fond devait monter
+     de 14,5 à 19 de clarté et le texte porter la teinte au lieu d'être
+     un gris neutre, faute de quoi la page reste dure. 10 degrés, dont 4 servent de surfaces :
      la page, la section alternée qui s'enfonce, la carte qui se soulève,
      le survol.
 
-     SARCELLE, teinte 194. 7 degrés, employés selon le rôle et non
-     comme une couleur unique : un lien n'a pas la clarté d'un filet, ni
+     BLEUET, teinte 252, comme l'encre. Une seule teinte sur toute la
+     page, l'écart se faisant par la clarté et le chroma : c'est ce qui
+     donne le calme d'une palette presque monochrome. 7 degrés, employés
+     selon le rôle et non comme une couleur unique : un lien n'a pas la clarté d'un filet, ni
      un fond de pastille celle d'un texte.
 
      BRAISE, teinte 66. Réservée au soleil seul. C'est le
      seul point chaud de la page : il est porté par le seul objet qui
      représente une source de lumière. Aucun autre composant n'y touche.
 
-     Contrastes WCAG mesurés sur la page (encre-200) :
-       texte      encre-900  13,35:1      discret  encre-700   5,79:1
-       lien       sarcelle-700 7,22:1     filet    encre-500
+     Contrastes WCAG remesurés après le passage au bleu, sur la page
+     (encre-200) :
+       texte      encre-900  12,33:1      discret  encre-700   5,75:1
+       lien       bleuet-700 6,47:1       filet    encre-500
      Sur la section alternée (encre-100) :
-       texte      14,20:1                 lien     7,69:1                */
+       texte      13,16:1                 lien     6,90:1                */
 
   /* Rampe encre */
-  --encre-100:  #040c0c;
-  --encre-200:  #0a1515;
-  --encre-300:  #142121;
-  --encre-400:  #233131;
-  --encre-500:  #3e4b4a;
-  --encre-600:  #606c6b;
-  --encre-700:  #879291;
-  --encre-800:  #b0b9b9;
-  --encre-900:  #d5dcdc;
-  --encre-1000: #edf3f3;
+  --encre-100:  #091522;
+  --encre-200:  #0e1c2b;
+  --encre-300:  #162638;
+  --encre-400:  #243548;
+  --encre-500:  #3d4d5f;
+  --encre-600:  #5d6c7d;
+  --encre-700:  #8391a1;
+  --encre-800:  #adb8c5;
+  --encre-900:  #d3dbe5;
+  --encre-1000: #ebf3fb;
 
-  /* Rampe sarcelle */
-  --sarcelle-300: #003636;
-  --sarcelle-400: #005453;
-  --sarcelle-500: #007372;
-  --sarcelle-600: #219291;
-  --sarcelle-700: #50b0af;
-  --sarcelle-800: #87cccb;
-  --sarcelle-900: #b9e5e3;
+  /* Rampe bleuet */
+  --bleuet-300: #1a2f47;
+  --bleuet-400: #2b4a6d;
+  --bleuet-500: #3e6794;
+  --bleuet-600: #5584b8;
+  --bleuet-700: #75a2d5;
+  --bleuet-800: #9dc1ea;
+  --bleuet-900: #c6def9;
 
   /* Rampe braise, soleil uniquement */
   --braise-500: #9a6832;
@@ -78,10 +84,10 @@
   --surface-muted:  light-dark(var(--encre-300), var(--encre-200));
   --ink:            light-dark(var(--encre-900), var(--encre-900));
   --ink-muted:      light-dark(var(--encre-700), var(--encre-700));
-  --accent:         light-dark(var(--sarcelle-700), var(--sarcelle-700));
-  --accent-hover:   light-dark(var(--sarcelle-800), var(--sarcelle-800));
-  --accent-bg:      light-dark(rgba(80, 176, 175, 0.10), rgba(80, 176, 175, 0.12));
-  --accent-border:  light-dark(rgba(80, 176, 175, 0.38), rgba(80, 176, 175, 0.42));
+  --accent:         light-dark(var(--bleuet-700), var(--bleuet-700));
+  --accent-hover:   light-dark(var(--bleuet-800), var(--bleuet-800));
+  --accent-bg:      light-dark(rgba(117, 162, 213, 0.10), rgba(117, 162, 213, 0.12));
+  --accent-border:  light-dark(rgba(117, 162, 213, 0.38), rgba(117, 162, 213, 0.42));
   --border:         light-dark(var(--encre-400), var(--encre-400));
 
   /* Section alternée : elle s'enfonce d'un degré sous la page. */
@@ -89,18 +95,18 @@
   --sombre-2:       light-dark(var(--encre-200), var(--encre-100));
   --sur-sombre:     light-dark(var(--encre-900), var(--encre-900));
   --sombre-doux:    light-dark(var(--encre-700), var(--encre-700));
-  --rouge-vif:      light-dark(var(--sarcelle-700), var(--sarcelle-700));
+  --rouge-vif:      light-dark(var(--bleuet-700), var(--bleuet-700));
 
-  /* Pastille : les 2 degrés les plus sourds de la sarcelle. */
-  --pastille:       light-dark(var(--sarcelle-300), var(--sarcelle-300));
-  --pastille-bord:  light-dark(var(--sarcelle-400), var(--sarcelle-400));
+  /* Pastille : les 2 degrés les plus sourds du bleuet. */
+  --pastille:       light-dark(var(--bleuet-300), var(--bleuet-300));
+  --pastille-bord:  light-dark(var(--bleuet-400), var(--bleuet-400));
 
-  /* Soleil : la couronne prend 3 degrés de sarcelle, du plus sourd au
+  /* Soleil : la couronne prend 3 degrés de bleuet, du plus sourd au
      dehors au plus clair au dedans, pour que les 3 couches se lisent
      comme une profondeur et non comme 3 traits. */
-  --rayon-1:        light-dark(var(--sarcelle-500), var(--sarcelle-500));
-  --rayon-2:        light-dark(var(--sarcelle-600), var(--sarcelle-600));
-  --rayon-3:        light-dark(var(--sarcelle-700), var(--sarcelle-700));
+  --rayon-1:        light-dark(var(--bleuet-500), var(--bleuet-500));
+  --rayon-2:        light-dark(var(--bleuet-600), var(--bleuet-600));
+  --rayon-3:        light-dark(var(--bleuet-700), var(--bleuet-700));
 
   --code-bg:        light-dark(var(--encre-300), var(--encre-200));
   --code-ink:       light-dark(var(--encre-900), var(--encre-900));

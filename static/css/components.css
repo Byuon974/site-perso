@@ -215,7 +215,7 @@ html {
   inline-size: clamp(9rem, 19vw, 19rem);
   aspect-ratio: 1;
   /* Deux lueurs superposées : un cerne chaud serré, qui fait paraître le
-     noyau émetteur, et une nappe sarcelle plus large, qui raccorde la
+     noyau émetteur, et une nappe bleutée plus large, qui raccorde la
      couronne au fond. Peintes une fois, sur un conteneur immobile. */
   background:
     radial-gradient(circle at 50% 50%,
@@ -2464,7 +2464,7 @@ html {
 }
 
 /* La colonne de sens monte d'un degré par rapport au texte secondaire
-   du reste du site : la feuille est dense, à 11 px, et la bande sarcelle
+   du reste du site : la feuille est dense, à 11 px, et la bande bleutée
    une ligne sur 2 relève le fond. Mesuré : encre-700 y tombe à 4,39:1,
    sous le seuil ; encre-800 remonte à 7,03:1. C'est l'intérêt d'une
    rampe, on prend le degré au-dessus au lieu d'inventer une couleur. */
