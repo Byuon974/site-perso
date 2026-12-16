@@ -51,7 +51,6 @@
      print.css reste à part, en media="print" : elle ne doit pas peser sur
      le rendu écran. littlefoot aussi, pour rester remplaçable d'un bloc. */}}
 <link rel="preload" href="{{ "fonts/jetbrains-mono-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ "fonts/instrument-serif-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ "vendor/littlefoot/littlefoot.css" | relURL }}" />
 {{ $feuilles := slice
   (resources.Get "css/main.css")

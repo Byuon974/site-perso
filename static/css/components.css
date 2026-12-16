@@ -244,7 +244,7 @@ html {
   font-weight: 400;
   font-size: var(--t-manifeste);
   line-height: 0.95;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.015em;
   color: var(--ink);
 }
 
@@ -258,7 +258,7 @@ html {
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 400;
-  font-size: var(--t-lg);
+  font-size: var(--t-md);
   line-height: 1.25;
   color: var(--accent);
   max-inline-size: 34ch;
@@ -2502,10 +2502,17 @@ html {
   align-items: baseline;
   gap: 0.4ch;
   margin-block: var(--e-8) var(--e-4);
+  /* Une rangée flex ne se replie pas d'elle-même : quand le titre remplit
+     la ligne, le « # » était poussé hors de la fenêtre. Le passage des
+     titres à la chasse fixe, plus large, a rendu le cas courant. */
+  flex-wrap: wrap;
 }
 
 .titre-ancre > :is(h2, h3, h4) {
   margin-block: 0;
+  /* Sans cela un enfant flex refuse de descendre sous la largeur de son
+     mot le plus long, et c'est le titre qui déborde au lieu de se replier. */
+  min-inline-size: 0;
 }
 
 .ancre-titre {

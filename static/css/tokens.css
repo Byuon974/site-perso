@@ -20,7 +20,7 @@
      Trois rampes, bâties en OKLCH puis rendues en sRGB. OKLCH plutôt que
      HSL parce que son L est la clarté perçue : des pas réguliers le
      restent à l'œil, quelle que soit la teinte. En HSL, 2 teintes de même
-     L n'ont pas la même luminosité, et une rampe s'y creuse au milieu.
+     L n'ont pas la même luminosité ; une rampe s'y creuse au milieu.
 
      ENCRE, teinte 196, chroma de 0,006 à 0,018. Un gris qui tire au
      bleu-vert, assez peu pour rester un gris, assez pour que le fond ne
@@ -32,8 +32,8 @@
      comme une couleur unique : un lien n'a pas la clarté d'un filet, ni
      un fond de pastille celle d'un texte.
 
-     BRAISE, teinte 66. Réservée au soleil, et à lui seul. C'est le
-     seul point chaud de la page, et il est porté par le seul objet qui
+     BRAISE, teinte 66. Réservée au soleil seul. C'est le
+     seul point chaud de la page : il est porté par le seul objet qui
      représente une source de lumière. Aucun autre composant n'y touche.
 
      Contrastes WCAG mesurés sur la page (encre-200) :
@@ -111,7 +111,10 @@
      · sans    : prose et interface
      · mono    : donnée (dates, tags, chemins, code) */
 
-  --font-display: "Instrument Serif", Georgia, serif;
+  /* Le rôle d'affichage pointe sur la chasse fixe : le site n'a plus
+     que 2 familles, celle du code et celle du système. Une serif de
+     titrage donnait un ton rédactionnel à un portfolio technique. */
+  --font-display: var(--font-mono);
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -136,7 +139,9 @@
      alternées. x2c monte à 138 px et 78 px ; ici le plafond est plus bas,
      parce que la colonne de lecture du site est plus étroite que la
      sienne et qu'un titre de 138 px y passerait sur 3 lignes. */
-  --t-manifeste: clamp(2.75rem, 2.2rem + 4.2vi, 5.5rem);
+  /* Plafond rabaissé : une chasse fixe occupe environ 15 % de largeur
+     de plus à corps égal : le titre d'ouverture partait sur 4 lignes. */
+  --t-manifeste: clamp(2rem, 1.6rem + 2.6vi, 3.6rem);
   --t-geant-section: clamp(2.1rem, 1.75rem + 2.4vi, 3.6rem);
 
   --lh-serre: 1.3;
@@ -218,7 +223,7 @@ html[data-theme="dark"]  { color-scheme: dark; }
 
 /* Section sombre : elle ne porte aucune couleur en propre, elle réécrit
    les 4 rôles de la palette pour ce qu'elle contient. Tout composant
-   placé dedans suit sans une règle de plus, et un composant écrit plus
+   placé dedans suit sans une règle de plus ; un composant écrit plus
    tard suivra aussi. */
 .sombre {
   --surface: var(--sombre);
