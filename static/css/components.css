@@ -2839,6 +2839,26 @@ html {
   max-inline-size: 100%;
 }
 
+/* Un bloc préformaté se rétrécit au lieu de défiler.
+
+   Mesuré à 1280 px : la colonne fait 704 px, 80 caractères en chassent 722.
+   Il manquait 18 px, et la barre de défilement coupait la dernière colonne
+   du tableau. Un lecteur ne fait pas défiler un tableau de 2 colonnes : il
+   le lit en entier ou il passe.
+
+   La chasse de JetBrains Mono vaut 0,6 em, donc 80 caractères occupent
+   48 em : le corps qui les fait tenir est la largeur disponible divisée
+   par 48, soit 2,083 cqi. Le plafond garde la taille normale quand la
+   place existe, le plancher arrête la réduction avant l'illisible, et
+   au-delà le défilement reprend la main, sur mobile seulement. */
+.prose {
+  container-type: inline-size;
+}
+
+.prose pre {
+  font-size: clamp(0.68rem, 2.083cqi, 0.94rem);
+}
+
 .schema-titre {
   margin: 0 0 var(--e-4);
   font-family: var(--font-sans);
