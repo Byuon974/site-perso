@@ -150,22 +150,7 @@ html {
   margin-block: var(--e-2);
 }
 
-.theme-toggle {
-  min-block-size: 2.75rem;
-  display: inline-flex;
-  align-items: center;
-  background: transparent;
-  border: 0;
-  padding-inline: 0;
-  color: var(--ink-muted);
-  font-family: var(--font-mono);
-  font-size: var(--t-sm);
-  cursor: pointer;
-}
 
-.theme-toggle:hover {
-  color: var(--accent);
-}
 
 
 /* ── SKIP LINK ───────────────────────────────────────────────────────
@@ -2465,11 +2450,14 @@ html {
 
 /* La colonne de sens monte d'un degré par rapport au texte secondaire
    du reste du site : la feuille est dense, à 11 px, et la bande bleutée
-   une ligne sur 2 relève le fond. Mesuré : encre-700 y tombe à 4,39:1,
-   sous le seuil ; encre-800 remonte à 7,03:1. C'est l'intérêt d'une
-   rampe, on prend le degré au-dessus au lieu d'inventer une couleur. */
+   une ligne sur 2 relève le fond. Mesuré sur cette bande : en nuit
+   encre-700 tombe à 4,77:1 et encre-800 remonte à 7,63:1 ; en clair
+   encre-600 tombe à 3,38:1 et encre-500 remonte à 5,44:1. Un degré de
+   rampe pris en dur ne peut pas servir les 2 thèmes, puisqu'il faut
+   monter dans un sens et descendre dans l'autre : la paire passe donc
+   par light-dark comme tous les jetons sémantiques. */
 .colonnes td:last-child {
-  color: var(--encre-800);
+  color: light-dark(var(--encre-500), var(--encre-800));
 }
 
 .colonnes tr:nth-child(even) td {

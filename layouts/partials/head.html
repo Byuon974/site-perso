@@ -6,36 +6,16 @@
      caractères, les seuls que Google affiche en entier. */}}
 <title>{{ if and .Title (not .IsHome) }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
 
-{{/* Thème : placé avant les feuilles de style, et non après, pour 2 raisons.
-     Il doit s'exécuter avant le premier rendu, sinon la page clignote au
-     rechargement en mode sombre. Et un script en ligne placé après un
-     <link rel=stylesheet> attend le téléchargement de cette feuille avant
-     de s'exécuter : le mettre ici le libère de cette attente.
-
-     C'est la seule balise script écrite en ligne du site. Son code est
-     déclaré ici comme une ressource pour que Hugo en calcule l'empreinte
-     SHA-256 au format que réclame la CSP, puis il est imprimé tel quel.
-     Les 2 viennent de la même chaîne : ils ne peuvent pas diverger. */}}
-{{ $foucSrc := `(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();` }}
-{{/* Le script est minifié ici avant d'être imprimé et avant que son
-     empreinte soit calculée. Sans cela, « hugo --minify » le réécrirait
-     une fois posé dans la page (renommage des variables, catch sans
-     liaison, if transformé en &&) et l'empreinte déclarée ne vaudrait
-     plus pour le texte servi : le navigateur refuserait le script et la
-     page clignoterait au chargement en mode sombre. Le minifieur étant
-     le même des 2 côtés, repasser sur un texte déjà minifié ne le change
-     plus. La vérification est automatisée : voir scripts/verifier-csp.py */}}
-{{ $fouc := resources.FromString "js/fouc.js" $foucSrc | minify }}
-{{ $foucEmpreinte := $fouc | fingerprint "sha256" }}
 {{/* Politique de sécurité du contenu. GitHub Pages ne permet pas d'envoyer
      d'en-tête, la balise équivalente fait le même travail pour tout ce qui
-     compte ici : aucune origine tierce, aucun script en ligne hors celui
-     ci-dessus, aucun formulaire, aucune base d'URL réécrite.
+     compte ici : aucune origine tierce, aucun script en ligne, aucun
+     formulaire, aucune base d'URL réécrite. Le site n'ayant plus qu'un
+     thème, le script qui choisissait entre les 2 au chargement a disparu
+     avec lui, et la politique n'a plus d'empreinte à tenir à jour.
      frame-ancestors est volontairement absente : la spécification demande
      aux navigateurs de l'ignorer dans une balise, elle n'y produirait
      qu'un avertissement en console. */}}
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self' '{{ $foucEmpreinte.Data.Integrity }}'; base-uri 'none'; form-action 'none'; object-src 'none'" />
-<script>{{ $fouc.Content | safeJS }}</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 
 {{/* CSS et polices en tête : ce sont les seules ressources qui bloquent le
      rendu, elles doivent être découvertes le plus tôt possible. Les balises
@@ -67,8 +47,8 @@
 {{ $print := resources.Get "css/print.css" | minify | fingerprint "sha256" }}
 <link rel="stylesheet" href="{{ $print.RelPermalink }}" integrity="{{ $print.Data.Integrity }}" media="print" />
 
-<meta name="theme-color" content="#16201f" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#0d1413" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#ebf3fb" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#091522" media="(prefers-color-scheme: dark)" />
 <meta name="author" content="{{ .Site.Params.author | default "Thomas VINH-SAN" }}" />
 
 {{/* Description pour SEO et mode lecture.

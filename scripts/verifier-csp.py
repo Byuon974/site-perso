@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Contrôle que l'empreinte déclarée en CSP vaut pour le script réellement servi.
+"""Contrôle que les empreintes déclarées en CSP valent pour ce qui est servi.
 
-Hugo minifie le HTML produit, scripts en ligne compris. Si l'empreinte est
-calculée avant cette passe, elle ne vaut plus pour le texte servi et le
-navigateur refuse le script sans que la construction échoue : la page
-clignote au chargement en mode sombre, et rien ne le signale.
+Hugo minifie le HTML produit, scripts et feuilles en ligne compris. Si une
+empreinte est calculée avant cette passe, elle ne vaut plus pour le texte
+servi et le navigateur refuse le bloc sans que la construction échoue.
+
+Le contrôle porte sur les 2 directives à empreintes, et pas seulement sur
+script-src : une empreinte de feuille périmée rend une page entière sans
+style, ce qui est le plus visible des 2 défauts et était le seul des 2 que
+ce script laissait passer.
 
 Usage : python3 scripts/verifier-csp.py [dossier de construction]
 Sortie : 0 si toutes les pages concordent, 1 sinon.
@@ -15,13 +19,33 @@ import pathlib
 import re
 import sys
 
-MOTIF_CSP = re.compile(r"script-src[^;\"]*?'(sha256-[A-Za-z0-9+/=]+)'")
-MOTIF_INLINE = re.compile(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", re.S)
-# Une page de redirection n'a aucun script : sa politique n'a donc pas de
-# script-src à empreintes, ce qui la faisait compter comme « sans CSP ».
-# Le contrôle distingue maintenant « aucune politique » de « une politique
-# sans empreinte, parce qu'il n'y a rien à signer ».
-MOTIF_POLITIQUE = re.compile(r"Content-Security-Policy", re.I)
+# La politique se lit dans sa balise, pas dans la page : une page qui cite sa
+# propre politique en exemple contient le mot « script-src » avant la balise,
+# et une recherche menée sur le document entier relevait alors une directive
+# sans empreinte, donc déclarait fautive une page parfaitement signée.
+# Le contenu est délimité par le guillemet qui l'ouvre, et lui seul : les
+# empreintes y sont entre apostrophes simples, qu'une classe excluant les 2
+# sortes de guillemets coupait dès la première.
+# Hugo minifie la page et retire les guillemets d'un attribut qui n'en a pas
+# besoin : http-equiv=Content-Security-Policy arrive sans guillemet, content
+# les garde puisque sa valeur contient des espaces. Le contenu est délimité
+# par le guillemet qui l'ouvre, et lui seul : les empreintes y sont entre
+# apostrophes simples, qu'une classe excluant les 2 sortes coupait dès la
+# première.
+MOTIF_META = re.compile(
+    r"""<meta[^>]+http-equiv=["']?Content-Security-Policy["']?[^>]+content=(["'])(.*?)\1""",
+    re.I | re.S)
+# Une directive peut porter plusieurs empreintes : on isole d'abord la
+# directive, ensuite on y relève les empreintes une par une.
+MOTIF_DIRECTIVE = {
+    "script-src": re.compile(r"\bscript-src([^;]*)"),
+    "style-src": re.compile(r"\bstyle-src([^;]*)"),
+}
+MOTIF_EMPREINTE = re.compile(r"sha256-[A-Za-z0-9+/=]+")
+MOTIF_BLOC = {
+    "script-src": re.compile(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", re.S),
+    "style-src": re.compile(r"<style[^>]*>(.*?)</style>", re.S),
+}
 
 
 def empreinte(texte):
@@ -35,38 +59,48 @@ def main():
         print(f"aucune page dans {racine}", file=sys.stderr)
         return 1
 
-    fautives = []
-    sans_csp = []
-    sans_script = []
+    fautives, orphelines, sans_csp, sans_bloc = [], [], [], []
     for page in pages:
         html = page.read_text(encoding="utf-8")
-        declarees = set(MOTIF_CSP.findall(html))
-        enlignes = [s for s in MOTIF_INLINE.findall(html) if s.strip()]
-        if not declarees:
-            if MOTIF_POLITIQUE.search(html) and not enlignes:
-                sans_script.append(page)
-            else:
-                sans_csp.append(page)
+        politique = MOTIF_META.search(html)
+        if not politique:
+            sans_csp.append(page)
             continue
-        for script in enlignes:
-            if empreinte(script) not in declarees:
-                fautives.append((page, empreinte(script)))
+        contenu = politique.group(2)
+        signe = False
+        for directive, motif in MOTIF_DIRECTIVE.items():
+            trouve = motif.search(contenu)
+            declarees = set(MOTIF_EMPREINTE.findall(trouve.group(1))) if trouve else set()
+            blocs = [b for b in MOTIF_BLOC[directive].findall(html) if b.strip()]
+            attendues = {empreinte(b) for b in blocs}
+            signe = signe or bool(declarees)
+            for manquante in sorted(attendues - declarees):
+                fautives.append((page, directive, manquante))
+            # Une empreinte déclarée sans bloc correspondant ne casse rien
+            # aujourd'hui : elle signale un bloc supprimé dont la politique
+            # garde la trace, et elle masque la prochaine divergence.
+            for restante in sorted(declarees - attendues):
+                orphelines.append((page, directive, restante))
+        if not signe:
+            sans_bloc.append(page)
 
     print(f"{len(pages)} pages contrôlées")
-    if sans_script:
-        print(f"  politique sans empreinte, faute de script en ligne : {len(sans_script)}")
-        for p in sans_script[:5]:
+    if sans_bloc:
+        print(f"  politique sans empreinte, faute de bloc en ligne : {len(sans_bloc)}")
+        for p in sans_bloc[:5]:
             print(f"    {p}")
     if sans_csp:
         print(f"  AUCUNE politique : {len(sans_csp)}")
         for p in sans_csp[:5]:
             print(f"    {p}")
-    if fautives:
-        print(f"  empreintes qui divergent : {len(fautives)}")
-        for p, e in fautives[:5]:
-            print(f"    {p} attend {e}")
+    for titre, lot in (("empreintes qui divergent", fautives), ("empreintes orphelines", orphelines)):
+        if lot:
+            print(f"  {titre} : {len(lot)}")
+            for p, d, e in lot[:6]:
+                print(f"    {p} · {d} · {e}")
+    if fautives or orphelines:
         return 1
-    print("  toutes les empreintes concordent")
+    print("  toutes les empreintes concordent, scripts et feuilles")
     return 0
 
 

@@ -2,7 +2,7 @@
 title: "Ma carte mentale me limitait plus que mon niveau technique"
 date: 2026-09-07
 draft: false
-description: "Un projet SaaS livré en alternance, un démarrage laborieux, et 2 conversations qui m'ont fait changer de méthode. Ce que je retire d'avoir avancé lentement avant de comprendre."
+description: "Un projet SaaS livré en alternance, un démarrage laborieux et 2 conversations qui m'ont fait changer de méthode. Ce que je retire d'avoir avancé lentement avant de comprendre."
 tags: ["saas", "backend", "methode", "alternance", "apprentissage"]
 categories: ["méthode"]
 ---

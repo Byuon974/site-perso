@@ -1,6 +1,6 @@
 ---
 title: "Fichiers d'état du système sous /etc"
-description: "Référence d'exploitation des fichiers que les commandes d'administration écrivent : bases de comptes (passwd, shadow, group, gshadow), outils d'édition et de validation dédiés, résolution par NSS, et la règle qui associe à chaque fichier de `/etc` son éditeur sûr."
+description: "Référence d'exploitation des fichiers que les commandes d'administration écrivent : bases de comptes (passwd, shadow, group, gshadow), outils d'édition et de validation dédiés, résolution par NSS et la règle qui associe à chaque fichier de `/etc` son éditeur sûr."
 tags: ["linux", "cli", "passwd", "shadow", "nss", "runbook", "etc", "securite"]
 # Partie du livre des notes et rang dans cette partie : la table des
 # chapitres les lit, le classement par année ne voulait rien dire pour
