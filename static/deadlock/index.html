@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'sha256-4mo4PEEEBJ1R40Em7OLEUjU5k4uzGotRNFcTpPbzDNw=' 'sha256-sRyjF5YOaWJ+GnaB+Tc4v3WVejGHlYyYmRoqnCziZ3E='; script-src 'sha256-HbjISjaqWizvGINLrfKX0q8DeXxdui1iWlJxU/+gJH4='; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'sha256-4mo4PEEEBJ1R40Em7OLEUjU5k4uzGotRNFcTpPbzDNw=' 'sha256-m0B5QVOVJfmXT4XMfvyMXP9CmFmmhzdzATGAtIt+xsc='; script-src 'sha256-mmhXgLIp1d1n18I5/0H5kSdIg9KGrVOzpNbtjwrhk9A='; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="21 claims about how hard Deadlock is to learn, each tested against the game client files and public match statistics. Every figure traces to a file and can be recomputed in the page.">
 <link rel="canonical" href="https://nexus-tvs.xyz/deadlock/">
@@ -393,7 +393,7 @@ footer { font-size: .78rem; color: var(--muted); }
 .gr-l{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:16px 0 0;font-size:.8125rem;color:var(--muted)}
 .gr-ramp{display:flex}
 .gr-ramp>span{width:30px;height:12px}
-.dumbs{max-width:62rem}.falsif{background:var(--panel-2);border-top:3px solid var(--warn-ink);padding:18px 18px 16px}.falsif-s{margin:0 0 8px;font-size:1rem;font-weight:700;line-height:1.35}.falsif-a{margin:0;font-size:1rem;line-height:1.5;color:var(--ink-2)}.falsif-note{grid-column:1/-1;margin:4px 0 0;font-size:1rem;line-height:1.55;color:var(--ink-2);max-width:70ch}
+.dumbs{max-width:62rem}
 .dumb{display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
 .dumb-n{width:150px;flex:none;font-size:1rem}
 .dumb-v{width:84px;flex:none;text-align:right;font-family:var(--font-data);font-size:.8125rem;color:var(--muted)}
@@ -420,6 +420,15 @@ footer { font-size: .78rem; color: var(--muted); }
   .gr{grid-template-columns:96px repeat(11,minmax(0,1fr)) 62px!important}
   .gr-n{font-size:.8125rem}
 }
+
+/* Colonne vertebrale : ce qui a ete compte, puis ce que la mesure ne dit
+   pas. Les 2 existaient dans les donnees et n'etaient rendus que dans le
+   tableau de synthese, en petit. Une question se juge sur les 2. */
+.spine{margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}
+.spine-h{margin:0 0 4px;font-size:.8125rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--info-ink)}
+.spine-lim .spine-h{color:var(--warn-ink)}
+.spine-t{margin:0;font-size:1rem;line-height:1.55;color:var(--ink-2);max-width:68ch}
+.spine-t b{font-family:var(--font-data);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -502,6 +511,12 @@ function strip(v, question, answer, kpis, { prov, also = [] } = {}) {
   return el('div', { class: 'strip ' + v.st },
     el('div', { class: 'q' }, el('p', { class: 'eyebrow', text: v.claim ? 'Claim tested: ' + v.claim : 'Reference' }), el('h2', { class: 'qh', text: question }), verdictLine(v), ...answerBlock(answer),
       also.filter(k => VER[k]).length ? el('div', { class: 'also' }, el('span', { class: 'note', text: 'Also tested on this page:' }), ...also.filter(k => VER[k]).map(k => el('span', { class: 'chip' }, el('i', { class: 'sw', style: `background:var(--${VER[k].st})` }), `${VER[k].claim} — ${VER[k].word.toLowerCase()}`))) : null,
+      v.measure ? el('div', { class: 'spine' },
+        el('p', { class: 'spine-h', text: 'What was counted' }),
+        el('p', { class: 'spine-t' }, v.figure ? el('b', { text: v.figure + ' ' }) : null, v.measure)) : null,
+      v.limit ? el('div', { class: 'spine spine-lim' },
+        el('p', { class: 'spine-h', text: 'What this does not show' }),
+        el('p', { class: 'spine-t', text: v.limit })) : null,
       prov ? el('p', { class: 'note prov', text: 'Source: ' + prov }) : null),
     el('div', { class: 'kpis' }, ...kpis.map(([v, label, kst, rule]) => el('div', { class: 'kpi ' + (kst || '') }, el('b', { text: v }), el('span', { text: label }), rule ? el('small', { text: rule }) : null))));
 }
@@ -1097,14 +1112,6 @@ function ranksPage() {
           { nom: 'Deaths per 10 min', a: T2[0].deaths_per_10min, b: T2[T2.length - 1].deaths_per_10min, fmt: v => n2.format(v) },
           { nom: 'Souls lost on death', a: T2[0].death_loss_pct_nw * 100, b: T2[T2.length - 1].death_loss_pct_nw * 100, fmt: v => n2.format(v) + '%' }
         ])),
-      panel('What would have changed this verdict', 'Stated before the counting, so the result could not be fitted to the conclusion afterwards.',
-        el('div', { class: 'grid g3' },
-          ...[['If every row had been flat', 'The complaint would stand whole: nothing a player does would register anywhere in the record.'],
-              ['If deaths had fallen with rank', 'Survival would be the skill the game measures, and the usual advice to stop dying would be right.'],
-              ['If the gradients had come from one measure alone', 'A single moving number is as easily an artefact of matchmaking as a sign of skill.']]
-            .map(([si, alors]) => el('div', { class: 'falsif' },
-              el('p', { class: 'falsif-s', text: si }), el('p', { class: 'falsif-a', text: alors }))),
-          el('p', { class: 'falsif-note', text: 'The first happened and the other two did not, which is why this lands on mostly rather than supported. Rank is also not skill: it is what matchmaking believes about a player, and the two part company for anyone who plays in a group.' }))),
       panel('Do “goofy builds” win more at low rank?', 'A YouTube reply claimed beginners win with odd builds they understand. Test: win rate of the less-bought half of items against the most-bought half, at low rank (badge ≤ 36) and high rank (badge ≥ 86).',
         el('div', { class: 'tscroll', tabindex: '0', role: 'group' }, el('table', {}, el('thead', {}, el('tr', {}, ...['Bracket', 'Common items', 'Rare items', 'Rare edge', 'Purchases on common half'].map((t, i) => el('th', { scope: 'col', class: i ? 'num' : null, text: t })))),
           el('tbody', {}, ...[['Low rank', b.low], ['High rank', b.high]].map(([n, v]) => el('tr', {}, el('th', { scope: 'row', text: n }), el('td', { class: 'num', text: pct(v.common_wr) }), el('td', { class: 'num', text: pct(v.rare_wr) }),

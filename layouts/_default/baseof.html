@@ -27,11 +27,10 @@
          sidebar.js a disparu avec le tiroir mobile : le bandeau passe à la
          ligne tout seul. init-notes.js porte l'amorce de littlefoot et le
          filtre des notes, qui étaient écrits en ligne dans les gabarits : les
-         sortir laisse une seule balise script en ligne dans tout le site,
-         celle du thème, dont l'empreinte peut alors être déclarée en CSP. */}}
+         sortir laisse le site sans aucune balise script en ligne, ce qui permet
+         une politique de sécurité sans empreinte à maintenir. */}}
     {{ $scripts := slice
          (resources.Get "js/image-viewer.js")
-         (resources.Get "js/theme-toggle.js")
          (resources.Get "js/scrollspy.js")
          (resources.Get "js/init-pages.js")
        | resources.Concat "js/site.js" | minify | fingerprint "sha256" }}
