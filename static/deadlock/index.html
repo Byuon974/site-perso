@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'sha256-4mo4PEEEBJ1R40Em7OLEUjU5k4uzGotRNFcTpPbzDNw=' 'sha256-Lo3k9Ne2maskc3D+5Q9MBLgLDmCmuPNQjvl1TipHAaE='; script-src 'sha256-fXfjQd6vEUT4Kg0aO8hQPJJqGr6yMzW1yg9kNDmwDzE='; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'sha256-4mo4PEEEBJ1R40Em7OLEUjU5k4uzGotRNFcTpPbzDNw=' 'sha256-yJwP2MKrLvFuPz8/ac9rtfZ91E2asm8Q5Eevwv+ENsU='; script-src 'sha256-fXfjQd6vEUT4Kg0aO8hQPJJqGr6yMzW1yg9kNDmwDzE='; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="21 claims about how hard Deadlock is to learn, each tested against the game files and public match statistics. Every figure names its source.">
 <link rel="canonical" href="https://nexus-tvs.xyz/deadlock/">
@@ -404,6 +404,12 @@ figure.fig { margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .78rem; color: var(--ink-2); }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
 #tip { position: fixed; z-index: 30; pointer-events: none; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; font: 12.5px/1.45 var(--font-body); font-variant-numeric: tabular-nums; box-shadow: 0 6px 18px rgba(0,0,0,.2); max-width: 280px; }
+/* Sans script la page n'a rien a montrer : elle se dessine entierement
+   dans le navigateur. Un cadre vide sans un mot est un defaut, pas une
+   degradation. Le repli dit ou sont les 2 sources. */
+.sansjs { background: var(--panel); border-top: 4px solid var(--warn); padding: 24px 26px; }
+.sansjs p { margin: 0 0 10px; max-width: 72ch; line-height: 1.6; }
+.sansjs p:last-child { margin-bottom: 0; }
 .segwrap { display: flex; flex-direction: column; gap: 16px; }
 .seg { display: flex; height: 48px; }
 .seg-p { display: flex; align-items: center; justify-content: center; min-width: 0;
@@ -523,6 +529,14 @@ footer { font-size: .78rem; color: var(--muted); }
 </nav>
 <div class="backdrop" id="backdrop" hidden></div>
 <main class="wrap" id="main">
+  <noscript><div class="sansjs">
+    <p><b>This page draws every figure in the browser.</b> With JavaScript off it has
+    nothing to show, which is why you are looking at an empty frame.</p>
+    <p>Nothing here is hidden behind that: the two sources are public and the figures
+    recompute from them in a few minutes. The game files come from the
+    <a href="https://github.com/SteamDatabase/GameTracking-Deadlock" rel="noopener">GameTracking-Deadlock</a>
+    repository, the match statistics from <a href="https://deadlock-api.com" rel="noopener">deadlock-api.com</a>.</p>
+  </div></noscript>
   <section class="page" id="overview" data-title="Overview" data-group="Summary"></section>
   <section class="page" id="voices" data-title="Critics" data-group="Evidence" data-sub="What critics, players and 1 developer say."></section>
   <section class="page" id="defenders" data-title="Defenders" data-group="Evidence" data-sub="What the game’s defenders argue, checked against the files and match data."></section>

@@ -64,7 +64,7 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src data:; style-src 'sha256-3xfwfEzV8IIILSFpF9PwyXeteBWpYgceddHA6MIEBp8='; script-src 'sha256-DW7kFndonNq/7kv3AxSr/uxS21L9cAHK4cYnEvwDgck='; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types cabinet-modele" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src data:; style-src 'sha256-naBE/gY7k+oXt8BI/fHPoj/VMRzIaQ77fL0feH+cS1s='; script-src 'sha256-DW7kFndonNq/7kv3AxSr/uxS21L9cAHK4cYnEvwDgck='; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types cabinet-modele" />
     <link rel="canonical" href="https://nexus-tvs.xyz/cabinet-cognitif/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cabinet cognitif : 12 exercices de calcul et d'attention</title>
@@ -939,6 +939,17 @@
         }
       }
 
+      /* Sans script la page n'a aucun exercice à lancer. Un écran vide sans
+         un mot est un défaut, pas une dégradation. */
+      .sansjs {
+        background: var(--surface);
+        border-left: 5px solid var(--accent);
+        padding: 20px 22px;
+        margin: 0 0 24px;
+      }
+      .sansjs p { margin: 0 0 10px; max-width: 70ch; line-height: 1.6; }
+      .sansjs p:last-child { margin-bottom: 0; }
+
       .fixation-cross::before,
       .fixation-cross::after {
         content: "";
@@ -1681,6 +1692,12 @@
     </header>
 
     <main id="main">
+      <noscript><div class="sansjs">
+        <p><b>Les exercices tournent dans le navigateur.</b> Sans JavaScript la page
+        n'a rien à lancer, et c'est pourquoi elle paraît vide sous ce message.</p>
+        <p>Les cours, eux, sont du texte : ils restent lisibles plus bas, et rien
+        n'est envoyé nulle part, ici pas plus qu'avec le script actif.</p>
+      </div></noscript>
       <section class="hero" id="hero">
         <!-- Un enfant seul devant l'écran doit savoir quoi faire ; le corps est
              enveloppé pour que la grille puisse l'escamoter sans animer de
