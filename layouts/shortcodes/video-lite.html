@@ -8,6 +8,12 @@ Usage:
 
 {{ $src := strings.TrimPrefix "/" (.Get "src") | relURL }}
 {{ $poster := strings.TrimPrefix "/" (.Get "poster") | relURL }}
+{{/* Les dimensions de l'affiche se lisent dans le fichier et ne se
+     saisissent pas : sans elles le navigateur ne réserve aucune place et
+     la page saute quand l'image arrive. Lues ainsi, une affiche ne peut
+     pas entrer sans les porter. */}}
+{{ $img := resources.Get (strings.TrimPrefix "/" (.Get "poster")) }}
+{{ if not $img }}{{ errorf "video-lite : affiche introuvable dans assets, %q" (.Get "poster") }}{{ end }}
 {{ $title := default "Lire la vidéo" (.Get "title") }}
 
 
@@ -48,6 +54,8 @@ Usage:
     <img
       class="video-lite__poster"
       src="{{ $poster }}"
+      width="{{ $img.Width }}"
+      height="{{ $img.Height }}"
       alt=""
       loading="lazy"
       decoding="async"

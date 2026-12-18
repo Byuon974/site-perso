@@ -16,7 +16,11 @@
 
     <dialog id="fullscreen" aria-label="Image en plein écran"></dialog>
 
+    {{/* Même condition que la feuille dans head.html : 10 719 octets de
+         script qui n'avaient rien à transformer sur aucune page. */}}
+    {{ if findRE "footnote-ref" .Content 1 }}
     <script defer src="{{ "vendor/littlefoot/littlefoot.js" | relURL }}"></script>
+    {{ end }}
     {{/* Les scripts de toutes les pages partent en un seul fichier, dont le
          nom porte l'empreinte SHA-256 du contenu. Un changement dans n'importe
          lequel change l'adresse : le navigateur ne peut pas resservir une

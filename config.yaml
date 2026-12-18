@@ -88,3 +88,8 @@ module:
     # static/, à son adresse habituelle.
     - source: static/cv
       target: assets/cv
+    # Les affiches de vidéo sont montées dans assets pour que le gabarit
+    # lise leurs dimensions dans le fichier. Elles restent publiées par
+    # static/, à leur adresse habituelle.
+    - source: static/videos
+      target: assets/videos

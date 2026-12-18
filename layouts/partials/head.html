@@ -4,7 +4,12 @@
 {{/* L'accueil porte le titre du site seul : « Accueil » ne renseigne
      personne dans un résultat de recherche et mange les premiers
      caractères, les seuls que Google affiche en entier. */}}
-<title>{{ if and .Title (not .IsHome) }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
+{{/* Le titre du site fait 46 signes. Accroché à chaque page, il poussait
+     18 titres au-delà des 60 que les moteurs affichent, et le lecteur y
+     voyait le suffixe plutôt que la page. L'accueil garde le titre entier,
+     puisque c'est lui qui représente le domaine ; les autres pages portent
+     le seul nom de domaine, qui tient en 9 signes. */}}
+<title>{{ if and .Title (not .IsHome) }}{{ .Title }} · nexus-tvs{{ else }}{{ .Site.Title }}{{ end }}</title>
 
 {{/* Politique de sécurité du contenu. GitHub Pages ne permet pas d'envoyer
      d'en-tête, la balise équivalente fait le même travail pour tout ce qui
@@ -31,7 +36,13 @@
      print.css reste à part, en media="print" : elle ne doit pas peser sur
      le rendu écran. littlefoot aussi, pour rester remplaçable d'un bloc. */}}
 <link rel="preload" href="{{ "fonts/jetbrains-mono-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{/* littlefoot n'est chargé que par une page qui a des notes de bas de
+     page. Sans cette condition ses 5 062 octets de feuille partaient sur
+     les 36 pages, en tête de document donc sur le chemin critique du
+     rendu, alors qu'aucune page n'a d'appel de note. */}}
+{{ if findRE "footnote-ref" .Content 1 }}
 <link rel="stylesheet" href="{{ "vendor/littlefoot/littlefoot.css" | relURL }}" />
+{{ end }}
 {{ $feuilles := slice
   (resources.Get "css/main.css")
   (resources.Get "css/fonts.css")

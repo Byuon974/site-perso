@@ -3112,3 +3112,15 @@ html {
 @media (max-width: 34rem) {
   .figure-paire { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ── NOTES DE BAS DE PAGE ────────────────────────────────────────────
+   littlefoot anime son bouton et son infobulle sans consulter
+   prefers-reduced-motion. Sa feuille est un fichier fournisseur qu'une
+   mise à jour écraserait, donc la correction passe par les 2 propriétés
+   personnalisées qu'elle expose, depuis la feuille du site. */
+@media (prefers-reduced-motion: reduce) {
+  .littlefoot {
+    --button-transition: none;
+    --popover-transition: none;
+  }
+}

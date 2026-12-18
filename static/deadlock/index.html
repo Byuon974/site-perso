@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'sha256-4mo4PEEEBJ1R40Em7OLEUjU5k4uzGotRNFcTpPbzDNw=' 'sha256-Tp7nLvurbB/tPuH/CKmKvdQ/KkMZHEgB0aXuyxjDw1U='; script-src 'sha256-x9DOUnPDroNG6Y9pqXZJ3W6z8P0iM1NgkFTrhfIIyeU='; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'sha256-4mo4PEEEBJ1R40Em7OLEUjU5k4uzGotRNFcTpPbzDNw=' 'sha256-QbpSB6JZgHWZ5Ek8RL+KSRUxu3T3SNGBmxJWC4xfXRU='; script-src 'sha256-x9DOUnPDroNG6Y9pqXZJ3W6z8P0iM1NgkFTrhfIIyeU='; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="21 claims about how hard Deadlock is to learn, each tested against the game client files and public match statistics. Every figure traces to a file and can be recomputed in the page.">
+<meta name="description" content="21 claims about how hard Deadlock is to learn, each tested against the game files and public match statistics. Every figure names its source.">
 <link rel="canonical" href="https://nexus-tvs.xyz/deadlock/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nexus-tvs.xyz/deadlock/">
@@ -62,7 +62,7 @@ a { color: var(--accent-ink-2); }
    aligne sur une seule ligne de base. Il remplace la colonne laterale, qui
    tenait les 18 pages en permanence alors qu'on n'en lit qu'une a la fois :
    la liste passe derriere un bouton qui dit ou l'on en est. */
-.app { display: block; min-height: 100vh; }
+.app { display: block; min-height: 100svh; }
 .masthead { position: sticky; top: 0; z-index: 40; background: var(--brand);
   border-bottom: 2px solid var(--brass); display: flex; flex-wrap: wrap;
   align-items: center; gap: 10px clamp(14px, 2vw, 28px);
@@ -102,7 +102,7 @@ a { color: var(--accent-ink-2); }
 .search input { width: 100%; font: .9rem var(--font-body); color: var(--ink); background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 8px 52px 8px 34px; }
 .search svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--muted); }
 .search kbd { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font: .68rem var(--font-data); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; background: var(--panel); }
-.results { position: absolute; left: 0; right: 0; top: calc(100% + 6px); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 30px rgba(0,0,0,.2); max-height: 60vh; overflow-y: auto; padding: 6px; list-style: none; margin: 0; }
+.results { position: absolute; left: 0; right: 0; top: calc(100% + 6px); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 30px rgba(0,0,0,.2); max-height: 60dvh; overflow-y: auto; padding: 6px; list-style: none; margin: 0; }
 .results li button { width: 100%; text-align: left; display: flex; gap: 10px; align-items: baseline; border: 0; background: transparent; padding: 7px 9px; border-radius: 5px; color: var(--ink); }
 .results li button:hover, .results li button.on { background: var(--panel-2); }
 .results .kind { font: 600 .68rem var(--font-body); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); min-width: 4.6rem; }
