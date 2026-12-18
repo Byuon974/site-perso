@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'sha256-4mo4PEEEBJ1R40Em7OLEUjU5k4uzGotRNFcTpPbzDNw=' 'sha256-QbpSB6JZgHWZ5Ek8RL+KSRUxu3T3SNGBmxJWC4xfXRU='; script-src 'sha256-x9DOUnPDroNG6Y9pqXZJ3W6z8P0iM1NgkFTrhfIIyeU='; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'sha256-4mo4PEEEBJ1R40Em7OLEUjU5k4uzGotRNFcTpPbzDNw=' 'sha256-Lo3k9Ne2maskc3D+5Q9MBLgLDmCmuPNQjvl1TipHAaE='; script-src 'sha256-fXfjQd6vEUT4Kg0aO8hQPJJqGr6yMzW1yg9kNDmwDzE='; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="21 claims about how hard Deadlock is to learn, each tested against the game files and public match statistics. Every figure names its source.">
 <link rel="canonical" href="https://nexus-tvs.xyz/deadlock/">
@@ -237,6 +237,8 @@ td.small a { display: inline-block; padding-block: 3px; }
 .strip.warn .vword { color: var(--warn); } .strip.good .vword { color: var(--good-ink); }
 .strip.info .vword { color: var(--info-ink); }
 .kpi-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
+.repose { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.repose-t { margin: 6px 0 0; font: 400 var(--t-13)/1.6 var(--font-data); color: var(--ink-3); }
 section.page { scroll-margin-top: 90px; }
 section.page { display: flex; flex-direction: column; gap: 16px; }
 section.page[hidden] { display: none; }
@@ -587,11 +589,14 @@ function strip(v, question, answer, kpis, { prov, also = [] } = {}) {
       v.limit ? el('div', { class: 'spine spine-lim' },
         el('p', { class: 'spine-h', text: 'Step 2 · what this does not show' }),
         el('p', { class: 'spine-t', text: v.limit })) : null,
-      prov ? el('p', { class: 'note prov', text: 'Source: ' + prov }) : null),
+      null),
     el('div', { class: 'kpis' },
       el('p', { class: 'vlab', text: 'Verdict' }),
       el('p', { class: 'vword', text: v.word || '—' }),
-      el('div', { class: 'kpi-grid' }, ...kpis.map(([x, label, kst, rule]) => el('div', { class: 'kpi ' + (kst || '') }, el('b', { text: x }), el('span', { text: label }), rule ? el('small', { text: rule }) : null)))));
+      el('div', { class: 'kpi-grid' }, ...kpis.map(([x, label, kst, rule]) => el('div', { class: 'kpi ' + (kst || '') }, el('b', { text: x }), el('span', { text: label }), rule ? el('small', { text: rule }) : null))),
+      prov ? el('div', { class: 'repose' },
+        el('p', { class: 'vlab', text: 'What this rests on' }),
+        el('p', { class: 'repose-t', text: prov })) : null));
 }
 const panel = (title, sub, ...kids) => el('div', { class: 'panel' }, el('div', { class: 'panel-h' }, el('h2', { text: title }), sub ? el('p', { text: sub }) : null), ...kids);
 // Every chart carries its numbers: chrome() renders them as an accessible table under the chart (UK Analysis Function, USWDS).

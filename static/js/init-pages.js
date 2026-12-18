@@ -38,8 +38,19 @@
     var aucune = document.querySelector("[data-aucune]");
     etiquette.hidden = false;
 
-    champ.addEventListener("input", function () {
-      var q = champ.value.trim().toLowerCase();
+    // L'etat du filtre vit dans l'adresse. Sans cela une feuille filtree
+    // sur « mdadm » ne se partage pas : le destinataire recoit la feuille
+    // entiere, et le bouton Precedent ne defait pas la saisie. Le
+    // parametre est pose par replaceState, qui n'empile pas une entree
+    // d'historique a chaque frappe.
+    function ecrireAdresse(q) {
+      var u = new URL(location.href);
+      if (q) u.searchParams.set("q", q);
+      else u.searchParams.delete("q");
+      history.replaceState(null, "", u);
+    }
+
+    function appliquer(q, memoriser) {
       var total = 0;
 
       tables.forEach(function (table) {
@@ -62,7 +73,20 @@
         compte.textContent =
           q === "" ? "" : total + (total > 1 ? " lignes affichées" : " ligne affichée");
       }
+      if (memoriser) ecrireAdresse(q);
+    }
+
+    champ.addEventListener("input", function () {
+      appliquer(champ.value.trim().toLowerCase(), true);
     });
+
+    // Une adresse portant ?q= arrive filtree, et le champ montre la saisie
+    // qui l'a produite : un filtre actif que rien n'affiche est un piege.
+    var depart = new URL(location.href).searchParams.get("q");
+    if (depart) {
+      champ.value = depart;
+      appliquer(depart.trim().toLowerCase(), false);
+    }
   }
 
   function amorcer() {
