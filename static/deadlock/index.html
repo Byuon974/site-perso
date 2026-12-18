@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'sha256-4mo4PEEEBJ1R40Em7OLEUjU5k4uzGotRNFcTpPbzDNw=' 'sha256-yJwP2MKrLvFuPz8/ac9rtfZ91E2asm8Q5Eevwv+ENsU='; script-src 'sha256-fXfjQd6vEUT4Kg0aO8hQPJJqGr6yMzW1yg9kNDmwDzE='; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'sha256-4mo4PEEEBJ1R40Em7OLEUjU5k4uzGotRNFcTpPbzDNw=' 'sha256-GFIOyVSkx24Wm9+WNEjhaIId1zUHDjA+xjtYSUMvcAQ='; script-src 'sha256-fARPXLhpomvUdIXeqiZRCpSvaOlXOC2gLXBsseqTvzc='; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="21 claims about how hard Deadlock is to learn, each tested against the game files and public match statistics. Every figure names its source.">
 <link rel="canonical" href="https://nexus-tvs.xyz/deadlock/">
@@ -282,8 +282,8 @@ ul.alist { padding-left: 1.2em; display: grid; gap: 3px; } ul.alist li::marker {
 .g4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 .voice { gap: 8px; }
 .dcard { display: flex; flex-direction: column; gap: 8px; }
-.dcard .said { border-left: 3px solid var(--accent); padding: 2px 0 2px 10px; font-size: .88rem; color: var(--ink); }
-.dcard .said.c { border-left-color: var(--serious); }
+.dcard .said { border-left: 3px solid var(--line); padding: 2px 0 2px 10px; font-size: .88rem; color: var(--ink); }
+.dcard .said.c { border-left-color: var(--accent); }
 .dcard .said small { display: block; font: 600 .7rem var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
 .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 10px; }
 .games > div { background: var(--panel-2); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 6px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
@@ -331,7 +331,7 @@ details.dt summary { cursor: pointer; font: 600 .78rem var(--font-body); color: 
 .voice blockquote::before { content: "“"; color: var(--brass-ink); } .voice blockquote::after { content: "”"; color: var(--brass-ink); }
 .voice .who { font: 500 .8rem var(--font-body); color: var(--muted); }
 .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 10px; counter-reset: f; }
-.flow div { background: var(--panel-2); border: 1px solid var(--line); border-top: 4px solid var(--crit); border-radius: 6px; padding: 10px 12px; font-size: .86rem; }
+.flow div { background: var(--panel-2); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 6px; padding: 10px 12px; font-size: .86rem; }
 .flow b { display: block; font-size: .92rem; margin-bottom: 2px; }
 .panel { background: var(--panel); border: 0; border-top: 4px solid var(--line); border-radius: 0;
   padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
@@ -797,38 +797,38 @@ function verdicts() {
       figure: `${S.nHalf} / ${S.catalog}`, measure: `items make half of all purchases. Tier 1 items are sold again in ${pct(S.tiers[1].sold / S.tiers[1].m)} of cases.`,
       limit: 'Routine can also mean a few items are simply better.', page: 'items' },
     decide: S && { st: Math.abs(S.r) > .3 ? 'info' : 'warn', finding: 'Win rates follow buy time', claim: 'Item choice decides too much of the match',
-      figure: n2.format(S.r), measure: `correlation between an item’s win rate and when it is bought. Win rates range ${pct(Math.min(...S.big.map(x => x.wr)))}–${pct(Math.max(...S.big.map(x => x.wr)))}, but the winning team buys earlier and more.`,
+      figure: n2.format(S.r), measure: `correlation between an item’s win rate and when it is bought. Win rates range ${pct(Math.min(...S.big.map(x => x.wr)))}–${pct(Math.max(...S.big.map(x => x.wr)))}, and the winning team buys earlier and more, so the spread measures the lead as much as the item.`,
       limit: 'Comparing players at equal net worth would isolate the item’s effect.', page: 'items' },
     guns: { st: 'serious', finding: 'A second game to learn per hero', page: 'guns', claim: 'The shooter adds a second layer of variables', figure: `${GAME.weapon_varying.length} / ${GAME.weapon_param_total}`,
-      measure: 'gun settings change from hero to hero: falloff, spread, headshot multiplier, bullet gravity…', limit: '“Too many” is a judgement; the page counts the amount.' },
+      measure: 'gun settings change from hero to hero: falloff, spread, headshot multiplier, bullet gravity…', limit: '“Too many” is a judgement. The count covers settings that differ between heroes, not settings a player must track.' },
     tutorial: { st: cov < .5 ? 'crit' : cov < .8 ? 'serious' : 'good', finding: 'It stops before the economy', page: 'tutorial', claim: 'The tutorial does not prepare you for a full match', figure: pct(cov),
       measure: `of ${GAME.mechanics.length} mechanics are named in the tutorial or guide. ${wrong} guide statements are contradicted by the files, and ${gaps} gaps raised by critics are confirmed.`, limit: '“Broken” cannot be measured from files; it needs player observation.' },
     death: { st: 'good', finding: 'The rules favour the side behind', page: 'death', claim: 'The game punishes instead of teaching', figure: `${R.respawn.max_respawn_time}s`,
-      measure: 'maximum respawn. The rules also slow down the leading player and send souls to players who are behind.', limit: 'Rules say nothing about how it feels. Measured by rank, beginners do not die more per minute; their matches last longer (see Ranks).' },
+      measure: 'maximum respawn. The rules also slow down the leading player and send souls to players who are behind.', limit: 'Rules say nothing about how it feels. By rank, beginners die at the same rate per minute; their matches simply last longer (see Ranks).' },
   };
   if (E) {
     V.learnplay = { st: 'serious', finding: 'Slow, and the gains are untaught', claim: 'Valve’s model: “you’ll learn some of those things over time”', figure: `+${n1.format(E.wrMed * 100)} pts`,
       measure: `win rate after 100+ matches on a hero versus the first 10. The biggest gains are in things the tutorial never mentions: objectives +${Math.round(E.by.obj.med * 100)}%, map pickups +${Math.round(E.by.buffs.med * 100)}%.`,
-      limit: 'Playing does teach, slowly. “Novices” are new to the hero, not always to the game. The API also counts experience over a player’s whole history, matches played after the measured one included, so players who dropped the hero sit in the novice bucket and they win less: the gap here is wider than the gap a fair split would show.', page: 'experience' };
+      limit: 'Playing does teach, slowly. “Novices” are new to the hero, and often not to the game. The API counts experience over a player’s whole history, including matches played after the one measured. Players who dropped the hero therefore sit in the novice bucket, and they win less, so the gap here runs wider than a fair split would show.', page: 'experience' };
     V.moba = { st: 'warn', finding: 'Knowledge moves more than aim', claim: 'It is a MOBA first: knowledge beats aim', figure: `+${n1.format(E.accAbs * 100)} pts`,
       measure: `accuracy gained with experience (+${Math.round(E.by.acc.med * 100)}%), small next to objective damage, up ${Math.round(E.by.obj.med * 100)}%, while deaths fall ${Math.round(E.by.deaths.med * 100)}%.`,
-      limit: 'Shows what experience changes, not that a better build wins: build quality is not in this data. The novice bucket also holds players who gave the hero up, which widens every gap on this page.', page: 'experience' };
+      limit: 'This measures what experience changes. Build quality is absent from the data, so nothing here says a better build wins. The novice bucket also holds players who gave the hero up, which widens every gap on this page.', page: 'experience' };
   }
   if (API && API.rank) {
     const t = API.rank.tiers, lo = t[0], hi = t[t.length - 1];
     V.ranks = { st: 'crit', finding: 'Longer, not deadlier', claim: 'Beginners get the longest, most draining matches', figure: `${n1.format(lo.minutes)} vs ${n1.format(hi.minutes)} min`,
       measure: `average match at ${lo.name} against ${hi.name}. Beginners also abandon ${n1.format(lo.abandon_rate / hi.abandon_rate)}× more often.`,
-      limit: 'Per minute, beginners do not die more; they die more per match because matches last longer.', page: 'ranks' };
+      limit: 'Beginners die more per match because matches last longer. Per minute the rate holds.', page: 'ranks' };
     const b = API.rank.builds;
     if (b) V.goofy = { st: 'good', finding: 'The edge is smaller at low rank', claim: '“Goofy builds you understand win at low rank”', figure: `+${n1.format((b.low.rare_wr - b.low.common_wr) * 100)} vs +${n1.format((b.high.rare_wr - b.high.common_wr) * 100)} pts`,
-      measure: 'win-rate edge of rarely bought items over common ones, at low rank vs high rank. The edge is smaller at low rank, not larger.', limit: 'Item win rates are biased by buy time; this compares the bias at both ends, not item strength.', page: 'ranks' };
+      measure: 'win-rate edge of rarely bought items over common ones, measured at each end of the ladder. The edge widens as rank rises, which is the opposite of the claim.', limit: 'Item win rates are biased by buy time; this compares the bias at both ends, not item strength.', page: 'ranks' };
   }
   const VO = GAME.voices.voices, crit = VO.filter(v => v.stance === 'critical').length;
   V.voices = { st: 'serious', finding: 'A steep curve, in their words', page: 'voices', claim: 'Critics and players report a steep learning curve', figure: `${crit} / ${VO.length}`,
     measure: 'collected voices are critical, including a long-time fan who still calls new-player onboarding “atrocious”. The rest are mixed or defend the design.', limit: 'A sample, not a survey: the game is invite-only and Steam reviews cannot be posted yet.' };
   const GE = GAME.guide_economy;
   V.outside = { st: 'crit', finding: 'Learned elsewhere', page: 'outside', claim: 'You learn the game from outside help, not from the game', figure: `${nf.format(GE.builds_words)} vs ${nf.format(GAME.tutorial.words)}`,
-    measure: 'words of in-game text for copying and auto-buying builds, against words in the whole tutorial and guide.', limit: 'Build tools are help too; the point is that they hand over answers instead of explaining them.' };
+    measure: 'words of in-game text for copying and auto-buying builds, against words in the whole tutorial and guide.', limit: 'Build tools are help too. They hand over answers instead of explaining them.' };
   const DF = GAME.voices.defenders || [];
   if (DF.length) V.defenders = { st: 'crit', finding: 'All of them concede the curve', claim: 'Even the game’s defenders say it is hard to learn', figure: `${DF.filter(d => d.concedes).length} / ${DF.length}`,
     measure: 'defender videos concede, in their own words, that learning is long, overwhelming or done outside the game. Their arguments are tested one by one.',
@@ -843,7 +843,7 @@ function verdicts() {
   if (API && API.novices && API.veterans) { const wr = a => sum(a.map(r => r.wins)) / sum(a.map(r => r.matches)), nv = wr(API.novices), vt = wr(API.veterans);
     V.sbmm = { st: 'serious', finding: 'You win half your games, whatever you learn', claim: 'Matchmaking hides a player’s progress', figure: `${pct(nv)} vs ${pct(vt)}`, page: 'matchmaking',
       measure: 'win rate in the first 10 matches on a hero against 100+ matches. Skill-based matchmaking pulls both toward 50%, so improvement never shows up as winning more.',
-      limit: 'Holding win rates near 50% is what the matchmaker is for; the cost is that results stop being feedback. Rank still rises.' }; }
+      limit: 'The matchmaker exists to hold win rates near 50%. The cost is that results stop being feedback; rank still rises.' }; }
   const MQ = typeof mmStats === 'function' ? mmStats() : null;
   if (MQ && MQ.std && MQ.rk) {
     V.mixed = { st: 'crit', finding: `1 in ${Math.round(1 / MQ.std.wide)} Standard matches holds a wide-gap party`, claim: 'Standard puts experienced players with newcomers', figure: `${pct(MQ.std.wide)} vs ${pct(MQ.rk.wide)}`, page: 'matchmaking',
@@ -886,7 +886,7 @@ function frame() {
         lo ? `Beginners play longer matches and quit ${n1.format(lo.abandon_rate / hi.abandon_rate)}× as often, from a small base (${p2(lo.abandon_rate)} against ${p2(hi.abandon_rate)}).` : null,
         VER.sbmm ? `Skill-based matchmaking holds win rates near 50% (${VER.sbmm.figure}, first 10 matches on a hero against 100+), so getting better does not show up as winning more.` : null,
         VER.mixed ? `${VER.mixed.finding}; Ranked allows none.` : null,
-        VER.reactions ? `When players raise this, ${VER.reactions.figure} of replies answer “skill issue” or “just buy X”: ${GAME.reactions.items_named} different items are offered as the fix.` : null,
+        VER.reactions ? `When players raise those complaints, ${VER.reactions.figure} of replies answer “skill issue” or “just buy X”: ${GAME.reactions.items_named} different items are offered as the fix.` : null,
         VER.map ? `Lane or objective numbers were retuned on ${VER.map.figure} separate days since ${new Date(GAME.history.since).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}.` : null]),
       col('What it does not show', [
         'Causes. Every figure is a correlation in aggregated public data, not an experiment.',
@@ -1081,7 +1081,7 @@ function defendersPage() {
       [`No. All ${DF.length} defender videos, read in full, concede a long or overwhelming learning curve, and most offer a workaround instead of a fix:`, ['copy a build;', 'watch a guide;', 'play hundreds of hours.'], 'Their arguments are tested one by one, and one of them corrected an error on this dashboard.'],
       [[`${DF.filter(d => d.concedes).length}/${DF.length}`, 'defenders concede the curve', 'serious'], [String(who('builds').length + who('annotations').length - DF.filter(d => d.args.includes('builds') && d.args.includes('annotations')).length), 'send new players to player builds', 'crit'],
        [`${crit}/${A.length}`, 'arguments that end up supporting the critics', 'serious'], ['1', 'correction made to this dashboard', 'good', 'mid-boss revive']], { prov: `${DF.length} YouTube videos (Aug 2025 – Sep 2026), transcripts read in full; client files ${build}` }),
-    panel('Arguments, tested', 'Each argument is quoted from the videos below, then checked against the client files and the match data on the other pages. The colour follows the dashboard’s scale: red when the check backs the critics, green when it backs the defender.',
+    panel('Arguments, tested', 'Each argument is quoted from the videos below, then checked against the client files and the match data on the other pages. The colour follows the dashboard’s scale: green when the check backs the critics, brass when it backs the defender.',
       el('div', { class: 'tscroll', tabindex: '0', role: 'group' }, el('table', { class: 'argtable' }, el('thead', {}, el('tr', {}, ...['Argument', 'Made by', 'What the data says', 'Verdict'].map(t => el('th', { scope: 'col', text: t })))),
         el('tbody', {}, ...A.map(a => el('tr', {}, el('th', { scope: 'row', text: a.arg }),
           el('td', { class: 'small', text: a.by || (a.k === 'queue' ? [...who('queue'), 'YouTube comments'].join(', ') : who(a.k).join(', ') || '—') }),
@@ -1106,7 +1106,7 @@ function defendersPage() {
         el('div', { style: 'display:flex;flex-direction:column;gap:6px' }, badge('good', 'Value confirmed by the press'),
           el('p', { class: 'small', text: `The win counts are placeholders (${GAME.ranked.placeholders.join(', ')}) filled by Valve’s servers. The patch notes fill them in: ${GAME.voices.sbmm.ranked_gate.text} (${GAME.voices.sbmm.ranked_gate.src}), and each hero stays locked for ranked until it has its own wins. The effect the comment describes, experienced players held in Standard with newcomers, follows from that rule. See the Matchmaking page.` }),
           lo ? el('p', { class: 'small', text: `Measured: ${lo.name} matches average ${n1.format(lo.minutes)} min (${hi.name}: ${n1.format(hi.minutes)}), not an hour. The stomp split is measured on the Matchmaking page.` }) : null))),
-    panel('The defenders', 'Blue: what they defend. Orange: what they concede in the same video. Quotes are kept short and link to the video.',
+    panel('The defenders', 'Grey: what they defend. Brass: what they concede in the same video. Quotes are kept short and link to the video.',
       el('div', { class: 'grid g2' }, ...DF.map(d => el('article', { class: 'panel dcard', style: 'background:var(--panel-2)' },
         el('div', { class: 'chips' }, badge('info', 'Defends the game'), el('span', { class: 'chip', text: d.hours })),
         el('h3', {}, el('a', { href: d.url, target: '_blank', rel: 'noopener', text: d.channel }), el('span', { class: 'note', text: ` · ${d.title} · ${d.date}` })),
@@ -1121,7 +1121,7 @@ function outsidePage() {
   const types = new Set(O.map(o => o.type.split(' ')[0])).size;
   $('#outside').replaceChildren(
     strip(VER.outside, 'Does the game teach, or do players learn elsewhere?',
-      ['For items, the client offers ways to copy instead of explanations:', ['public builds written by players;', 'Valve’s beginner builds;', 'a Quickbuy queue that buys and sells for you;', `popularity tables for all ${GE.popular_heroes} heroes.`], 'That machinery uses more words than the whole tutorial and guide. Around it, trackers, tier lists and build sites fill the gap.'],
+      ['For items, the client offers ways to copy instead of explanations:', ['public builds written by players;', 'Valve’s beginner builds;', 'a Quickbuy queue that buys and sells for you;', `popularity tables for all ${GE.popular_heroes} heroes.`], 'Those four features carry more words than the whole tutorial and guide. Outside the client, trackers, tier lists and build sites take over.'],
       [[nf.format(GE.builds_words), 'words of build-copy and Quickbuy text', 'crit'], [nf.format(tw), 'words in the whole tutorial and guide', 'serious'],
        [nf.format(GE.popular_rows), 'popularity rows shipped in the client', 'serious', `${GE.popular_heroes} heroes × ${GE.popular_phases.length} phases`], [String(O.length), 'outside sites and tools found', 'warn']], { prov: `English localisation, ${build}; outside sites found by web search, Oct 2026` }),
     panel('How a new player is guided through items', 'Each step comes from the client’s own text. None of them explains why an item is good.',
@@ -1135,7 +1135,7 @@ function outsidePage() {
         quote('Citadel_HeroBuilds_BeginnerHeroBuildDesc', 'Beginner build'), quote('Citadel_HeroBuilds_SellPriorityMessage', 'Quickbuy'),
         quote('Citadel_HeroBuilds_UpdateAnnotationMessage', 'Player-written notes inside item tooltips'), quote('Citadel_PopularityLabel', 'Shop popularity label'),
         quote('guide_upgrades_buy_mods_desc', 'The guide’s whole explanation of items'),
-        bars([['Build copy + Quickbuy text', GE.builds_words, 'var(--crit)'], ['Tutorial + guide text', tw, 'var(--l1)']], Math.max(GE.builds_words, tw), v => nf.format(v) + ' w')),
+        bars([['Build copy + Quickbuy text', GE.builds_words, 'var(--l2)'], ['Tutorial + guide text', tw, 'var(--l1)']], Math.max(GE.builds_words, tw), v => nf.format(v) + ' w')),
       panel('Outside the client', 'Sites and tools found while researching this page. A sample, not a census.',
         el('div', { class: 'tscroll', tabindex: '0', role: 'group' }, el('table', {}, el('thead', {}, el('tr', {}, ...['Resource', 'Type', 'What it does'].map(t => el('th', { scope: 'col', text: t })))),
           el('tbody', {}, ...O.map(o => el('tr', {}, el('th', { scope: 'row' }, el('a', { href: o.url, target: '_blank', rel: 'noopener', text: o.name })), el('td', { text: o.type }), el('td', { class: 'small', text: o.note })))))),
@@ -1149,7 +1149,7 @@ function experiencePage() {
   const top = [...E.wr].sort((a, b) => b.d - a.d);
   page.replaceChildren(
     strip(VER.learnplay, 'What does playing teach?',
-      `Valve’s model is that players learn over time. ${nf.format(E.vtM)} matches by players with 100+ games on a hero, set against ${nf.format(E.nvM)} by players with 10 or fewer, show that playing does teach: map and objective knowledge, and dying less. Aim barely improves. The biggest gains sit in mechanics the tutorial never mentions.`,
+      `Valve’s model is that players learn over time. Compare ${nf.format(E.vtM)} matches by players with 100+ games on a hero against ${nf.format(E.nvM)} by players with 10 or fewer: playing does teach. Map and objective knowledge improve, deaths fall, aim barely moves. The biggest gains sit in mechanics the tutorial never mentions.`,
       [[`+${n1.format(E.wrMed * 100)} pts`, `win rate, veterans vs novices (${E.wrUp}/${E.ids.length} heroes)`, 'warn', 'median per hero'],
        [`+${Math.round(E.by.obj.med * 100)}%`, 'damage to objectives', 'serious', `${E.by.obj.up}/${E.by.obj.n} heroes`],
        [`−${Math.round(E.by.deaths.med * 100)}%`, 'deaths per match', 'serious', `${E.by.deaths.up}/${E.by.deaths.n} heroes`],
@@ -1213,13 +1213,13 @@ function ranksPage() {
   const ranked = sum(T2.map(t => t.matches));
   page.replaceChildren(
     strip(VER.ranks, 'Do beginners suffer more?',
-      `At ${lo.name}, the lowest rank, a match lasts ${n1.format(lo.minutes)} minutes on average, against ${n1.format(hi.minutes)} at ${hi.name}, and players abandon ${n1.format(lo.abandon_rate / hi.abandon_rate)} times as often. Beginners die more per match, but not per minute: the extra deaths come from longer matches. Dying also costs them fewer souls.`,
+      `At ${lo.name}, the lowest rank, a match lasts ${n1.format(lo.minutes)} minutes on average, against ${n1.format(hi.minutes)} at ${hi.name}, and players abandon ${n1.format(lo.abandon_rate / hi.abandon_rate)} times as often. Beginners die more per match because matches last longer; per minute the rate holds. Dying also costs them fewer souls.`,
       [[`${n1.format(lo.minutes)} min`, `average match at ${lo.name}`, 'crit', `${n1.format(hi.minutes)} min at ${hi.name}`],
        [`${n1.format(lo.abandon_rate / hi.abandon_rate)}×`, 'abandon rate, lowest vs highest rank', 'crit', `${n2.format(lo.abandon_rate * 100)}% vs ${n2.format(hi.abandon_rate * 100)}%`],
        [`+${Math.round((lo.avg_deaths / hi.avg_deaths - 1) * 100)}%`, 'deaths per match', 'serious', `${n1.format(lo.avg_deaths)} vs ${n1.format(hi.avg_deaths)}`],
        [`${n2.format(lo.deaths_per_10min)}`, 'deaths per 10 min at the lowest rank', 'good', `${n2.format(hi.deaths_per_10min)} at the highest`]], { prov: API.meta.rank, also: ['goofy'] }),
     el('div', { class: 'grid g2' },
-      panel('Does getting better show up?', 'Six measures across every rank tier, each cell against where the first rank started, all on one \u00b150% scale. Three rows travel and three stay grey, and that contrast is the answer the five separate line charts used to hide.',
+      panel('Does getting better show up?', 'Six measures across every rank tier, each cell against where the first rank started, all on one \u00b150% scale. Three rows travel and three stay grey. The three that stay grey are the answer.',
         heat(T2, [
           { key: 'avg_accuracy', nom: 'Accuracy', pct: true, fmt: v => n1.format(v) + '%' },
           { key: 'abandon_rate', nom: 'Abandon rate', pct: true, fmt: v => n2.format(v) + '%' },
@@ -1228,7 +1228,7 @@ function ranksPage() {
           { key: 'avg_deaths', nom: 'Deaths', fmt: v => n2.format(v) },
           { key: 'deaths_per_10min', nom: 'Deaths per 10 min', fmt: v => n2.format(v) }
         ])),
-      panel('How far each measure travels', 'Six measures with six different units, so the axis carries the change from the first rank rather than the values, and each row keeps its own figures at the ends. The bar length ranks the measures by how far they actually move.',
+      panel('How far each measure travels', 'Six measures with six different units, so the axis carries the change from the first rank rather than the values, and each row keeps its own figures at the ends. The longer the bar, the further that measure travels.',
         dumbbell([
           { nom: 'Accuracy', a: T2[0].avg_accuracy * 100, b: T2[T2.length - 1].avg_accuracy * 100, fmt: v => n1.format(v) + '%' },
           { nom: 'Abandon rate', a: T2[0].abandon_rate * 100, b: T2[T2.length - 1].abandon_rate * 100, fmt: v => n2.format(v) + '%' },
@@ -1548,7 +1548,7 @@ function mmPage() {
       [[pct(M.nv), 'win rate, first 10 matches on a hero', 'serious', `${nf.format(M.nvM)} matches`], [pct(M.vt), 'win rate, 100+ matches on a hero', 'serious', `${nf.format(M.vtM)} matches`],
        [`${n1.format((M.vt - M.nv) * 100)} pts`, 'all that 90+ extra matches show on the scoreboard', 'crit'], lo ? [`${n1.format(lo.abandon_rate / hi.abandon_rate)}×`, `more abandons at ${lo.name} than ${hi.name}`, 'serious'] : ['—', 'abandons', 'info']],
       { prov: `hero-stats (novices ≤ 10, veterans ≥ 100 matches on the hero); ${M.std ? (API.meta.matches || 'recent Standard and Ranked matches') + '; ' : ''}client convars and localisation, ${build}; Valve statements via the press`, also: ['mixed', 'stomps'] }),
-    panel('How a match is made', 'From the client files and Valve’s statements. Orange: the ranked gate. Dashed: the smurf check, which scores new accounts by games played and which the game never mentions to players.',
+    panel('How a match is made', 'From the client files and Valve’s statements. Cyan: the ranked gate. Dashed: the smurf check, which scores new accounts by games played and which the game never mentions to players.',
       el('figure', { class: 'fig' }, el('div', { class: 'tscroll', tabindex: '0', role: 'group' }, mmFlow()),
         el('figcaption', { class: 'note', text: `Not scored: ${MMR.abandon_not_scored_s}s (citadel_abandon_time_for_match_not_scored). Smurf thresholds: citadel_steamlearn_new_player_thresholds. Lane assignment across MMR gaps: variance ${MMR.lane_mmr_variance} (citadel_lane_matchups_mmr_variance). Ranked gate: ${MMQ.ranked_gate.text} (${MMQ.ranked_gate.src}); the client also locks each hero until it has enough Standard wins.` }))),
     el('div', { class: 'grid g2' },
@@ -1600,7 +1600,7 @@ function criticPage() {
     panel('His videos, and how far the game moved since', 'Each video describes the game as it was that day. The count is the number of separate days on which a client update retuned lane or objective numbers afterwards.',
       el('div', { class: 'tscroll', tabindex: '0', role: 'group' }, el('table', {}, el('thead', {}, el('tr', {}, ...['Video', 'Date', 'Retunes since'].map(t => el('th', { scope: 'col', text: t })))),
         el('tbody', {}, ...C.videos.map(x => el('tr', {}, el('th', { scope: 'row' }, el('a', { href: x.url, target: '_blank', rel: 'noopener', text: x.title })), el('td', { class: 'num', text: x.date }), el('td', { class: 'num', text: String(retunesSince(x.date)) }))))))),
-    panel('His arguments, with the numbers behind them', 'Quotes are trimmed to the argument. Colour follows the dashboard’s scale (red: the data backs the complaint as stated). “Make it stick” is the figure to cite, or the way to restate a point so nobody can wave it away.',
+    panel('His arguments, with the numbers behind them', 'Quotes are trimmed to the argument. Colour follows the dashboard’s scale (green: the data backs the complaint as stated). “Make it stick” is the figure to cite, or the way to restate a point so nobody can wave it away.',
       el('div', { class: 'tscroll', tabindex: '0', role: 'group' }, el('table', { class: 'argtable' }, el('thead', {}, el('tr', {}, ...['Argument', 'Video', 'What the data says now', 'Verdict'].map(t => el('th', { scope: 'col', text: t })))),
         el('tbody', {}, ...rows.map(r => el('tr', {}, el('th', { scope: 'row' }, r.arg, el('br'), el('span', { class: 'lim', text: `“${r.quote}”` })),
           el('td', { class: 'small' }, ...r.vids.flatMap((x, i) => [i ? el('br') : null, el('a', { href: x.url, target: '_blank', rel: 'noopener', text: x.date })])),
@@ -1786,7 +1786,7 @@ function itemsPage() {
   const heroBox = el('div', { class: 'panel', id: 'hero-panel' });
   page.replaceChildren(
     strip(VER.routine, 'Are item builds a decision or a routine?',
-      `${S.nHalf} of ${S.catalog} items make half of ${nf.format(S.tot)} purchases, and most cheap items are a fixed step, sold later. Item win rates follow buy time (r = ${n2.format(S.r)}). They cannot prove that an item wins games.`,
+      `${S.nHalf} of ${S.catalog} items make half of ${nf.format(S.tot)} purchases, and most cheap items are a fixed step, sold later. Item win rates follow buy time (r = ${n2.format(S.r)}), so a high win rate marks an item the winning side reached first, never an item that wins.`,
       [[`${S.nHalf}/${S.catalog}`, 'items = half of purchases', VER.routine.st, 'routine if ≤ 20% of catalog'], [pct(t1), 'of tier 1 items are sold later', t1 >= .5 ? 'serious' : 'warn', 'fixed step if ≥ 50%'],
        [n2.format(S.r), 'win rate vs buy time', Math.abs(S.r) > .3 ? 'info' : 'good', 'confounded if > 0.3'], [new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(S.tot), 'purchases analysed', 'info', nf.format(S.tot)]], { prov: API.meta.stats, also: ['decide'] }),
     el('div', { class: 'grid g2' },
@@ -1817,7 +1817,7 @@ function heroPanel() {
       el('tbody', {}, ...top.map(x => { const d = (x.wr - base) * 100; return el('tr', {}, el('th', { scope: 'row' }, el('span', { style: `display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:${SLOT[x.slot] || 'var(--muted)'}` }), x.name),
         el('td', { class: 'num heat', style: `--h:${Math.min(1, x.m / h.purchases * 8)}`, text: pct(x.m / h.purchases) }), el('td', { class: 'num', text: pct(x.wr) }),
         el('td', { class: 'num ' + (d >= 1 ? 'delta-up' : d <= -1 ? 'delta-down' : ''), text: (d > 0 ? '+' : '') + n1.format(d) })); })))),
-    el('p', { class: 'note', text: `${h.n} items make half of ${h.name}’s ${nf.format(h.purchases)} purchases. “vs avg” is the gap in points to the win rate across all of this hero’s purchases; green and red mark gaps of 1 point or more. Buy time still biases these numbers.` }));
+    el('p', { class: 'note', text: `${h.n} items make half of ${h.name}’s ${nf.format(h.purchases)} purchases. “vs avg” is the gap in points to the win rate across all of this hero’s purchases; green and brass mark gaps of 1 point or more. Buy time still biases these numbers.` }));
 }
 
 let gunHero = 'Seven';
@@ -1867,7 +1867,7 @@ function gunsPage() {
 
 function tutorialPage() {
   const layers = Object.keys(LAYER);
-  const L = layers.map(l => { const ms = GAME.mechanics.filter(m => m.layer === l), c = ms.filter(m => m.in_tutorial).length; return [`${l} (${c}/${ms.length})`, c / ms.length * 100, c / ms.length < .5 ? 'var(--crit)' : c / ms.length < .8 ? 'var(--warn)' : 'var(--good)', `${l}: ${c} of ${ms.length} mechanics named`]; });
+  const L = layers.map(l => { const ms = GAME.mechanics.filter(m => m.layer === l), c = ms.filter(m => m.in_tutorial).length; return [`${l} (${c}/${ms.length})`, c / ms.length * 100, c / ms.length < .5 ? 'var(--good)' : c / ms.length < .8 ? 'var(--warn)' : 'var(--crit)', `${l}: ${c} of ${ms.length} mechanics named`]; });
   const missing = GAME.mechanics.filter(m => !m.in_tutorial);
   $('#tutorial').replaceChildren(
     strip(VER.tutorial, 'What does the tutorial leave out?',
@@ -1876,7 +1876,7 @@ function tutorialPage() {
        [String(wrong), 'guide statements contradicted', wrong ? 'crit' : 'good'], [String(gaps), 'critic claims confirmed by the files', gaps ? 'serious' : 'good'], [nf.format(GAME.tutorial.words), 'words in all tutorial and guide text', 'info']].slice(0, 4), { prov: `English localisation (Sandbox_Tutorial_* and guide_* texts) checked against the vdata files, ${build}` }),
     el('div', { class: 'grid g2' },
       panel(`${[...L].sort((a, b) => a[1] - b[1])[0][0].split(' (')[0]} is the least covered layer`, `Share of each layer’s mechanics named by a tutorial or guide text, ${build}.`, bars(L, 100, v => Math.round(v) + '%', ['Layer', 'Mechanics named']),
-        el('p', { class: 'note', text: 'Red below 50%, yellow below 80%, green from 80%.' })),
+        el('p', { class: 'note', text: 'Brass below 50%, yellow below 80%, green from 80%.' })),
       panel('Never mentioned', 'Mechanics that exist in the files but appear in no tutorial or guide text. Colour dot = layer.',
         el('div', { class: 'chips' }, ...missing.map(m => el('span', { class: 'chip miss', 'data-tip': `Proof it exists: ${m.evidence}` }, el('span', { class: 'sw', style: `background:${LAYER[m.layer]}` }), m.name))))),
     panel('Checked against the files', 'Statements from the game’s own guide, and claims made by critics, each tested on the client files.',
@@ -1897,7 +1897,7 @@ function deathPage() {
   const card = (st, word, title, txt, src) => el('div', { class: 'panel verdict ' + st }, badge(st, word), el('h2', { text: title }), el('p', { class: 'small', text: txt }), el('p', { class: 'note mono', text: src }));
   $('#death').replaceChildren(
     strip(VER.death, 'Does dying punish or teach?',
-      ['Dying costs more time as the match goes on. Several rules point the other way, though:', ['the leading player waits longer to respawn;', 'part of their surplus souls goes to the poorest teammates.'], 'The rules lean toward helping the side that is behind. The Sep 16, 2026 patch removed the bonus for being slightly behind and cut comeback bounties; the figures below come from the Oct 9 build, after that patch.'],
+      ['Dying costs more time as the match goes on. Several rules work against that:', ['the leading player waits longer to respawn;', 'part of their surplus souls goes to the poorest teammates.'], 'The rules lean toward helping the side that is behind. The Sep 16, 2026 patch removed the bonus for being slightly behind and cut comeback bounties; the figures below come from the Oct 9 build, after that patch.'],
       [[`${rs.max_respawn_time}s`, 'longest respawn', 'serious', '≈ 4% of a 40-minute match'], [`+${rs.rich_nw_penalty_max_ramp_extratime}s`, 'extra respawn for a player ahead', 'good'],
        [`${Math.round(cb.citadel_comeback_redirect_fraction * 100)}%`, 'of comeback souls go to the 2 poorest', 'good'], [API && API.rank ? pct(API.rank.tiers[0].death_loss_pct_nw) : '—', 'of net worth lost per death at the lowest rank', 'good', API && API.rank ? pct(API.rank.tiers[API.rank.tiers.length - 1].death_loss_pct_nw) + ' at the highest' : null]], { prov: `respawn and comeback convars, generic_data.vdata, ${build}; souls lost from game-stats` }),
     el('div', { class: 'grid g2' },
