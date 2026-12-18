@@ -61,10 +61,10 @@
     s'adresse à un enfant (« six fois quatre ») ; les comptes de l'interface
     sont en chiffres.
 -->
-<html lang="fr" data-theme="light">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src data:; style-src 'sha256-Txxh5lNtT7pL/KRwaEmqTdHWVcetHKknLQQsMHWHG1k='; script-src 'sha256-Vg3/LMg/w12m9q9qowgrrP1TGqyfMaDNUTY3Cvp5AK4='; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types cabinet-modele" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src data:; style-src 'sha256-3xfwfEzV8IIILSFpF9PwyXeteBWpYgceddHA6MIEBp8='; script-src 'sha256-DW7kFndonNq/7kv3AxSr/uxS21L9cAHK4cYnEvwDgck='; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types cabinet-modele" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cabinet cognitif : 12 exercices de calcul et d'attention</title>
     <meta
@@ -147,9 +147,6 @@
 
       /* Les deux dessins sont dans le balisage ; l'attribut dit lequel montrer.
          Un innerHTML de moins, et l'icône suit le thème sans JavaScript. */
-      .icone-lune { display: none; }
-      [data-forme="dark"] .icone-soleil { display: none; }
-      [data-forme="dark"] .icone-lune { display: inline; }
 
       .pousse-a-droite {
         margin-left: auto;
@@ -186,6 +183,7 @@
       }
 
       :root {
+        color-scheme: light dark;
         --bg: #faf5ea;
         --surface: #fffbf3;
         --surface-2: #f3ecdc;
@@ -238,7 +236,8 @@
         --radius-pill: 999px;
       }
 
-      [data-theme="dark"] {
+      @media (prefers-color-scheme: dark) {
+        :root {
         --bg: #0b0b0c;
         --surface: #141416;
         --surface-2: #1c1c20;
@@ -258,6 +257,7 @@
         --shadow-md:
           0 12px 32px -10px rgba(0, 0, 0, 0.6),
           0 0 0 1px rgba(255, 255, 255, 0.06);
+      }
       }
 
       * {
@@ -348,32 +348,7 @@
         align-items: center;
       }
 
-      .icon-btn {
-        width: var(--cible);
-        height: var(--cible);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: var(--surface);
-        border: 1px solid var(--rule);
-        border-radius: var(--radius-pill);
-        color: var(--ink-soft);
-        cursor: pointer;
-        transition:
-          background 150ms,
-          color 150ms,
-          border-color 150ms;
-      }
 
-      .icon-btn:hover {
-        background: var(--surface-2);
-        color: var(--ink);
-        border-color: var(--rule-strong);
-      }
-      .icon-btn svg {
-        width: 16px;
-        height: 16px;
-      }
 
       main {
         flex: 1 1 auto;
@@ -445,7 +420,6 @@
          min-height laisse le contenu dépasser. */
       .chip,
       .btn,
-      .icon-btn,
       .lien-site,
       .cours-lien,
       .stroop-btn,
@@ -566,9 +540,11 @@
         box-shadow: var(--shadow-sm);
       }
 
-      [data-theme="dark"] nav.modules-nav button[aria-selected="true"] {
-        background: var(--rule-strong);
-        color: var(--bg);
+      @media (prefers-color-scheme: dark) {
+        nav.modules-nav button[aria-selected="true"] {
+          background: var(--rule-strong);
+          color: var(--bg);
+        }
       }
 
       nav.modules-nav button .num {
@@ -1238,11 +1214,13 @@
       .encre-bleu   { color: oklch(44% 0.19 252); }
       .encre-violet { color: oklch(44% 0.19 312); }
 
-      [data-theme="dark"] .encre-rouge  { color: oklch(80% 0.17 27); }
-      [data-theme="dark"] .encre-jaune  { color: oklch(80% 0.17 72); }
-      [data-theme="dark"] .encre-vert   { color: oklch(80% 0.17 145); }
-      [data-theme="dark"] .encre-bleu   { color: oklch(80% 0.17 252); }
-      [data-theme="dark"] .encre-violet { color: oklch(80% 0.17 312); }
+      @media (prefers-color-scheme: dark) {
+        .encre-rouge  { color: oklch(80% 0.17 27); }
+        .encre-jaune  { color: oklch(80% 0.17 72); }
+        .encre-vert   { color: oklch(80% 0.17 145); }
+        .encre-bleu   { color: oklch(80% 0.17 252); }
+        .encre-violet { color: oklch(80% 0.17 312); }
+      }
 
       .stroop-word {
         font-family: "Newsreader", serif;
@@ -1698,34 +1676,6 @@
           <a class="lien-site" id="lien-exercices" href="#calcul">Exercices</a>
           <a class="lien-site" id="lien-cours" href="#cours">Cours</a>
         </nav>
-        <div class="actions">
-          <button
-            id="theme-toggle"
-            class="icon-btn"
-            title="Basculer le thème"
-            aria-label="Basculer le thème"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              id="theme-icon"
-            >
-              <g class="icone-soleil">
-                <circle cx="12" cy="12" r="4"></circle>
-                <path
-                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
-                ></path>
-              </g>
-              <g class="icone-lune">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-              </g>
-            </svg>
-          </button>
-        </div>
       </div>
     </header>
 
@@ -3576,24 +3526,7 @@
           $("hero-greeting").textContent = greet;
         })();
 
-        /* Thème : choix retenu, sinon préférence du système ; aria-pressed dit « sombre ». */
-        function theme() {
-          const btn = $("theme-toggle");
-          const icon = $("theme-icon");
-          function poser(t) {
-            document.documentElement.dataset.theme = t;
-            icon.dataset.forme = t;
-            btn.setAttribute("aria-pressed", String(t === "dark"));
-          }
-          const retenu = reglages.valeur("theme");
-          poser(retenu === "dark" || retenu === "light" ? retenu
-            : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-          btn.addEventListener("click", () => {
-            const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-            poser(t);
-            reglages.poser("theme", t);
-          });
-        }
+        
 
 
         /* ══ registre des modules ══ démarrage, arrêt, état en cours. */
@@ -6738,7 +6671,6 @@
           addition, subtract, calcul, divide, fractions, percent, prix, geometrie, schulte, stroop, trail, nback,
         };
 
-        theme();
         Object.keys(EXERCICES).forEach((id) => {
           EXERCICES[id].init();
           registerModule(id, EXERCICES[id]);

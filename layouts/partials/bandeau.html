@@ -13,19 +13,18 @@
   de JavaScript, un calque, un piège à focus et une écriture directe de
   style sur body, qui contredisait la règle « aucun attribut style ».
 
-  La marque est un SVG en ligne et non favicon-192.png : ce fichier pèse
-  48 Ko et il était chargé sur chaque page pour être affiché en 32 px. Il
-  reste l'icône d'onglet, qui est son vrai emploi.
+  La marque est logo-pied.png, 163 octets, le fichier que porte déjà le
+  pied de page : une seule image pour les 2 emplacements, servie à sa
+  taille de dessin. Elle n'est pas favicon-192.png, qui pèse 48 Ko pour
+  être affichée en 24 px et reste l'icône d'onglet, son vrai emploi.
+  Elle n'est pas non plus un SVG en ligne redessiné : la version d'avant
+  l'était, et elle a gardé le soleil pendant que le pied passait à
+  l'invite de terminal, parce que rien ne liait les 2 dessins.
 */}}
 <header class="bandeau">
   <div class="bandeau-cadre">
     <a class="marque" href="{{ "" | relURL }}">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-          <circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none" />
-          <path d="M12 1.6v3.1M12 19.3v3.1M1.6 12h3.1M19.3 12h3.1M4.6 4.6l2.2 2.2M17.2 17.2l2.2 2.2M19.4 4.6l-2.2 2.2M6.8 17.2l-2.2 2.2" />
-        </g>
-      </svg>
+      <img src="{{ "logo-pied.png" | relURL }}" width="24" height="24" alt="" class="sigle" />
       <span>nexus<span class="sep" aria-hidden="true">-</span>tvs</span>
     </a>
 

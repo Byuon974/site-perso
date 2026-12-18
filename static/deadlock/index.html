@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'sha256-4mo4PEEEBJ1R40Em7OLEUjU5k4uzGotRNFcTpPbzDNw=' 'sha256-Wf+UvjMMhkiAg+iTwWxG5gyd7Te7KPv9FJmLbxxQ/GA='; script-src 'sha256-hWdE7Gsv046s7MWJY5srUaUjzq2R6hHtMfgduNeIkBI='; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'sha256-4mo4PEEEBJ1R40Em7OLEUjU5k4uzGotRNFcTpPbzDNw=' 'sha256-Tp7nLvurbB/tPuH/CKmKvdQ/KkMZHEgB0aXuyxjDw1U='; script-src 'sha256-x9DOUnPDroNG6Y9pqXZJ3W6z8P0iM1NgkFTrhfIIyeU='; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="21 claims about how hard Deadlock is to learn, each tested against the game client files and public match statistics. Every figure traces to a file and can be recomputed in the page.">
 <link rel="canonical" href="https://nexus-tvs.xyz/deadlock/">
@@ -274,7 +274,7 @@ ul.alist { padding-left: 1.2em; display: grid; gap: 3px; } ul.alist li::marker {
 .badge.crit { background: var(--crit-bg); color: var(--crit-ink); } .badge.crit i { background: var(--crit); }
 .badge.info { background: var(--info-bg); color: var(--info-ink); } .badge.info i { background: var(--info); }
 
-.grid { display: grid; gap: 14px; }
+.grid { display: grid; gap: 14px; align-items: start; }
 .g2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
 .g3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
 .g4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
@@ -295,7 +295,15 @@ tr.grp th { background: var(--panel-2); font: 600 .72rem var(--font-body); lette
 .whyno { color: var(--crit-ink); font-weight:700; background: color-mix(in srgb, var(--crit) 9%, transparent); border-left: 3px solid var(--crit); }
 .srcline { margin: 0; font: .76rem/1.45 var(--font-body); color: var(--muted); border-top: 1px solid var(--line); padding-top: 6px; overflow-wrap: anywhere; }
 details.dt summary { cursor: pointer; font: 600 .78rem var(--font-body); color: var(--ink-2); } details.dt table { margin-top: 6px; font-size: .8rem; }
-.frame .frame-col h3 { margin: 0 0 8px; font-size: .95rem; font-weight:700; color: var(--ink); } .frame ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; } .frame li { color: var(--ink-2); line-height: 1.5; } .frame .g3 { gap: 20px 28px; }
+.frame .frame-col h3 { margin: 0 0 10px; font: 700 var(--t-13)/1.3 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); } .frame ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; } .frame li { color: var(--ink-2); line-height: 1.5; } .frame { background: var(--brand); border-left: 5px solid var(--serious); padding: 24px 26px 26px;
+  display: flex; flex-direction: column; gap: 16px; }
+.frame-h h2 { margin: 0 0 6px; font: 700 var(--t-13)/1.3 var(--font-body);
+  letter-spacing: .16em; text-transform: uppercase; color: var(--serious); }
+.frame-h p { margin: 0; max-width: 72ch; color: var(--ink-2); }
+.frame .g3 { gap: 20px 28px; }
+.frame .frame-col:nth-child(2) { border-left: 1px solid #23262E; padding-left: 24px; }
+.frame .frame-col:nth-child(3) { border-left: 1px solid #23262E; padding-left: 24px; }
+@media (max-width: 62em) { .frame .frame-col:nth-child(n) { border-left: 0; padding-left: 0; } }
 .gunpick { display: flex; gap: 10px; align-items: center; margin: 4px 0 12px; } .gunpick label { font-weight:700; }
 .gunrows { display: grid; gap: 4px; } .gunrow { display: grid; grid-template-columns: minmax(10rem, 15rem) 1fr; gap: 6px 20px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
 .gunrow .gl { display: grid; gap: 2px; } .gunrow .gl b { font-weight:700; color: var(--ink); } .gunrow .gl span { font-size: .8rem; color: var(--muted); }
@@ -394,6 +402,16 @@ figure.fig { margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .78rem; color: var(--ink-2); }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
 #tip { position: fixed; z-index: 30; pointer-events: none; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; font: 12.5px/1.45 var(--font-body); font-variant-numeric: tabular-nums; box-shadow: 0 6px 18px rgba(0,0,0,.2); max-width: 280px; }
+.segwrap { display: flex; flex-direction: column; gap: 16px; }
+.seg { display: flex; height: 48px; }
+.seg-p { display: flex; align-items: center; justify-content: center; min-width: 0;
+  font: 600 var(--t-16)/1 var(--font-data); font-variant-numeric: tabular-nums; overflow: hidden; }
+.seg-leg { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); }
+.seg-c { border-top: 3px solid var(--line); padding-top: 10px; min-width: 0; }
+.seg-n { margin: 0 0 3px; font: 600 var(--t-16)/1.3 var(--font-body); }
+.seg-v { margin: 0; font: 400 var(--t-13)/1.4 var(--font-data); color: var(--ink-3); }
+.seg-v b { font-weight: 600; color: var(--ink); }
+.seg-note { margin: 3px 0 0; font: 400 var(--t-13)/1.45 var(--font-body); color: var(--muted); }
 .bars { display: flex; flex-direction: column; gap: 7px; }
 .bar { display: grid; grid-template-columns: minmax(7rem, 12rem) minmax(0, 1fr) 4.6rem; gap: 10px; align-items: center; font-size: .84rem; }
 .bar .track { height: 14px; background: var(--panel-2); border-radius: 0 4px 4px 0; overflow: hidden; }
@@ -641,6 +659,35 @@ function dumbbell(lignes) {
     ['Measure', 'First rank', 'Last rank', 'Change'],
     lignes.map((l, i) => [l.nom, l.fmt(l.a), l.fmt(l.b), (pcts[i] >= 0 ? '+' : '\u2212') + Math.abs(pcts[i]).toFixed(0) + '%']));
 }
+// Barre part-de-tout de la planche Claim. Une rampe d'une seule teinte, du
+// clair au sombre : les 5 parts disent une grandeur, pas 5 identites, et une
+// palette categorielle y ferait lire 5 sujets sans rapport. La legende
+// reprend l'ordre sous la barre, chaque colonne coiffee de son cran, pour
+// que la couleur ne porte jamais seule l'etiquette.
+//
+// Les crans de la planche ont ete remesures : #2F849E sous l'encre creme
+// donnait 3,57:1 pour un chiffre pose dans le segment, et ses 2 crans les
+// plus sombres tombaient a 2,46 et 1,46:1 sur le panneau, donc invisibles.
+// Ceux-ci tiennent 3,1:1 au moins sur le panneau et 4,5:1 au moins pour
+// leur encre, mesures cran par cran et non deduits du rang.
+const SEQ = [['#DAF2F6', '#070707'], ['#A0DDE9', '#070707'], ['#66C8DB', '#070707'],
+             ['#2FB1CA', '#070707'], ['#1F7384', '#F7E9D5']];
+function segments(lignes, fmt = nf.format, head = ['Part', 'Values', 'Share']) {
+  const tot = sum(lignes.map(l => l[1]));
+  const cran = i => SEQ[Math.min(i, SEQ.length - 1)];
+  const barre = el('div', { class: 'seg', role: 'presentation' }, ...lignes.map(([nom, v], i) => {
+    const [fond, encre] = cran(i), part = v / tot;
+    return el('span', { class: 'seg-p', style: `width:${(part * 100).toFixed(2)}%;background:${fond};color:${encre}`,
+      text: part > .07 ? fmt(v) : '' });
+  }));
+  const leg = el('div', { class: 'seg-leg' }, ...lignes.map(([nom, v, note], i) =>
+    el('div', { class: 'seg-c', style: `border-top-color:${cran(i)[0]}` },
+      el('p', { class: 'seg-n', text: nom }),
+      el('p', { class: 'seg-v' }, el('b', { text: fmt(v) }), ` · ${Math.round(v / tot * 100)}%`),
+      note ? el('p', { class: 'seg-note', text: note }) : null)));
+  return withTable(el('div', { class: 'segwrap' }, barre, leg), head,
+    lignes.map(([nom, v]) => [nom, fmt(v), Math.round(v / tot * 100) + '%']));
+}
 function bars(list, max, fmt = nf.format, head = ['Category', 'Value']) {
   return withTable(el('div', { class: 'bars' }, ...list.map(([lab, v, color, tipText]) => el('div', { class: 'bar' }, el('span', { text: lab }),
     el('div', { class: 'track' }, el('div', { class: 'fill', style: `width:${Math.max(.5, v / max * 100).toFixed(1)}%;background:${color || 'var(--heat)'}`, 'data-tip': tipText || `${lab}: ${fmt(v)}` })),
@@ -811,8 +858,8 @@ function frame() {
   const p2 = x => n2.format(x * 100) + '%';
   const a = (href, text) => el('a', { href, target: '_blank', rel: 'noopener', text });
   const col = (h, items) => el('div', { class: 'frame-col' }, el('h3', { text: h }), el('ul', {}, ...items.filter(Boolean).map(x => el('li', {}, ...[].concat(x)))));
-  return el('div', { class: 'panel frame' },
-    el('div', { class: 'panel-h' }, el('h2', { text: 'What this dashboard can and cannot say' }),
+  return el('div', { class: 'frame' },
+    el('div', { class: 'frame-h' }, el('h2', { text: 'What this dashboard can and cannot say' }),
       el('p', { text: 'One evening of cross-checking public data, on one question: how hard is Deadlock to learn? It does not judge whether the game is good.' })),
     el('div', { class: 'grid g3' },
       col('What the data shows', [
@@ -1599,7 +1646,12 @@ function principlesPage() {
 }
 
 function memory() {
-  const L = [['Ability tooltips', K.ab, 'var(--l5)'], ['Ability upgrade changes', K.up, 'var(--l5)'], ['Item tooltips', K.it, 'var(--l3)'], ['Gun settings across heroes', K.wp, 'var(--l1)'], ['Rule thresholds', K.rules, 'var(--l4)']];
+  const L = [
+    ['Ability tooltips', K.ab, null, 'Read in the moment, rarely memorised.'],
+    ['Ability upgrade changes', K.up, null, 'What each ability becomes when you invest.'],
+    ['Item tooltips', K.it, null, `${ITEMS.length} items, ${ITEMS.filter(i => i.active).length} of them active in a match.`],
+    ['Gun settings across heroes', K.wp, null, 'Shared across every hero, so learnt once.'],
+    ['Rule thresholds', K.rules, null, 'Soul counts that quietly unlock power.']];
   const hs = H.map(h => ({ name: h.name, v: sum(h.abilities.map(a => a.shown + a.upgrade_changes)) })).sort((a, b) => b.v - a.v);
   $('#memory').replaceChildren(
     strip(VER.memory, 'How much does a player have to remember?',
@@ -1607,11 +1659,11 @@ function memory() {
       [[nf.format(K.total), 'numbers in total', 'crit'], [nf.format(Math.round(perHero * 12)), 'to know the 12 heroes in one match', 'serious'],
        [nf.format(Math.round(perHero)), 'per hero: abilities, upgrades, gun', 'warn'], [nf.format(ITEMS.length), `items, ${ITEMS.filter(i => i.active).length} of them active`, 'warn']], { prov: `heroes.vdata, abilities.vdata, generic_data.vdata, ${build}` }),
     el('div', { class: 'grid g2' },
-      panel(`${[...L].sort((a, b) => b[1] - a[1])[0][0]} hold the most numbers`, `Values the game lists in tooltips and rule tables, ${build}.`, bars([...L].sort((a, b) => b[1] - a[1]), Math.max(...L.map(x => x[1])), nf.format, ['Source of numbers', 'Values']),
-        el('div', { class: 'legend' }, ...[['Abilities', 'var(--l5)'], ['Items', 'var(--l3)'], ['Guns', 'var(--l1)'], ['Rules', 'var(--l4)']].map(([t, c]) => el('span', {}, el('i', { style: `background:${c}` }), t)))),
+      panel(`${[...L].sort((a, b) => b[1] - a[1])[0][0]} hold the most numbers`, `Values the game lists in tooltips and rule tables, ${build}.`,
+        segments([...L].sort((a, b) => b[1] - a[1]).map(([nom, v, , note]) => [nom, v, note]), nf.format, ['Source of numbers', 'Values', 'Share'])),
       panel('Heroes with the most to learn', 'Ability tooltip values plus upgrade changes, per hero. Top 8 and bottom 4.',
-        bars([...hs.slice(0, 8), ...hs.slice(-4)].map((h, i) => [h.name, h.v, i < 8 ? 'var(--l5)' : 'var(--muted)', `${h.name}: ${h.v} values across 4 abilities`]), hs[0].v),
-        el('p', { class: 'note', text: `Pink: the 8 heroes with the most to learn. Grey: the 4 with the least. Median hero: ${median(hs.map(h => h.v))} values.` }))),
+        bars([...hs.slice(0, 8), ...hs.slice(-4)].map((h, i) => [h.name, h.v, i < 8 ? '#DD6638' : '#636B74', `${h.name}: ${h.v} values across 4 abilities`]), hs[0].v),
+        el('p', { class: 'note', text: `Brass: the 8 heroes with the most to learn. Grey: the 4 with the least. Median hero: ${median(hs.map(h => h.v))} values.` }))),
     investPanel());
 }
 function investPanel() {

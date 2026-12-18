@@ -1,5 +1,5 @@
 ---
-title: "La philosophie Unix, et ce que j'en fais"
+title: "La philosophie Unix et ce que j'en fais"
 date: 2026-07-14
 draft: false
 description: "Ce que la philosophie Unix m'a coûté sur mes propres outils, ce qu'elle m'a rendu et pourquoi coder avec une IA ne m'a pas dispensé du travail de liaison."

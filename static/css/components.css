@@ -102,11 +102,7 @@ html {
   letter-spacing: -0.03em;
 }
 
-.marque svg {
-  inline-size: 1.25rem;
-  block-size: 1.25rem;
-  color: var(--accent);
-}
+
 
 .marque .sep {
   color: var(--accent);
@@ -1284,8 +1280,12 @@ html {
 /* La marque est du pixel art : un lissage la rendrait floue, et un facteur
    fractionnaire lui ferait perdre ses angles droits. On la sert donc à sa
    taille de dessin, et pixelated garde les bords francs quand un écran
-   dense l'agrandit d'un facteur entier. */
-.marque-pied {
+   dense l'agrandit d'un facteur entier.
+
+   Une seule règle pour le bandeau et pour le pied : 2 marques dessinées
+   séparément avaient déjà divergé une fois, le pied portant l'invite de
+   terminal pendant que le bandeau gardait le soleil. */
+.sigle {
   inline-size: 24px;
   block-size: 24px;
   image-rendering: pixelated;
