@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'sha256-4mo4PEEEBJ1R40Em7OLEUjU5k4uzGotRNFcTpPbzDNw=' 'sha256-GFIOyVSkx24Wm9+WNEjhaIId1zUHDjA+xjtYSUMvcAQ='; script-src 'sha256-fARPXLhpomvUdIXeqiZRCpSvaOlXOC2gLXBsseqTvzc='; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'sha256-4mo4PEEEBJ1R40Em7OLEUjU5k4uzGotRNFcTpPbzDNw=' 'sha256-GFIOyVSkx24Wm9+WNEjhaIId1zUHDjA+xjtYSUMvcAQ='; script-src 'sha256-7KxyyauUjLScwfe94JwDBLHL9N4NYzDytZ9jhrOtBCQ='; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="21 claims about how hard Deadlock is to learn, each tested against the game files and public match statistics. Every figure names its source.">
 <link rel="canonical" href="https://nexus-tvs.xyz/deadlock/">
@@ -678,6 +678,31 @@ function dumbbell(lignes) {
     ['Measure', 'First rank', 'Last rank', 'Change'],
     lignes.map((l, i) => [l.nom, l.fmt(l.a), l.fmt(l.b), (pcts[i] >= 0 ? '+' : '\u2212') + Math.abs(pcts[i]).toFixed(0) + '%']));
 }
+// Le mot de couleur se calcule depuis le jeton, il ne s'ecrit pas a la main.
+// La refonte de palette a rendu 6 phrases fausses d'un coup, dont une qui
+// annoncait l'alarme sur ce qui va bien, et aucun controle ne pouvait le
+// voir : un mot dans une chaine n'a aucun lien avec la teinte qu'il nomme.
+// Lu sur la variable au moment du rendu, il ne peut plus diverger.
+const TEINTES = [[16, 'red'], [40, 'brass'], [66, 'yellow'], [150, 'green'],
+                 [182, 'teal'], [200, 'cyan'], [250, 'blue'], [290, 'purple'],
+                 [336, 'pink'], [360, 'red']];
+const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+function motCouleur(jeton) {
+  const v = getComputedStyle(document.documentElement).getPropertyValue(jeton).trim();
+  const m = v.match(/^#?([0-9a-f]{6})$/i);
+  if (!m) return v;
+  const n = parseInt(m[1], 16), r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  const l = (mx + mn) / 2;
+  if (d < .12) return l > .6 ? 'light grey' : 'grey';
+  let h = 0;
+  if (mx === r) h = 60 * (((g - b) / d) % 6);
+  else if (mx === g) h = 60 * ((b - r) / d + 2);
+  else h = 60 * ((r - g) / d + 4);
+  if (h < 0) h += 360;
+  return (TEINTES.find(t => h < t[0]) || TEINTES[TEINTES.length - 1])[1];
+}
+
 // Barre part-de-tout de la planche Claim. Une rampe d'une seule teinte, du
 // clair au sombre : les 5 parts disent une grandeur, pas 5 identites, et une
 // palette categorielle y ferait lire 5 sujets sans rapport. La legende
@@ -1081,7 +1106,7 @@ function defendersPage() {
       [`No. All ${DF.length} defender videos, read in full, concede a long or overwhelming learning curve, and most offer a workaround instead of a fix:`, ['copy a build;', 'watch a guide;', 'play hundreds of hours.'], 'Their arguments are tested one by one, and one of them corrected an error on this dashboard.'],
       [[`${DF.filter(d => d.concedes).length}/${DF.length}`, 'defenders concede the curve', 'serious'], [String(who('builds').length + who('annotations').length - DF.filter(d => d.args.includes('builds') && d.args.includes('annotations')).length), 'send new players to player builds', 'crit'],
        [`${crit}/${A.length}`, 'arguments that end up supporting the critics', 'serious'], ['1', 'correction made to this dashboard', 'good', 'mid-boss revive']], { prov: `${DF.length} YouTube videos (Aug 2025 – Sep 2026), transcripts read in full; client files ${build}` }),
-    panel('Arguments, tested', 'Each argument is quoted from the videos below, then checked against the client files and the match data on the other pages. The colour follows the dashboard’s scale: green when the check backs the critics, brass when it backs the defender.',
+    panel('Arguments, tested', `Each argument is quoted from the videos below, then checked against the client files and the match data on the other pages. The colour follows the dashboard’s scale: ${motCouleur('--crit')} when the check backs the critics, ${motCouleur('--good')} when it backs the defender.`,
       el('div', { class: 'tscroll', tabindex: '0', role: 'group' }, el('table', { class: 'argtable' }, el('thead', {}, el('tr', {}, ...['Argument', 'Made by', 'What the data says', 'Verdict'].map(t => el('th', { scope: 'col', text: t })))),
         el('tbody', {}, ...A.map(a => el('tr', {}, el('th', { scope: 'row', text: a.arg }),
           el('td', { class: 'small', text: a.by || (a.k === 'queue' ? [...who('queue'), 'YouTube comments'].join(', ') : who(a.k).join(', ') || '—') }),
@@ -1106,7 +1131,7 @@ function defendersPage() {
         el('div', { style: 'display:flex;flex-direction:column;gap:6px' }, badge('good', 'Value confirmed by the press'),
           el('p', { class: 'small', text: `The win counts are placeholders (${GAME.ranked.placeholders.join(', ')}) filled by Valve’s servers. The patch notes fill them in: ${GAME.voices.sbmm.ranked_gate.text} (${GAME.voices.sbmm.ranked_gate.src}), and each hero stays locked for ranked until it has its own wins. The effect the comment describes, experienced players held in Standard with newcomers, follows from that rule. See the Matchmaking page.` }),
           lo ? el('p', { class: 'small', text: `Measured: ${lo.name} matches average ${n1.format(lo.minutes)} min (${hi.name}: ${n1.format(hi.minutes)}), not an hour. The stomp split is measured on the Matchmaking page.` }) : null))),
-    panel('The defenders', 'Grey: what they defend. Brass: what they concede in the same video. Quotes are kept short and link to the video.',
+    panel('The defenders', `${cap(motCouleur('--line'))}: what they defend. ${cap(motCouleur('--accent'))}: what they concede in the same video. Quotes are kept short and link to the video.`,
       el('div', { class: 'grid g2' }, ...DF.map(d => el('article', { class: 'panel dcard', style: 'background:var(--panel-2)' },
         el('div', { class: 'chips' }, badge('info', 'Defends the game'), el('span', { class: 'chip', text: d.hours })),
         el('h3', {}, el('a', { href: d.url, target: '_blank', rel: 'noopener', text: d.channel }), el('span', { class: 'note', text: ` · ${d.title} · ${d.date}` })),
@@ -1177,7 +1202,7 @@ function experiencePage() {
         el('div', { class: 'legend' }, ...[['Map and objectives', 'var(--l4)'], ['Survival', 'var(--l5)'], ['Economy', 'var(--l3)'], ['Fighting', 'var(--l1)'], ['Aim', 'var(--l2)']].map(([t, c]) => el('span', {}, el('i', { style: `background:${c}` }), t)))),
       panel('Where experience changes the most', 'Win-rate gap between veterans and novices, per hero. Top 8 and bottom 4.',
         bars([...top.slice(0, 8), ...top.slice(-4)].map((x, i) => [x.name, Math.max(0, x.d * 100), i < 8 ? 'var(--l1)' : 'var(--muted)', `${x.name}: ${x.d >= 0 ? '+' : ''}${n1.format(x.d * 100)} pts (${nf.format(x.nvm)} novice and ${nf.format(x.vtm)} veteran matches)`]), Math.max(...top.map(x => x.d * 100)), v => '+' + n1.format(v)),
-        el('p', { class: 'note', text: 'Blue: the 8 heroes where experience changes the most. Grey: the 4 where it changes the least.' }))),
+        el('p', { class: 'note', text: `${cap(motCouleur('--l1'))}: the 8 heroes where experience changes the most. ${cap(motCouleur('--muted'))}: the 4 where it changes the least.` }))),
     el('div', { class: 'grid g2' },
       panel('What this says about “learn by playing”', null,
         el('ul', { class: 'small', style: 'margin:0;padding-left:1.1em;display:grid;gap:6px' },
@@ -1548,7 +1573,7 @@ function mmPage() {
       [[pct(M.nv), 'win rate, first 10 matches on a hero', 'serious', `${nf.format(M.nvM)} matches`], [pct(M.vt), 'win rate, 100+ matches on a hero', 'serious', `${nf.format(M.vtM)} matches`],
        [`${n1.format((M.vt - M.nv) * 100)} pts`, 'all that 90+ extra matches show on the scoreboard', 'crit'], lo ? [`${n1.format(lo.abandon_rate / hi.abandon_rate)}×`, `more abandons at ${lo.name} than ${hi.name}`, 'serious'] : ['—', 'abandons', 'info']],
       { prov: `hero-stats (novices ≤ 10, veterans ≥ 100 matches on the hero); ${M.std ? (API.meta.matches || 'recent Standard and Ranked matches') + '; ' : ''}client convars and localisation, ${build}; Valve statements via the press`, also: ['mixed', 'stomps'] }),
-    panel('How a match is made', 'From the client files and Valve’s statements. Cyan: the ranked gate. Dashed: the smurf check, which scores new accounts by games played and which the game never mentions to players.',
+    panel('How a match is made', `From the client files and Valve’s statements. ${cap(motCouleur('--serious'))}: the ranked gate. Dashed: the smurf check, which scores new accounts by games played and which the game never mentions to players.`,
       el('figure', { class: 'fig' }, el('div', { class: 'tscroll', tabindex: '0', role: 'group' }, mmFlow()),
         el('figcaption', { class: 'note', text: `Not scored: ${MMR.abandon_not_scored_s}s (citadel_abandon_time_for_match_not_scored). Smurf thresholds: citadel_steamlearn_new_player_thresholds. Lane assignment across MMR gaps: variance ${MMR.lane_mmr_variance} (citadel_lane_matchups_mmr_variance). Ranked gate: ${MMQ.ranked_gate.text} (${MMQ.ranked_gate.src}); the client also locks each hero until it has enough Standard wins.` }))),
     el('div', { class: 'grid g2' },
@@ -1600,7 +1625,7 @@ function criticPage() {
     panel('His videos, and how far the game moved since', 'Each video describes the game as it was that day. The count is the number of separate days on which a client update retuned lane or objective numbers afterwards.',
       el('div', { class: 'tscroll', tabindex: '0', role: 'group' }, el('table', {}, el('thead', {}, el('tr', {}, ...['Video', 'Date', 'Retunes since'].map(t => el('th', { scope: 'col', text: t })))),
         el('tbody', {}, ...C.videos.map(x => el('tr', {}, el('th', { scope: 'row' }, el('a', { href: x.url, target: '_blank', rel: 'noopener', text: x.title })), el('td', { class: 'num', text: x.date }), el('td', { class: 'num', text: String(retunesSince(x.date)) }))))))),
-    panel('His arguments, with the numbers behind them', 'Quotes are trimmed to the argument. Colour follows the dashboard’s scale (green: the data backs the complaint as stated). “Make it stick” is the figure to cite, or the way to restate a point so nobody can wave it away.',
+    panel('His arguments, with the numbers behind them', `Quotes are trimmed to the argument. Colour follows the dashboard’s scale (${motCouleur('--crit')}: the data backs the complaint as stated). “Make it stick” is the figure to cite, or the way to restate a point so nobody can wave it away.`,
       el('div', { class: 'tscroll', tabindex: '0', role: 'group' }, el('table', { class: 'argtable' }, el('thead', {}, el('tr', {}, ...['Argument', 'Video', 'What the data says now', 'Verdict'].map(t => el('th', { scope: 'col', text: t })))),
         el('tbody', {}, ...rows.map(r => el('tr', {}, el('th', { scope: 'row' }, r.arg, el('br'), el('span', { class: 'lim', text: `“${r.quote}”` })),
           el('td', { class: 'small' }, ...r.vids.flatMap((x, i) => [i ? el('br') : null, el('a', { href: x.url, target: '_blank', rel: 'noopener', text: x.date })])),
@@ -1682,7 +1707,7 @@ function memory() {
         segments([...L].sort((a, b) => b[1] - a[1]).map(([nom, v, , note]) => [nom, v, note]), nf.format, ['Source of numbers', 'Values', 'Share'])),
       panel('Heroes with the most to learn', 'Ability tooltip values plus upgrade changes, per hero. Top 8 and bottom 4.',
         bars([...hs.slice(0, 8), ...hs.slice(-4)].map((h, i) => [h.name, h.v, i < 8 ? '#DD6638' : '#636B74', `${h.name}: ${h.v} values across 4 abilities`]), hs[0].v),
-        el('p', { class: 'note', text: `Brass: the 8 heroes with the most to learn. Grey: the 4 with the least. Median hero: ${median(hs.map(h => h.v))} values.` }))),
+        el('p', { class: 'note', text: `${cap(motCouleur('--accent'))}: the 8 heroes with the most to learn. ${cap(motCouleur('--muted'))}: the 4 with the least. Median hero: ${median(hs.map(h => h.v))} values.` }))),
     investPanel());
 }
 function investPanel() {
@@ -1807,7 +1832,7 @@ function heroPanel() {
     const hs = [...S.heroes].sort((a, b) => a.n - b.n), med = median(hs.map(h => h.n));
     box.replaceChildren(el('h3', { text: 'Items that make half of each hero’s purchases' }),
       bars([...hs.slice(0, 6), ...hs.slice(-6)].map((h, i) => [h.name, h.n, i < 6 ? 'var(--l3)' : 'var(--muted)', `${h.name}: ${h.n} items out of ${h.total} bought make half the purchases`]), Math.max(...hs.map(h => h.n))),
-      el('p', { class: 'note', text: `Green: the 6 most fixed builds. Grey: the 6 most varied. Median: ${med} items. Pick a hero above for its own list.` }));
+      el('p', { class: 'note', text: `${cap(motCouleur('--l3'))}: the 6 most fixed builds. ${cap(motCouleur('--muted'))}: the 6 most varied. Median: ${med} items. Pick a hero above for its own list.` }));
     return;
   }
   const h = S.heroes.find(x => String(x.id) === heroSel);
@@ -1817,7 +1842,7 @@ function heroPanel() {
       el('tbody', {}, ...top.map(x => { const d = (x.wr - base) * 100; return el('tr', {}, el('th', { scope: 'row' }, el('span', { style: `display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:${SLOT[x.slot] || 'var(--muted)'}` }), x.name),
         el('td', { class: 'num heat', style: `--h:${Math.min(1, x.m / h.purchases * 8)}`, text: pct(x.m / h.purchases) }), el('td', { class: 'num', text: pct(x.wr) }),
         el('td', { class: 'num ' + (d >= 1 ? 'delta-up' : d <= -1 ? 'delta-down' : ''), text: (d > 0 ? '+' : '') + n1.format(d) })); })))),
-    el('p', { class: 'note', text: `${h.n} items make half of ${h.name}’s ${nf.format(h.purchases)} purchases. “vs avg” is the gap in points to the win rate across all of this hero’s purchases; green and brass mark gaps of 1 point or more. Buy time still biases these numbers.` }));
+    el('p', { class: 'note', text: `${h.n} items make half of ${h.name}’s ${nf.format(h.purchases)} purchases. “vs avg” is the gap in points to the win rate across all of this hero’s purchases; ${motCouleur('--hausse')} and ${motCouleur('--baisse')} mark gaps of 1 point or more. Buy time still biases these numbers.` }));
 }
 
 let gunHero = 'Seven';
@@ -1876,7 +1901,7 @@ function tutorialPage() {
        [String(wrong), 'guide statements contradicted', wrong ? 'crit' : 'good'], [String(gaps), 'critic claims confirmed by the files', gaps ? 'serious' : 'good'], [nf.format(GAME.tutorial.words), 'words in all tutorial and guide text', 'info']].slice(0, 4), { prov: `English localisation (Sandbox_Tutorial_* and guide_* texts) checked against the vdata files, ${build}` }),
     el('div', { class: 'grid g2' },
       panel(`${[...L].sort((a, b) => a[1] - b[1])[0][0].split(' (')[0]} is the least covered layer`, `Share of each layer’s mechanics named by a tutorial or guide text, ${build}.`, bars(L, 100, v => Math.round(v) + '%', ['Layer', 'Mechanics named']),
-        el('p', { class: 'note', text: 'Brass below 50%, yellow below 80%, green from 80%.' })),
+        el('p', { class: 'note', text: `${cap(motCouleur('--good'))} below 50%, ${motCouleur('--warn')} below 80%, ${motCouleur('--crit')} from 80%.` })),
       panel('Never mentioned', 'Mechanics that exist in the files but appear in no tutorial or guide text. Colour dot = layer.',
         el('div', { class: 'chips' }, ...missing.map(m => el('span', { class: 'chip miss', 'data-tip': `Proof it exists: ${m.evidence}` }, el('span', { class: 'sw', style: `background:${LAYER[m.layer]}` }), m.name))))),
     panel('Checked against the files', 'Statements from the game’s own guide, and claims made by critics, each tested on the client files.',
