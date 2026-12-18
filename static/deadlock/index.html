@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'sha256-4mo4PEEEBJ1R40Em7OLEUjU5k4uzGotRNFcTpPbzDNw=' 'sha256-QVbma25V7mZHrmuXjl3FByMDJf+zLuG8SeWhl8g8csI='; script-src 'sha256-zmpk4NmpUzAKu24C8byjTpdJj0jbySB2QEgpdmfnBYE='; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'sha256-4mo4PEEEBJ1R40Em7OLEUjU5k4uzGotRNFcTpPbzDNw=' 'sha256-Wf+UvjMMhkiAg+iTwWxG5gyd7Te7KPv9FJmLbxxQ/GA='; script-src 'sha256-hWdE7Gsv046s7MWJY5srUaUjzq2R6hHtMfgduNeIkBI='; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="21 claims about how hard Deadlock is to learn, each tested against the game client files and public match statistics. Every figure traces to a file and can be recomputed in the page.">
 <link rel="canonical" href="https://nexus-tvs.xyz/deadlock/">
@@ -34,14 +34,19 @@
    their thresholds), then at most a handful of evidence panels. Overview first, evidence after.
    Colour has three jobs only: status (good / watch / serious / critical, always with an icon and a word),
    identity (item slot, game layer) and magnitude (one-hue heat). Brass is the brand accent, never data. */
-:root {--bg: #0B0C0D;--panel: #121D22;--panel-2: #16262C;--line: #2C3339;--ink: #F7E9D5;--ink-2: #C6CBD1;--muted: #8B929A;--brass: #DD6638;--brass-ink: #E8814F;--brand: #070707;--brand-ink: #F7E9D5;--good: #0ca30c;--warn: #fab219;--serious: #ec835a;--crit: #d03b3b;--info: #2a78d6;--info-solid: #1d5ca8;--av-crit: #b84a1c;--av-mixed: #11704e;--av-pos: #2570cb;--good-ink: #6fdc6f;--warn-ink: #fac45a;--serious-ink: #f2a17f;--crit-ink: #f08080;--info-ink: #7fb0f0;--good-bg: #16301a;--warn-bg: #382a0c;--serious-bg: #3a2216;--crit-bg: #3a1818;--info-bg: #172840;--slot-weapon: #d95926;--slot-vitality: #199e70;--slot-spirit: #9085e9;--l1: #3987e5;--l2: #d95926;--l3: #199e70;--l4: #c98500;--l5: #d55181;--heat: #6da7ec;--seq-1: #b7d3f6;--seq-2: #6da7ec;--seq-3: #2a78d6;--seq-4: #184f95;--font-display: 'Jost', system-ui, -apple-system, sans-serif;--font-body: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;--font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;--accent: #DD6638;--accent-ink: #070707;--accent-ink-2: #E8814F;color-scheme: dark;}
+:root {--bg: #0B0C0D;--panel: #121D22;--panel-2: #16262C;--line: #2C3339;--ink: #F7E9D5;--ink-2: #C6CBD1;--muted: #8B929A;--brass: #DD6638;--brass-ink: #E8814F;--brand: #070707;--brand-ink: #F7E9D5;--good: #DD6638;--warn: #FFE14D;--serious: #60CDE3;--crit: #97DA79;--info: #8B929A;--info-solid: #1d5ca8;--av-crit: #b84a1c;--av-mixed: #11704e;--av-pos: #2570cb;--good-ink: #E8814F;--warn-ink: #FFE14D;--serious-ink: #60CDE3;--crit-ink: #97DA79;--info-ink: #A8AEB6;--good-bg: #3A2216;--warn-bg: #33300C;--serious-bg: #10303A;--crit-bg: #17301A;--info-bg: #23262E;--slot-weapon: #d95926;--slot-vitality: #199e70;--slot-spirit: #9085e9;--l1: #3987e5;--l2: #d95926;--l3: #199e70;--l4: #c98500;--l5: #d55181;--heat: #6da7ec;--seq-1: #b7d3f6;--seq-2: #6da7ec;--seq-3: #2a78d6;--seq-4: #184f95;--font-display: 'Jost', system-ui, -apple-system, sans-serif;--font-body: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;--font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;--accent: #DD6638;--accent-ink: #070707;--accent-ink-2: #E8814F;--t-13: .8125rem;--t-16: 1rem;--t-20: 1.25rem;--t-25: 1.5625rem;--t-31: 1.9375rem;--t-49: 3.0625rem;--t-61: 3.8125rem;--t-76: 4.75rem;--hausse: #97DA79;--baisse: #E8814F;--ink-3: #A8AEB6;color-scheme: dark;}
 
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--ink); font: 400 15px/1.55 var(--font-body); }
+body { background: var(--bg); color: var(--ink); font: 400 var(--t-16)/1.55 var(--font-body); }
 h1, h2, h3 { margin: 0; text-wrap: balance; }
-h1 { font: 400 clamp(1.75rem, 4.4vw, 2.6rem)/1.08 var(--font-display); letter-spacing: .01em; }
-h2 { font: 600 1.02rem/1.3 var(--font-body); }
-h3 { font: 600 .92rem/1.3 var(--font-body); }
+/* Le titre de bande de la maquette : capitales de Jost 700, posees sur une
+   ombre a 2 couches, le noir de marque puis le laiton. Pulp, la fonte
+   d'affichage de Valve, est sous licence et n'est pas reproduite ici. */
+h1 { font: 700 clamp(var(--t-31), 5.4vw, var(--t-49))/1 var(--font-display);
+  text-transform: uppercase; letter-spacing: .005em;
+  text-shadow: 3px 3px 0 var(--brand), 5px 5px 0 var(--accent); }
+h2 { font: 600 var(--t-20)/1.25 var(--font-body); }
+h3 { font: 600 var(--t-16)/1.3 var(--font-body); }
 p { margin: 0; }
 a { color: var(--accent-ink-2); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -52,24 +57,45 @@ a { color: var(--accent-ink-2); }
 .mono { font-family: var(--font-data); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 
 /* shell: dark sidebar with grouped pages, sticky top bar with search, content column */
-.app { display: grid; grid-template-columns: 252px minmax(0, 1fr); min-height: 100vh; }
-.app.collapsed { grid-template-columns: 0 minmax(0, 1fr); }
-.side { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--brand); color: var(--brand-ink); display: flex; flex-direction: column; border-right: 3px solid var(--brass); z-index: 40; }
-.app.collapsed .side { visibility: hidden; }
-.brand { display: flex; align-items: center; gap: 10px; padding: 14px 16px; text-decoration: none; color: var(--brand-ink); border-bottom: 1px solid #263133; }
-.brand .logo { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; background: var(--brass); color: #1a1406; font: 400 1.2rem var(--font-display); flex: none; }
-.brand b { display: block; font: 400 1.15rem/1.1 var(--font-display); letter-spacing: .03em; }
-.brand small { font: 600 .68rem var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: #d8b46a; }
-.snav { padding: 10px 10px 16px; display: flex; flex-direction: column; gap: 2px; }
-.snav .grp { font: 600 .68rem var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: #9BA5A1; padding: 14px 10px 6px; }
-.snav a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 6px; color: #cfc9b8; text-decoration: none; font: 500 .9rem var(--font-body); }
-.snav a:hover { background: #1c2627; color: #fff; }
-.snav a[aria-current="page"] { background: #24302f; color: #fff; box-shadow: inset 3px 0 0 #f3c96b; }
-.snav a .w { margin-left: auto; font: 600 .66rem var(--font-body); text-transform: uppercase; letter-spacing: .06em; color: #9BA5A1; }
-.side-foot { white-space: pre-line; margin-top: auto; padding: 12px 16px; border-top: 1px solid #263133; font: .74rem/1.5 var(--font-body); font-variant-numeric: tabular-nums; color: #9BA5A1; }
+/* ── CHASSIS ─────────────────────────────────────────────────────────
+   Le bandeau de la maquette : noir de marque, filet laiton de 2 px, tout
+   aligne sur une seule ligne de base. Il remplace la colonne laterale, qui
+   tenait les 18 pages en permanence alors qu'on n'en lit qu'une a la fois :
+   la liste passe derriere un bouton qui dit ou l'on en est. */
+.app { display: block; min-height: 100vh; }
+.masthead { position: sticky; top: 0; z-index: 40; background: var(--brand);
+  border-bottom: 2px solid var(--brass); display: flex; flex-wrap: wrap;
+  align-items: center; gap: 10px clamp(14px, 2vw, 28px);
+  padding: 12px clamp(18px, 4vw, 48px); }
+.brand { flex: none; padding: 8px 0; text-decoration: none; color: var(--brand-ink);
+  font: 700 1rem/1 var(--font-display); letter-spacing: .14em; text-transform: uppercase; }
+.brand:hover { color: var(--accent); }
+.qbtn { display: inline-flex; align-items: center; gap: 10px; flex: none;
+  min-height: 40px; padding: 6px 14px 6px 10px; background: transparent;
+  border: 2px solid #3D4450; border-radius: 0; color: var(--ink);
+  font: 400 .8125rem/1 var(--font-data); cursor: pointer; }
+.qbtn:hover { border-color: var(--accent); }
+.qbtn .bars { display: flex; flex-direction: column; gap: 4px; }
+.qbtn .bars i { display: block; width: 18px; height: 2px; background: currentColor; }
+.side { position: fixed; inset: 0 auto 0 0; width: min(330px, 88vw); z-index: 45;
+  background: var(--brand); color: var(--brand-ink); display: flex; flex-direction: column;
+  overflow-y: auto; border-right: 2px solid var(--brass);
+  transform: translateX(-105%); transition: transform .2s ease; }
+.app.open .side { transform: none; }
+.snav { padding: 14px 0 16px; display: flex; flex-direction: column; }
+.snav .grp { font: 700 .8125rem/1 var(--font-body); letter-spacing: .16em;
+  text-transform: uppercase; color: var(--muted); padding: 22px 24px 8px; }
+.snav a { display: flex; align-items: center; gap: 10px; padding: 9px 24px;
+  color: var(--ink-2); text-decoration: none; font: 400 1rem/1.3 var(--font-body);
+  border-left: 4px solid transparent; }
+.snav a:hover { color: var(--ink); background: #121D22; }
+.snav a[aria-current="page"] { color: var(--ink); background: #121D22; border-left-color: var(--accent); }
+.snav a .w { margin-left: auto; font: 700 .8125rem/1 var(--font-body);
+  letter-spacing: .12em; text-transform: uppercase; }
+.side-foot { white-space: pre-line; margin-top: auto; padding: 16px 24px;
+  border-top: 1px solid #23262E; font: .8125rem/1.6 var(--font-data); color: var(--muted); }
 .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: #6c7471; }
 .dot.good { background: var(--good); } .dot.warn { background: var(--warn); } .dot.serious { background: var(--serious); } .dot.crit { background: var(--crit); } .dot.info { background: var(--info); }
-.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--panel); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; padding: 10px 20px; min-height: 58px; }
 .iconbtn { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; padding: 0; flex: none; }
 .iconbtn svg { width: 18px; height: 18px; } .iconbtn line, .iconbtn circle, .iconbtn path { stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; }
 .search { position: relative; flex: 1 1 22rem; max-width: 30rem; }
@@ -81,7 +107,7 @@ a { color: var(--accent-ink-2); }
 .results li button:hover, .results li button.on { background: var(--panel-2); }
 .results .kind { font: 600 .68rem var(--font-body); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); min-width: 4.6rem; }
 .results .sub { color: var(--muted); font-size: .78rem; margin-left: auto; }
-.top-meta { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.top-meta { margin-left: auto; display: flex; gap: 6px 22px; flex-wrap: wrap; }
 /* Escamote un texte a l'ecran en le laissant aux lecteurs d'ecran. Sert aux
    coins de tableaux croises : une colonne d'etiquettes de lignes a bien un
    nom, il n'a simplement pas a s'afficher.
@@ -96,20 +122,18 @@ a { color: var(--accent-ink-2); }
 .drop-ways { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .moved td .mono { font-size: .82rem; }
 .moved th[scope='row'] { font-weight:500; }
-.tchip { font: 500 .74rem var(--font-body); font-variant-numeric: tabular-nums; color: var(--ink-2); background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+.tchip { font: 400 .8125rem/1 var(--font-data); color: var(--muted); white-space: nowrap; }
 .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 35; }
 @media (max-width: 62em) {
-  .app, .app.collapsed { grid-template-columns: minmax(0, 1fr); }
-  .side { position: fixed; left: 0; top: 0; bottom: 0; width: 260px; transform: translateX(-105%); transition: transform .2s ease; visibility: visible !important; }
-  .app.open .side { transform: none; }
   .top-meta { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .side { transition: none; } }
 
-.wrap { width: 100%; max-width: 1320px; margin: 0 auto; padding-inline: 24px; padding-block: 24px 56px; display: flex; flex-direction: column; gap: 22px; }
+.wrap { width: 100%; max-width: 1360px; margin: 0 auto; padding-inline: clamp(18px, 4vw, 48px);
+  padding-block: 34px 48px; display: flex; flex-direction: column; gap: 26px; }
 @media (max-width: 40em) { .wrap { padding-inline: 16px; } .topbar { padding-inline: 12px; } }
 .page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 20px; }
-.page-head h1 { font: 600 1.6rem/1.2 var(--font-body); letter-spacing: -.01em; }
+
 .page-head p { color: var(--ink-2); margin-top: 3px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .btn { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; cursor: pointer; white-space: nowrap; }
@@ -134,16 +158,47 @@ td.small a { display: inline-block; padding-block: 3px; }
 .toc button:hover { color: var(--ink); border-left-color: var(--accent); background: var(--panel-2); }
 .panel { scroll-margin-top: 80px; }
 /* overview: KPI cards with sparklines, main + feed, claims table */
-.kcards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
-.kcard { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: var(--ink); }
-.kcard:hover { border-color: var(--accent); }
-.kcard .top { padding: 16px 18px 6px; display: flex; flex-direction: column; gap: 6px; }
-.kcard .lab { display: flex; justify-content: space-between; align-items: center; font-size: .86rem; color: var(--ink-2); }
-.kcard .ico { width: 30px; height: 30px; border-radius: 6px; display: grid; place-items: center; font: 700 .82rem var(--font-body); }
-.kcard b { font: 600 1.9rem/1.1 var(--font-body); font-variant-numeric: lining-nums proportional-nums; letter-spacing: -.015em; }
-.kcard .delta { font: 500 .8rem var(--font-body); font-variant-numeric: tabular-nums; }
-.kcard .delta span { color: var(--muted); font-weight: 400; margin-left: 6px; }
-.kcard svg { display: block; width: 100%; height: 64px; margin-top: auto; }
+
+/* ── BENTO ───────────────────────────────────────────────────────────
+   Le gabarit porte ce que le texte repeterait : l'aire d'une tuile dit le
+   poids de la preuve. Une 2x2 ouvre la bande, une 2x1 la suit, le reste
+   tient en 1x1. A 4 colonnes la premiere rangee se lit d'un coup, et rien
+   n'est cache : la table des affirmations, plus bas, les porte toutes. */
+.bande { display: flex; flex-direction: column; gap: 18px; }
+.bande-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 24px; }
+.bande-h p { flex: 999 1 320px; min-width: 0; color: var(--muted); }
+.bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(132px, auto); gap: 14px; }
+.bt { display: flex; flex-direction: column; gap: 5px; min-width: 0;
+  background: var(--panel); border-top: 4px solid var(--line);
+  padding: 18px 18px 16px; text-decoration: none; color: var(--ink); }
+.bt:hover { background: var(--panel-2); }
+.bt-xl { grid-column: span 2; grid-row: span 2; padding: 24px 22px; gap: 7px; }
+.bt-l { grid-column: span 2; padding: 20px 22px; }
+.bt-lab { font: 700 var(--t-13)/1.3 var(--font-body); letter-spacing: .16em; text-transform: uppercase; }
+.bt-fig { font: 700 var(--t-31)/1 var(--font-body); letter-spacing: -.01em;
+  font-variant-numeric: lining-nums proportional-nums; }
+.bt-xl .bt-fig { font-size: var(--t-76); line-height: .92; letter-spacing: -.02em; }
+.bt-l .bt-fig { font-size: var(--t-49); }
+.bt-claim { font: 600 var(--t-16)/1.35 var(--font-body); color: var(--ink-2); }
+.bt-xl .bt-claim, .bt-l .bt-claim { font-size: var(--t-20); line-height: 1.25; color: var(--ink); }
+.bt-note { font: 400 var(--t-16)/1.5 var(--font-body); color: var(--ink-3); }
+.bt-src { margin: auto 0 0; font: 400 var(--t-13)/1.5 var(--font-data); color: var(--muted); }
+.bt.crit { border-top-color: var(--crit); } .bt.crit .bt-lab, .bt.crit .bt-fig { color: var(--crit); }
+.bt.serious { border-top-color: var(--serious); } .bt.serious .bt-lab, .bt.serious .bt-fig { color: var(--serious); }
+.bt.warn { border-top-color: var(--warn); } .bt.warn .bt-lab, .bt.warn .bt-fig { color: var(--warn); }
+.bt.good { border-top-color: var(--good); } .bt.good .bt-lab, .bt.good .bt-fig { color: var(--good-ink); }
+.bt.info { border-top-color: var(--info); } .bt.info .bt-lab, .bt.info .bt-fig { color: var(--info-ink); }
+@media (max-width: 70em) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bt-xl { grid-row: auto; }
+}
+@media (max-width: 40em) {
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .bt-xl, .bt-l { grid-column: auto; }
+  .bt-xl .bt-fig { font-size: var(--t-49); }
+  .bt-l .bt-fig { font-size: var(--t-31); }
+}
 .ico.crit, .delta.crit { color: var(--crit-ink); } .ico.crit { background: var(--crit-bg); }
 .ico.serious, .delta.serious { color: var(--serious-ink); } .ico.serious { background: var(--serious-bg); }
 .ico.warn, .delta.warn { color: var(--warn-ink); } .ico.warn { background: var(--warn-bg); }
@@ -166,36 +221,55 @@ td.small a { display: inline-block; padding-block: 3px; }
 .claims .lim { display: block; color: var(--muted); font-size: .78rem; font-weight: 400; margin-top: 2px; white-space: normal; }
 .claims tbody th { white-space: normal; min-width: 16rem; }
 .claims .fig { font: 600 1.05rem var(--font-body); font-variant-numeric: lining-nums; white-space: nowrap; }
-.qh { font: 600 clamp(1.3rem, 2.4vw, 1.7rem)/1.22 var(--font-body); letter-spacing: -.01em; color: var(--ink); }
+/* La question porte le poids de la page : capitales de la planche Claim, un
+   cran sous le titre de bande pour que la hierarchie se lise entre les 2. */
+.qh { font: 700 clamp(var(--t-25), 3.4vw, var(--t-49))/1 var(--font-display);
+  text-transform: uppercase; letter-spacing: .005em; color: var(--ink);
+  text-shadow: 3px 3px 0 var(--brand), 5px 5px 0 var(--accent); }
+.dit { margin: 0; padding: 2px 0 2px 18px; border-left: 4px solid #3D4450;
+  font: 400 var(--t-20)/1.45 var(--font-body); color: var(--ink-2); }
+/* Le verdict tient sa propre colonne, annonce avant les chiffres qui le
+   portent : la pastille d'avant se perdait au fil du texte. */
+.vlab { font: 700 var(--t-13)/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.vword { font: 700 clamp(var(--t-25), 3vw, var(--t-49))/1 var(--font-display);
+  text-transform: uppercase; letter-spacing: .01em; margin-bottom: 4px; }
+.strip.crit .vword { color: var(--crit); } .strip.serious .vword { color: var(--serious); }
+.strip.warn .vword { color: var(--warn); } .strip.good .vword { color: var(--good-ink); }
+.strip.info .vword { color: var(--info-ink); }
+.kpi-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
 section.page { scroll-margin-top: 90px; }
 section.page { display: flex; flex-direction: column; gap: 16px; }
 section.page[hidden] { display: none; }
 
 /* status strip: the question, its answer, the figures that decide it */
-.strip { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+.strip { background: var(--panel); border: 0; border-radius: 0; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
 @media (max-width: 52em) { .strip { grid-template-columns: 1fr; } }
-.strip .q { padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; border-left: 6px solid var(--line); }
-.strip.good .q { border-left-color: var(--good); } .strip.warn .q { border-left-color: var(--warn); } .strip.serious .q { border-left-color: var(--serious); } .strip.crit .q { border-left-color: var(--crit); } .strip.info .q { border-left-color: var(--info); }
-.eyebrow { font: 600 .72rem/1.35 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--brass-ink); }
+.strip .q { padding: 30px 32px 28px; display: flex; flex-direction: column; gap: 14px; border-left: 5px solid var(--line); }
+.strip.good .q, .strip.good .kpis { border-left-color: var(--good); border-top-color: var(--good); }
+.strip.warn .q, .strip.warn .kpis { border-left-color: var(--warn); border-top-color: var(--warn); }
+.strip.serious .q, .strip.serious .kpis { border-left-color: var(--serious); border-top-color: var(--serious); }
+.strip.crit .q, .strip.crit .kpis { border-left-color: var(--crit); border-top-color: var(--crit); }
+.strip.info .q, .strip.info .kpis { border-left-color: var(--info); border-top-color: var(--info); }
+.eyebrow { font: 700 var(--t-13)/1.3 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink-2); }
 .answer { font-size: 1.02rem; color: var(--ink-2); max-width: 62ch; margin: 0; }
 ul.alist { padding-left: 1.2em; display: grid; gap: 3px; } ul.alist li::marker { color: var(--brass-ink); }
 .vline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; } .vline b { font-size: .95rem; color: var(--ink); }
 .also { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .prov { overflow-wrap: anywhere; }
 .scale { display: flex; flex-wrap: wrap; gap: 6px 14px; } .scale span { display: inline-flex; gap: 6px; align-items: center; font-size: .8rem; color: var(--ink-2); }
-.strip .kpis { background: var(--panel-2); border-left: 1px solid var(--line); padding: 14px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); align-content: center; }
-@media (max-width: 52em) { .strip .kpis { border-left: 0; border-top: 1px solid var(--line); } }
-.kpi { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--line); border-radius: 6px; padding: 9px 11px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.strip .kpis { background: var(--panel-2); border-left: 5px solid var(--line); padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 4px; }
+@media (max-width: 52em) { .strip .kpis { border-left: 0; border-top: 5px solid var(--line); } }
+.kpi { background: var(--panel); border: 0; border-top: 4px solid var(--line); border-radius: 0; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .kpi.good { border-top-color: var(--good); } .kpi.warn { border-top-color: var(--warn); } .kpi.serious { border-top-color: var(--serious); } .kpi.crit { border-top-color: var(--crit); } .kpi.info { border-top-color: var(--info); }
-.kpi b { font: 600 clamp(1.25rem, 3.6vw, 1.65rem)/1.1 var(--font-body); font-variant-numeric: lining-nums proportional-nums; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.kpi b { font: 700 clamp(var(--t-25), 3.6vw, var(--t-31))/1 var(--font-body); font-variant-numeric: lining-nums proportional-nums; letter-spacing: -.015em; overflow-wrap: anywhere; }
 .kpi span { font-size: .78rem; color: var(--ink-2); line-height: 1.3; }
 .kpi small { font: 500 .74rem var(--font-body); font-variant-numeric: tabular-nums; color: var(--muted); }
 
 /* status badge: colour + icon + word, never colour alone */
-.badge { align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; font: 600 .72rem/1 var(--font-body); text-transform: uppercase; letter-spacing: .05em; padding: 6px 10px 6px 7px; border-radius: 999px; }
-.badge i { width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; font: 700 .7rem/1 var(--font-body); font-style: normal; color: #fff; }
+.badge { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font: 700 var(--t-13)/1 var(--font-body); text-transform: uppercase; letter-spacing: .16em; padding: 7px 12px 7px 8px; border-radius: 0; }
+.badge i { width: 17px; height: 17px; border-radius: 50%; display: grid; place-items: center; font: 700 var(--t-13)/1 var(--font-body); font-style: normal; color: var(--brand); }
 .badge.good { background: var(--good-bg); color: var(--good-ink); } .badge.good i { background: var(--good); }
-.badge.warn { background: var(--warn-bg); color: var(--warn-ink); } .badge.warn i { background: var(--warn); color: #3a2800; }
+.badge.warn { background: var(--warn-bg); color: var(--warn-ink); } .badge.warn i { background: var(--warn); }
 .badge.serious { background: var(--serious-bg); color: var(--serious-ink); } .badge.serious i { background: var(--serious); }
 .badge.crit { background: var(--crit-bg); color: var(--crit-ink); } .badge.crit i { background: var(--crit); }
 .badge.info { background: var(--info-bg); color: var(--info-ink); } .badge.info i { background: var(--info); }
@@ -249,7 +323,8 @@ details.dt summary { cursor: pointer; font: 600 .78rem var(--font-body); color: 
 .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 10px; counter-reset: f; }
 .flow div { background: var(--panel-2); border: 1px solid var(--line); border-top: 4px solid var(--crit); border-radius: 6px; padding: 10px 12px; font-size: .86rem; }
 .flow b { display: block; font-size: .92rem; margin-bottom: 2px; }
-.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.panel { background: var(--panel); border: 0; border-top: 4px solid var(--line); border-radius: 0;
+  padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .panel-h { display: flex; flex-direction: column; gap: 3px; }
 .panel-h p { font-size: .82rem; color: var(--muted); }
 .note { font-size: .8rem; color: var(--muted); }
@@ -282,7 +357,7 @@ tbody th { font-weight:700; white-space: nowrap; }
 td.out-hi { background: color-mix(in srgb, var(--l2) 16%, transparent); box-shadow: inset 3px 0 0 var(--l2); font-weight:700; }
 td.out-lo { background: color-mix(in srgb, var(--l1) 16%, transparent); box-shadow: inset 3px 0 0 var(--l1); font-weight:700; }
 td.heat { background: color-mix(in srgb, var(--heat) calc(var(--h) * 55%), transparent); }
-.delta-up { color: var(--good-ink); font-weight:700; } .delta-down { color: var(--crit-ink); font-weight:700; }
+.delta-up { color: var(--hausse); font-weight: 700; } .delta-down { color: var(--baisse); font-weight: 700; }
 
 /* charts */
 .chart { width: 100%; height: auto; display: block; }
@@ -401,7 +476,7 @@ footer { font-size: .78rem; color: var(--muted); }
    pas. Les 2 existaient dans les donnees et n'etaient rendus que dans le
    tableau de synthese, en petit. Une question se juge sur les 2. */
 .spine{margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}
-.spine-h{margin:0 0 4px;font-size:.8125rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-ink)}
+.spine-h{margin:0 0 4px;font-size:var(--t-13);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--serious)}
 .spine-lim .spine-h{color:var(--warn-ink)}
 .spine-t{margin:0;font-size:1rem;line-height:1.55;color:var(--ink-2);max-width:68ch}
 .spine-t b{font-family:var(--font-data);color:var(--ink)}
@@ -410,15 +485,9 @@ footer { font-size: .78rem; color: var(--muted); }
 <body>
 
 <div class="app" id="app">
-<aside class="side" id="side">
-  <a class="brand" href="#overview"><span class="logo" aria-hidden="true">D</span><span><b>Deadlock</b><small>Learning load</small></span></a>
-  <nav class="snav" id="tabs" aria-label="Pages"></nav>
-  <div class="side-foot" id="side-foot"></div>
-</aside>
-<div class="backdrop" id="backdrop" hidden></div>
-<div class="main-col">
-  <header class="topbar">
-    <button type="button" class="iconbtn" id="burger" aria-expanded="true" aria-controls="side" aria-label="Toggle navigation"><svg viewBox="0 0 18 18" aria-hidden="true"><line x1="2" y1="4" x2="16" y2="4"/><line x1="2" y1="9" x2="16" y2="9"/><line x1="2" y1="14" x2="16" y2="14"/></svg></button>
+<header class="masthead">
+  <a class="brand" href="#overview">Learning&nbsp;Load</a>
+  <button type="button" class="qbtn" id="burger" aria-expanded="false" aria-controls="side"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="qcount">Questions</span></button>
     <div class="search" role="search">
       <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="2" fill="none"/><line x1="11" y1="11" x2="15" y2="15" stroke="currentColor" stroke-width="2"/></svg>
       <label class="vh" for="q">Search pages, heroes, mechanics and voices</label>
@@ -426,9 +495,14 @@ footer { font-size: .78rem; color: var(--muted); }
       <kbd>Ctrl K</kbd>
       <ul class="results" id="results" role="listbox" hidden></ul>
     </div>
-    <div class="top-meta" id="top-meta"></div>
-  </header>
-  <main class="wrap" id="main">
+  <div class="top-meta" id="top-meta"></div>
+</header>
+<nav class="side" id="side" aria-label="Questions">
+  <div class="snav" id="tabs"></div>
+  <div class="side-foot" id="side-foot"></div>
+</nav>
+<div class="backdrop" id="backdrop" hidden></div>
+<main class="wrap" id="main">
   <section class="page" id="overview" data-title="Overview" data-group="Summary"></section>
   <section class="page" id="voices" data-title="Critics" data-group="Evidence" data-sub="What critics, players and 1 developer say."></section>
   <section class="page" id="defenders" data-title="Defenders" data-group="Evidence" data-sub="What the game’s defenders argue, checked against the files and match data."></section>
@@ -449,8 +523,7 @@ footer { font-size: .78rem; color: var(--muted); }
   <section class="page" id="sources" data-title="Sources" data-group="Data" data-sub="Provenance, method, and how to refresh match data."></section>
   <nav class="pager" id="pager" aria-label="Previous and next page"></nav>
   <footer>Deadlock is a Valve game. Unofficial page. Game files from the public SteamDatabase/GameTracking-Deadlock repository; match statistics from deadlock-api.com.</footer>
-  </main>
-</div>
+</main>
 </div>
 <div id="tip" hidden></div>
 
@@ -485,16 +558,22 @@ const answerBlock = a => typeof a === 'string' ? [el('p', { class: 'answer', tex
   : [el('p', { class: 'answer', text: a[0] }), el('ul', { class: 'answer alist' }, ...a[1].map(x => el('li', { text: x }))), a[2] ? el('p', { class: 'answer', text: a[2] }) : null];
 function strip(v, question, answer, kpis, { prov, also = [] } = {}) {
   return el('div', { class: 'strip ' + v.st },
-    el('div', { class: 'q' }, el('p', { class: 'eyebrow', text: v.claim ? 'Claim tested: ' + v.claim : 'Reference' }), el('h2', { class: 'qh', text: question }), verdictLine(v), ...answerBlock(answer),
+    el('div', { class: 'q' },
+      el('p', { class: 'eyebrow', text: v.claim ? 'The claim, as players put it' : 'Reference' }),
+      v.claim ? el('blockquote', { class: 'dit', text: v.claim }) : null,
+      el('h2', { class: 'qh', text: question }), ...answerBlock(answer),
       also.filter(k => VER[k]).length ? el('div', { class: 'also' }, el('span', { class: 'note', text: 'Also tested on this page:' }), ...also.filter(k => VER[k]).map(k => el('span', { class: 'chip' }, el('i', { class: 'sw', style: `background:var(--${VER[k].st})` }), `${VER[k].claim} — ${VER[k].word.toLowerCase()}`))) : null,
       v.measure ? el('div', { class: 'spine' },
-        el('p', { class: 'spine-h', text: 'What was counted' }),
+        el('p', { class: 'spine-h', text: 'Step 1 · what was counted' }),
         el('p', { class: 'spine-t' }, v.figure ? el('b', { text: v.figure + ' ' }) : null, v.measure)) : null,
       v.limit ? el('div', { class: 'spine spine-lim' },
-        el('p', { class: 'spine-h', text: 'What this does not show' }),
+        el('p', { class: 'spine-h', text: 'Step 2 · what this does not show' }),
         el('p', { class: 'spine-t', text: v.limit })) : null,
       prov ? el('p', { class: 'note prov', text: 'Source: ' + prov }) : null),
-    el('div', { class: 'kpis' }, ...kpis.map(([v, label, kst, rule]) => el('div', { class: 'kpi ' + (kst || '') }, el('b', { text: v }), el('span', { text: label }), rule ? el('small', { text: rule }) : null))));
+    el('div', { class: 'kpis' },
+      el('p', { class: 'vlab', text: 'Verdict' }),
+      el('p', { class: 'vword', text: v.word || '—' }),
+      el('div', { class: 'kpi-grid' }, ...kpis.map(([x, label, kst, rule]) => el('div', { class: 'kpi ' + (kst || '') }, el('b', { text: x }), el('span', { text: label }), rule ? el('small', { text: rule }) : null)))));
 }
 const panel = (title, sub, ...kids) => el('div', { class: 'panel' }, el('div', { class: 'panel-h' }, el('h2', { text: title }), sub ? el('p', { text: sub }) : null), ...kids);
 // Every chart carries its numbers: chrome() renders them as an accessible table under the chart (UK Analysis Function, USWDS).
@@ -772,24 +851,7 @@ function whatWhy() {
     el('p', { class: 'quote', text: '“I bought Quicksilver Reload every game, and had literally no clue why it was so good until I heard other players talk about how to use it.” — Lucid, hundreds of hours in' }));
 }
 
-function spark(vals, color, kind = 'area') {
-  const W = 300, Hh = 64, n = vals.length, mx = Math.max(...vals), lo = Math.min(...vals), mn = kind === 'bars' ? 0 : lo - (mx - lo) * .25;
-  const x = i => n === 1 ? W / 2 : i / (n - 1) * W, y = v => Hh - 4 - (v - mn) / ((mx - mn) || 1) * (Hh - 14);
-  const sv = svg('svg', { viewBox: `0 0 ${W} ${Hh}`, preserveAspectRatio: 'none', 'aria-hidden': 'true' });
-  if (kind === 'bars') {
-    const bw = W / n;
-    vals.forEach((v, i) => sv.append(svg('rect', { x: i * bw + bw * .2, y: y(v), width: bw * .6, height: Hh - y(v), rx: 3, fill: color, opacity: .4 })));
-    return sv;
-  }
-  const pts = vals.map((v, i) => `${x(i)},${y(v)}`).join(' ');
-  sv.append(svg('polygon', { points: `0,${Hh} ${pts} ${W},${Hh}`, fill: color, opacity: .16 }));
-  sv.append(svg('polyline', { points: pts, fill: 'none', stroke: color, 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke' }));
-  return sv;
-}
-function kcard(href, label, icon, st, value, delta, ctx, sp) {
-  return el('a', { class: 'kcard', href }, el('div', { class: 'top' }, el('div', { class: 'lab' }, el('span', { text: label }), el('span', { class: 'ico ' + st, 'aria-hidden': 'true', text: icon })),
-    el('b', { text: value }), el('p', { class: 'delta ' + st }, delta, el('span', { text: ctx }))), sp);
-}
+
 function ago(d) {
   const t = new Date(d.length === 4 ? d + '-07-01' : d.length === 7 ? d + '-15' : d), now = new Date(API?.meta?.fetched || '2026-10-13');
   const days = Math.round((now - t) / 864e5);
@@ -798,11 +860,6 @@ function ago(d) {
 function overview() {
   const hs = H.map(h => sum(h.abilities.map(a => a.shown + a.upgrade_changes)) + GAME.weapon_varying.length).sort((a, b) => b - a);
   const layers = Object.keys(LAYER).map(l => { const ms = GAME.mechanics.filter(m => m.layer === l); return ms.filter(m => m.in_tutorial).length / ms.length * 100; });
-  const cards = el('div', { class: 'kcards' },
-    kcard('#memory', 'Numbers to learn', '#', 'crit', nf.format(K.total), `${nf.format(Math.round(perHero))} per hero`, 'abilities, upgrades, gun', spark(hs, 'var(--accent)')),
-    S ? kcard('#items', 'Items = half of purchases', '%', VER.routine.st, `${S.nHalf} / ${S.catalog}`, '≤ 20% = routine', `${pct(S.nHalf / S.catalog)} of catalog`, spark(S.curve.map(p => p[1]), 'var(--accent)')) : null,
-    E ? kcard('#experience', 'Win gain after 100 matches', '↗', 'serious', `+${n1.format(E.wrMed * 100)} pts`, `aim +${n1.format(E.accAbs * 100)} pts`, 'objectives +' + Math.round(E.by.obj.med * 100) + '%', spark([...E.wr].map(x => x.d).sort((a, b) => a - b), 'var(--accent)')) : null,
-    kcard('#tutorial', 'Tutorial coverage', '?', VER.tutorial.st, pct(cov), `${gaps + wrong} errors and gaps`, 'confirmed in the files', spark(layers, 'var(--accent)', 'bars')));
   const seen = new Set(), VO = [...GAME.voices.voices].sort((a, b) => b.date.localeCompare(a.date)).filter(v => { const k = v.who.split(/[,(]/)[0].trim().replace(/^Steam forum.*/, 'Steam forum'); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 6);
   const initials = w => w.replace(/,.*$/, '').split(/\s+/).filter(x => /^[A-Z]/.test(x)).slice(0, 2).map(x => x[0]).join('') || '?';
   const feed = el('div', { class: 'panel' }, el('div', { class: 'ph-row' }, el('div', { class: 'panel-h' }, el('h2', { text: 'Latest voices' }), el('p', { text: 'Critics, players and developers, newest first.' })), el('a', { class: 'btn', href: '#voices', text: 'View all' })),
@@ -821,11 +878,37 @@ function overview() {
       el('p', { text: 'Each claim, its verdict, the figure that decides it and its limit, in the order of the sidebar.' })), el('a', { class: 'btn', href: '#sources', text: 'Method' })),
     el('div', { class: 'scale' }, ...['crit', 'serious', 'warn', 'info', 'good'].map(k => el('span', {}, badge(k, SCALE[k]), SCALE_HELP[k]))),
     el('div', { class: 'tscroll', tabindex: '0', role: 'group' }, el('table', { class: 'claims' }, el('thead', {}, el('tr', {}, ...['Claim', 'Verdict', 'Figure', 'Evidence'].map((t, i) => el('th', { scope: 'col' }, i === 3 ? el('span', { class: 'vh', text: t }) : t)))), el('tbody', {}, ...rows))));
+  // Les 2 bandes du tableau. Une affirmation ouvre sa bande parce qu'elle
+  // porte le plus de preuve derriere elle, pas parce qu'elle vient en tete
+  // de l'ordre des pages : le choix est ecrit ici plutot que devine.
+  const VEDETTES = { 'The load': ['memory', 'tutorial'], Evidence: ['stomps', 'goofy'] };
+  const tuile = (k, page, taille) => {
+    const v = VER[k], t = pages.find(p => p.id === page).dataset.title;
+    return el('a', { class: `bt bt-${taille} ${v.st}`, href: '#' + page },
+      el('p', { class: 'bt-lab', text: `${SCALE_NAV[v.st]} · ${t}` }),
+      v.figure ? el('p', { class: 'bt-fig', text: String(v.figure) }) : null,
+      el('h2', { class: 'bt-claim', text: v.claim }),
+      taille !== 's' && v.measure ? el('p', { class: 'bt-note', text: v.measure }) : null,
+      taille === 'xl' && v.limit ? el('p', { class: 'bt-src', text: v.limit }) : null);
+  };
+  const bande = (groupe, titre, sous) => {
+    const dedans = order.filter(([, page]) => pages.find(p => p.id === page).dataset.group === groupe);
+    const tete = VEDETTES[groupe] || [];
+    const rang = ([k]) => { const i = tete.indexOf(k); return i < 0 ? tete.length : i; };
+    const triees = [...dedans].sort((a, b) => rang(a) - rang(b));
+    return el('section', { class: 'bande' },
+      el('div', { class: 'bande-h' }, el('h1', { text: titre }), el('p', { text: sous })),
+      el('div', { class: 'bento' }, ...triees.map(([k, page], i) =>
+        tuile(k, page, i === 0 ? 'xl' : i === 1 ? 'l' : 's'))));
+  };
+
   $('#overview').replaceChildren(
     el('div', { class: 'page-head' }, el('div', {}, el('h1', { text: 'Deadlock tells you what to buy, never why' }),
       el('p', { text: `${NUM[order.length] || order.length} claims about learning Deadlock, tested on the client files (${build}) and match statistics fetched ${API ? API.meta.fetched : '—'}. Every figure can be re-checked in a few minutes from the Sources page.` })),
       el('div', { class: 'actions' }, el('a', { class: 'btn', href: '#voices', text: 'Read the critics' }), el('a', { class: 'btn', href: '#experience', text: 'See the match data' }), el('a', { class: 'btn primary', href: '#sources', text: 'Check it yourself' }))),
-    frame(), cards, el('div', { class: 'split' }, whatWhy(), feed), claims);
+    bande('The load', 'The load itself', 'What the game asks you to carry. Tile size follows how much evidence sits behind the claim.'),
+    bande('Evidence', 'What people say', 'Where the complaints hold, and the places counting turned them over.'),
+    frame(), el('div', { class: 'split' }, whatWhy(), feed), claims);
 }
 
 let voiceTheme = 'all';
@@ -2110,6 +2193,7 @@ function navLinks() {
     el('a', { href: '#' + p.id }, el('span', { class: 'dot ' + (ps[p.id] || ''), 'aria-hidden': 'true' }), p.dataset.title, ps[p.id] ? el('span', { class: 'w', title: SCALE[ps[p.id]], text: SCALE_NAV[ps[p.id]] }) : null))]));
   $('#side-foot').textContent = `${build}\nMatch data: deadlock-api`;
   $('#top-meta').replaceChildren(el('span', { class: 'tchip', text: build }), el('span', { class: 'tchip', text: API ? `Match data ${API.meta.period || API.meta.fetched}` : 'no match data' }));
+  majRang();
 }
 // Tables are aligned after render: a column of numbers is right-aligned header included, and short columns shrink to fit.
 function alignTables(root) {
@@ -2159,24 +2243,40 @@ function renderAll() {
   navLinks(); overview(); voicesPage(); mapPage(); mmPage(); criticPage(); reactionsPage(); principlesPage(); defendersPage(); outsidePage(); experiencePage(); ranksPage(); memory(); timersPage(); itemsPage(); gunsPage(); tutorialPage(); deathPage(); sourcesPage();
   pages.forEach(chrome); show(false);
 }
-function closeSide() { app.classList.remove('open'); backdrop.hidden = true; if (mobile.matches) burger.setAttribute('aria-expanded', 'false'); }
+// Le bouton dit la position dans la serie plutot que « menu » : c'est
+// l'information que le lecteur cherche, et elle tient dans le meme espace.
+function majRang() {
+  const i = pages.findIndex(p => p.id === (location.hash.slice(1) || 'overview'));
+  const q = $('#qcount');
+  const txt = i > 0 ? `${String(i).padStart(2, '0')} of ${pages.length - 1}` : `${pages.length - 1} questions`;
+  if (q) q.textContent = txt;
+  // Le nom accessible doit contenir le texte visible, sinon la commande
+  // vocale « 07 of 17 » ne trouve pas le bouton qui l'affiche (WCAG 2.5.3).
+  burger.setAttribute('aria-label', `Open the list of questions, ${txt}`);
+}
+function closeSide() { app.classList.remove('open'); backdrop.hidden = true; burger.setAttribute('aria-expanded', 'false'); }
 function show(scroll = true) {
   const id = pages.some(p => p.id === location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
   const page = pages.find(p => p.id === id);
   pages.forEach(p => { p.hidden = p !== page; });
+  majRang();
   for (const a of nav.querySelectorAll('a')) a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   document.title = id === 'overview' ? 'Deadlock Learning Load' : `${page.dataset.title} · Deadlock Learning Load`;
   const i = pages.indexOf(page), prev = pages[i - 1], next = pages[i + 1];
   $('#pager').replaceChildren(...[prev && el('a', { href: '#' + prev.id }, el('span', { text: 'Previous' }), '← ' + prev.dataset.title),
     next && el('a', { class: 'next', href: '#' + next.id }, el('span', { text: 'Next' }), next.dataset.title + ' →')].filter(Boolean));
-  if (mobile.matches) closeSide();
+  closeSide();
   if (scroll) window.scrollTo(0, 0);
 }
 burger.addEventListener('click', () => {
-  if (mobile.matches) { const o = app.classList.toggle('open'); backdrop.hidden = !o; burger.setAttribute('aria-expanded', String(o)); if (o) nav.querySelector('[aria-current]')?.focus(); }
-  else { const c = app.classList.toggle('collapsed'); burger.setAttribute('aria-expanded', String(!c)); }
+  const o = app.classList.toggle('open');
+  backdrop.hidden = !o;
+  burger.setAttribute('aria-expanded', String(o));
+  if (o) nav.querySelector('[aria-current]')?.focus();
 });
-burger.setAttribute('aria-expanded', String(!mobile.matches));
+burger.setAttribute('aria-expanded', 'false');
+// Echap referme le calque : il couvre la page, il doit se fermer sans viser.
+addEventListener('keydown', e => { if (e.key === 'Escape' && app.classList.contains('open')) { closeSide(); burger.focus(); } });
 backdrop.addEventListener('click', closeSide);
 document.addEventListener('click', async e => { const b = e.target.closest('[data-copylink]'); if (!b) return;
   const url = location.href.split('#')[0] + '#' + b.dataset.copylink;
