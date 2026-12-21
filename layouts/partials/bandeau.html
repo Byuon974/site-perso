@@ -35,5 +35,25 @@
       <a href="{{ "uses/" | relURL }}"{{ if eq .Section "uses" }} aria-current="page"{{ end }}>aide-mémoire</a>
       <a href="{{ "about/" | relURL }}"{{ if eq .Section "about" }} aria-current="page"{{ end }}>à propos</a>
     </nav>
+
+    {{/* Le groupe d'apparence ferme la barre. Il est dans le gabarit et non
+         construit par le script : posé après coup, il pousserait la
+         navigation vers la gauche une fois la page affichée. Caché par
+         défaut, révélé par la classe js que la tête pose avant la
+         première peinture, il ne laisse donc ni trou ni saut. */}}
+    <div class="apparence" role="radiogroup" aria-label="Apparence">
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-apparence-choix="clair">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.6 12h2.4M19 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
+        <span class="sr-only">Clair</span>
+      </button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-apparence-choix="systeme">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.8" y="4.2" width="18.4" height="12.6" rx="1.4"/><path d="M8.6 20.4h6.8M12 16.8v3.6"/></svg>
+        <span class="sr-only">Réglage du système</span>
+      </button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-apparence-choix="sombre">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.4 14.4A8.6 8.6 0 0 1 9.6 3.6a8.6 8.6 0 1 0 10.8 10.8z"/></svg>
+        <span class="sr-only">Sombre</span>
+      </button>
+    </div>
   </div>
 </header>

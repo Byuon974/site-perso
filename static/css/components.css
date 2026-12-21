@@ -3124,3 +3124,81 @@ html {
     --popover-transition: none;
   }
 }
+
+@layer components {
+/* ══════════════════════════════════════════════════════════════════════
+   APPARENCE
+   ══════════════════════════════════════════════════════════════════════
+
+   Groupe segmenté à 3 états au bout du bandeau : clair, système, sombre.
+   Un groupe radio, pas 3 bascules : les 3 états s'excluent, et la synthèse
+   vocale annonce « 2 sur 3 » au lieu de 3 boutons sans rapport entre eux.
+
+   Il ne s'affiche pas sans JavaScript, puisqu'il n'y ferait rien. La
+   classe js est posée dans la tête du document, avant la première
+   peinture, donc le bandeau ne se réagence pas une fois la page affichée.
+
+   L'icône est décorative et le nom du bouton est le texte caché à côté
+   d'elle : une icône seule n'a pas de nom accessible, et un title ne
+   remplace pas un nom, il ne sort ni au clavier ni en vocal sur mobile.
+
+   Les cibles font 32 par 28, au-dessus du minimum de 24 par 24 que
+   demande le critère 2.5.8 de WCAG 2.2.
+   ══════════════════════════════════════════════════════════════════════ */
+
+.apparence {
+  display: none;
+}
+
+.js .apparence {
+  display: inline-flex;
+  align-items: center;
+  border: var(--trait);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.apparence button {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 1.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color var(--duree) var(--courbe),
+              background-color var(--duree) var(--courbe);
+}
+
+.apparence button + button {
+  border-inline-start: var(--trait);
+}
+
+.apparence button:hover {
+  color: var(--ink);
+}
+
+/* L'état choisi se marque de 3 façons : le fond, l'encre et un filet
+   sous la case. Le filet n'est pas décoratif : en sombre, le fond de la
+   case choisie ne se détache que d'un degré du bandeau, mesuré, et
+   l'état reposait alors sur la teinte seule. Une différence de forme se
+   lit sans distinguer les couleurs. aria-checked le porte en vocal. */
+.apparence button[aria-checked="true"] {
+  background: var(--surface-muted);
+  color: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.apparence svg {
+  inline-size: 15px;
+  block-size: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+}

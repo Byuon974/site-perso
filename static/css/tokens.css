@@ -211,6 +211,23 @@
   --filet-haut: 4px;
 }
 
+/* ── APPARENCE CHOISIE ──────────────────────────────────────────────────
+   Les 3 états du groupe du bandeau. Toute la palette passant par
+   light-dark(), piloté par color-scheme, l'écrasement tient en 2 règles :
+   il n'y a pas de second jeu de jetons à tenir en parallèle, et les
+   contrôles natifs, la barre de défilement et le fond par défaut suivent
+   sans une ligne de plus.
+
+   C'est ce qui manquait à l'ancien data-theme, retiré en décembre 2026 :
+   il dupliquait le bloc de jetons entier, les 2 copies divergeaient, et
+   il n'offrait pas « système », donc il figeait le site sur un schéma
+   même quand la machine basculait à la tombée du jour.
+
+   Sans attribut, :root garde « light dark » : c'est le réglage système,
+   et c'est aussi ce que voit un visiteur sans JavaScript. */
+:root[data-apparence="clair"]  { color-scheme: light; }
+:root[data-apparence="sombre"] { color-scheme: dark; }
+
 /* Le mouvement d'interface se coupe intégralement quand le système le
    demande. Le reset gère les *:not, cette ligne coupe aussi les
    variables auteur pour les composants qui les lisent. */

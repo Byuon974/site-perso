@@ -14,13 +14,16 @@
 {{/* Politique de sécurité du contenu. GitHub Pages ne permet pas d'envoyer
      d'en-tête, la balise équivalente fait le même travail pour tout ce qui
      compte ici : aucune origine tierce, aucun script en ligne, aucun
-     formulaire, aucune base d'URL réécrite. Le site n'ayant plus qu'un
-     thème, le script qui choisissait entre les 2 au chargement a disparu
-     avec lui, et la politique n'a plus d'empreinte à tenir à jour.
+     formulaire, aucune base d'URL réécrite.
+     Une seule empreinte à tenir : celle du bloc en ligne qui pose le
+     schéma choisi avant la première peinture, plus bas dans ce fichier.
+     Elle se recalcule sur le document construit et non sur ce gabarit,
+     puisque Hugo minifie le bloc après coup ; verifier-csp.py signale
+     toute empreinte qui a glissé.
      frame-ancestors est volontairement absente : la spécification demande
      aux navigateurs de l'ignorer dans une balise, elle n'y produirait
      qu'un avertissement en console. */}}
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self' 'sha256-Ff2iAUZPHrM7M5G1rg+nanBPZy26MP2OKZc6/++foy0='; base-uri 'none'; form-action 'none'; object-src 'none'" />
 
 {{/* CSS et polices en tête : ce sont les seules ressources qui bloquent le
      rendu, elles doivent être découvertes le plus tôt possible. Les balises
@@ -58,8 +61,27 @@
 {{ $print := resources.Get "css/print.css" | minify | fingerprint "sha256" }}
 <link rel="stylesheet" href="{{ $print.RelPermalink }}" integrity="{{ $print.Data.Integrity }}" media="print" />
 
-<meta name="theme-color" content="#ebf3fb" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#091522" media="(prefers-color-scheme: dark)" />
+{{/* Seul script en ligne du site, et le seul qui s'exécute avant la
+     première peinture : sans lui la page s'afficherait dans le schéma
+     système puis sauterait dans celui qu'on a choisi.
+
+     Il est en ligne et non dans un fichier parce qu'un fichier chargé ici
+     sans defer bloque le rendu, ce que l'audit classe en défaut critique,
+     et parce que 190 octets répétés sur 36 pages coûtent moins qu'un
+     aller-retour sur le chemin critique. La politique retrouve donc une
+     empreinte à tenir : verifier-csp.py la recalcule sur le fichier
+     construit à chaque passage, Hugo minifiant le bloc après coup.
+
+     Il ne fait que 2 choses, les 2 seules qui ne peuvent pas attendre :
+     poser le schéma choisi, et déclarer que JavaScript est là pour que le
+     groupe d'apparence s'affiche sans décaler le bandeau. Le reste, le
+     groupe radio et la couleur d'interface, part dans le paquet différé. */}}
+<script>(()=>{const r=document.documentElement;try{const v=localStorage.getItem("apparence");if(v==="clair"||v==="sombre")r.setAttribute("data-apparence",v)}catch(e){}r.classList.add("js")})()</script>
+
+{{/* data-schema permet au script d'apparence de retrouver chacune des 2
+     et de neutraliser celle qui ne correspond pas au choix explicite. */}}
+<meta name="theme-color" data-schema="clair" content="#ebf3fb" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" data-schema="sombre" content="#091522" media="(prefers-color-scheme: dark)" />
 <meta name="author" content="{{ .Site.Params.author | default "Thomas VINH-SAN" }}" />
 
 {{/* Description pour SEO et mode lecture.
